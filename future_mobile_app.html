@@ -156,17 +156,32 @@
         <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3.5" id="mob-scroll-area">
 
             <!-- 1. تبويب قاعة المزادات (المشتري) -->
-            <div id="tab-auctions" class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-black text-slate-800">المزادات الحية المتاحة</span>
-                    <select id="mob-cat" onchange="renderMobileAuctions()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none">
-                        <option value="all">جميع المحاصيل</option>
-                        <option value="طماطم">طماطم</option>
-                        <option value="بطاطس">بطاطس</option>
-                        <option value="خيار">خيار</option>
-                        <option value="بصل">بصل</option>
-                        <option value="تمر">تمور</option>
-                    </select>
+            <div id="tab-auctions" class="space-y-3.5">
+                <!-- بنر ترويجي أنيق للمزادات المبردة والضمان -->
+                <div class="relative bg-gradient-to-l from-mewa-900 via-mewa-800 to-mewa-700 rounded-2xl p-4 text-white shadow-md border-b-2 border-naamaGold-500 flex items-center justify-between gap-3 overflow-hidden">
+                    <div class="space-y-1 relative z-10">
+                        <span class="inline-flex items-center gap-1 bg-naamaGold-500 text-mewa-950 text-[9.5px] font-black px-2 py-0.5 rounded-full">
+                            تداول مباشر • ضمان Escrow
+                        </span>
+                        <h2 class="text-sm font-black leading-snug">مزادات المزارع المعتمدة</h2>
+                        <p class="text-[10.5px] text-emerald-100 leading-relaxed">
+                            شحن مبرد بحساسات 4°م وحساب المسافة والوصول لحظياً.
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                        <i data-lucide="snowflake" class="w-6 h-6 text-naamaGold-300"></i>
+                    </div>
+                </div>
+
+                <!-- كبسولات تصنيف المحاصيل السريعة -->
+                <input type="hidden" id="mob-cat" value="all">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px]">
+                    <button type="button" onclick="selectMobCategory('all', this)" class="mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-black bg-mewa-800 text-white shadow-xs transition">الكل</button>
+                    <button type="button" onclick="selectMobCategory('طماطم', this)" class="mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:border-mewa-600 transition">🍅 طماطم</button>
+                    <button type="button" onclick="selectMobCategory('بطاطس', this)" class="mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:border-mewa-600 transition">🥔 بطاطس</button>
+                    <button type="button" onclick="selectMobCategory('خيار', this)" class="mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:border-mewa-600 transition">🥒 خيار</button>
+                    <button type="button" onclick="selectMobCategory('بصل', this)" class="mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:border-mewa-600 transition">🧅 بصل</button>
+                    <button type="button" onclick="selectMobCategory('تمر', this)" class="mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:border-mewa-600 transition">🌴 تمور</button>
                 </div>
 
                 <div id="mob-auctions-list" class="space-y-3"></div>
@@ -254,24 +269,27 @@
         </div>
 
         <!-- شريط التنقل السفلي -->
-        <nav class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 shrink-0">
-            <button type="button" onclick="switchMobileTab('auctions')" id="nav-auctions" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-mewa-700 font-black">
-                <i data-lucide="gavel" class="w-5 h-5"></i>
+        <nav class="bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2 pb-1.5 grid grid-cols-4 gap-1.5 shrink-0">
+            <button type="button" onclick="switchMobileTab('auctions')" id="nav-auctions" class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl bg-mewa-50 text-mewa-800 font-black transition">
+                <i data-lucide="gavel" class="w-4.5 h-4.5"></i>
                 <span class="text-[10px]">المزادات</span>
             </button>
-            <button type="button" onclick="switchMobileTab('map')" id="nav-map" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold">
-                <i data-lucide="map" class="w-5 h-5"></i>
+            <button type="button" onclick="switchMobileTab('map')" id="nav-map" class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-slate-400 font-bold transition">
+                <i data-lucide="map" class="w-4.5 h-4.5"></i>
                 <span class="text-[10px]">الخريطة</span>
             </button>
-            <button type="button" onclick="switchMobileTab('orders')" id="nav-orders" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold">
-                <i data-lucide="package-check" class="w-5 h-5"></i>
+            <button type="button" onclick="switchMobileTab('orders')" id="nav-orders" class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-slate-400 font-bold transition">
+                <i data-lucide="package-check" class="w-4.5 h-4.5"></i>
                 <span class="text-[10px]">صفقاتي</span>
             </button>
-            <button type="button" onclick="switchMobileTab('wallet')" id="nav-wallet" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold">
-                <i data-lucide="wallet" class="w-5 h-5"></i>
+            <button type="button" onclick="switchMobileTab('wallet')" id="nav-wallet" class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-slate-400 font-bold transition">
+                <i data-lucide="wallet" class="w-4.5 h-4.5"></i>
                 <span class="text-[10px]">المحفظة</span>
             </button>
         </nav>
+        <div class="bg-white pb-1.5 flex justify-center shrink-0">
+            <div class="w-28 h-1 bg-slate-300 rounded-full"></div>
+        </div>
 
         <!-- نافذة خيارات سداد الصفقة وإيداع الضمان -->
         <div id="mob-pay-sheet" onclick="if(event.target===this) closeMobPaySheet()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden flex items-end">
@@ -415,13 +433,24 @@
             return fallback || 'static/images/products/tomatoes.jpg';
         }
 
+        function selectMobCategory(cat, btn) {
+            document.getElementById('mob-cat').value = cat;
+            document.querySelectorAll('.mob-cat-pill').forEach(b => {
+                b.className = 'mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-bold bg-white text-slate-700 border border-slate-200 hover:border-mewa-600 transition';
+            });
+            if (btn) {
+                btn.className = 'mob-cat-pill shrink-0 px-3 py-1.5 rounded-full font-black bg-mewa-800 text-white shadow-xs transition';
+            }
+            renderMobileAuctions();
+        }
+
         function switchMobileTab(tab) {
             ['auctions', 'map', 'orders', 'wallet'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById(`nav-${t}`);
                 btn.className = t === tab
-                    ? 'flex flex-col items-center gap-0.5 py-1 rounded-xl text-mewa-700 font-black'
-                    : 'flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold';
+                    ? 'flex flex-col items-center gap-0.5 py-1.5 rounded-2xl bg-mewa-50 text-mewa-800 font-black transition'
+                    : 'flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-slate-400 font-bold transition';
             });
             if (tab === 'map') {
                 setTimeout(renderMobileMap, 120);
