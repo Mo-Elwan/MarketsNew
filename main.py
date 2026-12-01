@@ -574,6 +574,13 @@ def future_wallet_page():
     with open(html_file, "r", encoding="utf-8") as f:
         return f.read()
 
+@app.get("/future/mobile", response_class=HTMLResponse)
+@app.get("/future_mobile_app.html", response_class=HTMLResponse)
+def future_mobile_app_page():
+    html_file = os.path.join(os.path.dirname(__file__), "future_mobile_app.html")
+    with open(html_file, "r", encoding="utf-8") as f:
+        return f.read()
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)

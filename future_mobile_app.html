@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تطبيق المشتري للمزادات الوطنية (B2B) | المنصة الوطنية للتسويق</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: {
+                            50: '#f0f9f4',
+                            100: '#dbf0e4',
+                            500: '#008444',
+                            600: '#006837',
+                            700: '#00542c',
+                            800: '#034424',
+                            900: '#02381e',
+                        },
+                        naamaGold: {
+                            100: '#fcf8ec',
+                            300: '#edd88b',
+                            400: '#e3b84c',
+                            500: '#c59b27',
+                            600: '#a7801a',
+                        }
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/future_static_store.js"></script>
+    <script src="static/js/wallet_store.js"></script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at top right, #064e3b 0%, #0f172a 60%, #020617 100%);
+            color: #1e293b;
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .phone-mockup {
+            width: 100%;
+            max-width: 414px;
+            height: 850px;
+            background: #f8fafc;
+            border-radius: 44px;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 10px #1e293b, 0 0 0 13px #334155;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            margin: 10px auto;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center antialiased">
+
+    <!-- شريط علوي للرجوع للبوابة الرئيسية -->
+    <div class="w-full max-w-[414px] flex items-center justify-between text-xs text-slate-300 mb-2 px-2">
+        <a href="future_portal.html" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-xl font-bold transition">
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <span>العودة لبوابة B2B</span>
+        </a>
+        <span class="text-[11px] font-bold text-naamaGold-300">تطبيق المشتري للمزادات (B2B)</span>
+    </div>
+
+    <!-- إطار الجوال -->
+    <div class="phone-mockup">
+        <!-- النوتش العلوي وشريط الحالة -->
+        <div class="bg-mewa-900 text-white px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-bold shrink-0">
+            <span>9:41</span>
+            <div class="w-24 h-4 bg-black rounded-full"></div>
+            <div class="flex items-center gap-1.5">
+                <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+            </div>
+        </div>
+
+        <!-- هيدر التطبيق للمشتري -->
+        <div class="bg-gradient-to-l from-mewa-900 via-mewa-800 to-mewa-700 text-white px-4 py-3 shrink-0 border-b-2 border-naamaGold-500 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <img src="static/images/mewa_logo.png" alt="MEWA" class="h-8 w-auto bg-white rounded-lg p-0.5 shrink-0">
+                    <div class="min-w-0">
+                        <h1 class="text-xs font-black truncate">تطبيق المشتري — المزادات الوطنية</h1>
+                        <p class="text-[10px] text-emerald-200 truncate">منظور المشتري والتاجر (B2B)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="switchMobileTab('wallet')" id="mob-wallet-pill" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-[10.5px] font-black flex items-center gap-1 shrink-0 transition">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-naamaGold-300"></i>
+                    <span id="mob-wallet-bal">-- ر.س</span>
+                </button>
+            </div>
+
+            <!-- محدد موقع استلام المشتري -->
+            <div class="flex items-center justify-between gap-2 bg-black/20 px-3 py-1.5 rounded-xl text-[11px]">
+                <span class="flex items-center gap-1 text-emerald-100 font-bold">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-naamaGold-400"></i> موقع التوصيل:
+                </span>
+                <select id="mob-buyer-city" onchange="onMobileCityChange()" class="bg-white/95 text-mewa-900 font-black rounded-lg px-2 py-0.5 text-[11px] focus:outline-none">
+                    <option value="الرياض" selected>الرياض</option>
+                    <option value="الخرج">الخرج</option>
+                    <option value="بريدة">بريدة (القصيم)</option>
+                    <option value="جدة">جدة</option>
+                    <option value="الدمام">الدمام</option>
+                    <option value="الأحساء">الأحساء</option>
+                    <option value="حائل">حائل</option>
+                    <option value="أبها">أبها</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- تنبيه انخفاض رصيد محفظة المشتري (< 1000 ريال) -->
+        <div id="mob-low-bal-banner" class="hidden bg-rose-600 text-white px-4 py-2 text-[11px] font-bold flex items-center justify-between gap-2 shrink-0">
+            <span class="flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>تنبيه: رصيد محفظتك أقل من 1,000 ر.س</span>
+            </span>
+            <button type="button" onclick="switchMobileTab('wallet')" class="bg-white text-rose-700 px-2 py-0.5 rounded-lg font-black text-[10px]">شحن الآن</button>
+        </div>
+
+        <!-- المحتوى القابل للتمرير -->
+        <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3.5" id="mob-scroll-area">
+
+            <!-- 1. تبويب قاعة المزادات (المشتري) -->
+            <div id="tab-auctions" class="space-y-3">
+                <div class="flex items-center gap-2">
+                    <input type="text" id="mob-search" oninput="renderMobileAuctions()" placeholder="ابحث عن محصول أو مزرعة..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                    <select id="mob-cat" onchange="renderMobileAuctions()" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none">
+                        <option value="all">الكل</option>
+                        <option value="طماطم">طماطم</option>
+                        <option value="بطاطس">بطاطس</option>
+                        <option value="خيار">خيار</option>
+                        <option value="بصل">بصل</option>
+                        <option value="تمر">تمور</option>
+                    </select>
+                </div>
+
+                <div id="mob-auctions-list" class="space-y-3"></div>
+            </div>
+
+            <!-- 2. تبويب الخريطة التفاعلية للمزارع والمنتجات -->
+            <div id="tab-map" class="hidden space-y-3">
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-black text-slate-900">خريطة المزارع والمنتجات بالمزاد</span>
+                        <span class="text-[10.5px] text-sky-700 font-bold" id="mob-map-count">0 مزارع</span>
+                    </div>
+                    <div id="mob-leaflet-map" class="w-full h-80 rounded-xl border border-slate-200 z-10"></div>
+                </div>
+                <div id="mob-map-cards" class="space-y-2"></div>
+            </div>
+
+            <!-- 3. تبويب طلباتي والضمان (المشتري) -->
+            <div id="tab-orders" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-black text-slate-900">صفقاتي وطلبات الشراء (Escrow)</h2>
+                    <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2 py-0.5 rounded-full border border-mewa-200" id="mob-orders-count">0 صفقات</span>
+                </div>
+                <div id="mob-orders-list" class="space-y-3"></div>
+            </div>
+
+            <!-- 4. تبويب محفظة المشتري -->
+            <div id="tab-wallet" class="hidden space-y-3.5">
+                <div class="bg-gradient-to-br from-mewa-900 to-mewa-700 text-white p-4 rounded-2xl shadow-md space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-naamaGold-300">محفظة المشتري / التاجر</span>
+                        <i data-lucide="wallet" class="w-5 h-5 text-naamaGold-300"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10.5px] text-emerald-200 block">الرصيد المتاح:</span>
+                        <div class="text-2xl font-black font-mono" id="mob-w-bal">0.00 ر.س</div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <button type="button" onclick="quickMobileTopUp(500)" class="py-1.5 bg-white/15 hover:bg-white/25 rounded-xl text-[11px] font-black transition">+ 500 ر.س</button>
+                        <button type="button" onclick="quickMobileTopUp(1000)" class="py-1.5 bg-white/15 hover:bg-white/25 rounded-xl text-[11px] font-black transition">+ 1,000 ر.س</button>
+                        <button type="button" onclick="quickMobileTopUp(2500)" class="py-1.5 bg-naamaGold-500 text-mewa-950 rounded-xl text-[11px] font-black transition">+ 2,500 ر.س</button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2.5">
+                    <h3 class="text-xs font-black text-slate-900">أحدث عمليات المحفظة</h3>
+                    <div id="mob-w-txs" class="space-y-2"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- شريط التنقل السفلي -->
+        <nav class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 shrink-0">
+            <button type="button" onclick="switchMobileTab('auctions')" id="nav-auctions" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-mewa-700 font-black">
+                <i data-lucide="gavel" class="w-5 h-5"></i>
+                <span class="text-[10px]">المزادات</span>
+            </button>
+            <button type="button" onclick="switchMobileTab('map')" id="nav-map" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold">
+                <i data-lucide="map" class="w-5 h-5"></i>
+                <span class="text-[10px]">الخريطة</span>
+            </button>
+            <button type="button" onclick="switchMobileTab('orders')" id="nav-orders" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold">
+                <i data-lucide="package-check" class="w-5 h-5"></i>
+                <span class="text-[10px]">صفقاتي</span>
+            </button>
+            <button type="button" onclick="switchMobileTab('wallet')" id="nav-wallet" class="flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold">
+                <i data-lucide="wallet" class="w-5 h-5"></i>
+                <span class="text-[10px]">المحفظة</span>
+            </button>
+        </nav>
+
+        <!-- نافذة المزايدة السريعة داخل الجوال -->
+        <div id="mob-bid-sheet" onclick="if(event.target===this) closeMobBidSheet()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden flex items-end">
+            <div class="bg-white w-full rounded-t-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900" id="mbs-commodity">--</h3>
+                        <p class="text-[11px] text-slate-500">أعلى عرض حالي: <strong id="mbs-current" class="text-emerald-700">0 ر.س</strong></p>
+                    </div>
+                    <button type="button" onclick="closeMobBidSheet()" class="p-1.5 bg-slate-100 rounded-xl text-slate-500">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="space-y-2 text-xs">
+                    <label class="block font-bold text-slate-700">مبلغ مزايدتك للوحدة (ر.س):</label>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="bumpMobBid(0.5)" class="px-3 py-2 bg-emerald-50 text-emerald-800 font-black rounded-xl border border-emerald-200">+0.50</button>
+                        <button type="button" onclick="bumpMobBid(1.0)" class="px-3 py-2 bg-emerald-50 text-emerald-800 font-black rounded-xl border border-emerald-200">+1.00</button>
+                        <input type="number" step="0.25" id="mbs-amount" class="flex-1 px-3 py-2 border border-slate-300 rounded-xl font-black text-center text-mewa-800">
+                    </div>
+                </div>
+                <button type="button" onclick="submitMobBid()" class="w-full py-3 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl text-xs shadow-md transition">
+                    تأكيد وتقديم المزايدة الآن
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast داخلي -->
+        <div id="mob-toast" class="absolute top-24 left-4 right-4 z-50 bg-mewa-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-naamaGold-500 hidden text-center"></div>
+    </div>
+
+    <script>
+        const CITY_COORDS = {
+            "الرياض": { lat: 24.7136, lng: 46.6753 },
+            "الخرج": { lat: 24.1556, lng: 47.3118 },
+            "بريدة": { lat: 26.3260, lng: 43.9750 },
+            "القصيم": { lat: 26.3260, lng: 43.9750 },
+            "عنيزة": { lat: 26.0840, lng: 43.9935 },
+            "بقعاء": { lat: 27.8878, lng: 42.3983 },
+            "حائل": { lat: 27.5114, lng: 41.7208 },
+            "جدة": { lat: 21.4858, lng: 39.1925 },
+            "مكة المكرمة": { lat: 21.3891, lng: 39.8579 },
+            "الدمام": { lat: 26.4207, lng: 50.0888 },
+            "الأحساء": { lat: 25.3833, lng: 49.5867 },
+            "الهفوف": { lat: 25.3833, lng: 49.5867 },
+            "أبها": { lat: 18.2164, lng: 42.5053 }
+        };
+
+        let mobAuctions = [];
+        let mobLeafletMap = null;
+        let mobMarkers = [];
+        let activeBidTarget = null;
+
+        function initIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        }
+
+        function showMobToast(msg, isErr = false) {
+            const t = document.getElementById('mob-toast');
+            t.innerText = msg;
+            t.className = isErr
+                ? 'absolute top-24 left-4 right-4 z-50 bg-rose-700 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-rose-300 text-center'
+                : 'absolute top-24 left-4 right-4 z-50 bg-mewa-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-naamaGold-500 text-center';
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 3200);
+        }
+
+        function resolveCoords(loc) {
+            const s = (loc || '').trim();
+            for (const k of Object.keys(CITY_COORDS)) {
+                if (s.includes(k)) return { city: k, ...CITY_COORDS[k] };
+            }
+            return { city: 'الخرج', ...CITY_COORDS['الخرج'] };
+        }
+
+        function computeGeo(lot) {
+            const buyerCity = document.getElementById('mob-buyer-city').value || 'الرياض';
+            const b = CITY_COORDS[buyerCity] || CITY_COORDS['الرياض'];
+            const o = resolveCoords(lot.farm_location || '');
+            const R = 6371;
+            const dLat = (b.lat - o.lat) * Math.PI / 180;
+            const dLon = (b.lng - o.lng) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(o.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            const straight = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            const roadKm = straight < 5 ? 24 : Math.round(straight * 1.18);
+            const totalMin = Math.max(60, Math.round((roadKm / 85) * 60 + 30));
+            const hrs = Math.floor(totalMin / 60);
+            const mins = totalMin % 60;
+            const etaText = mins === 0 ? `${hrs} ساعة` : `${hrs} س و ${mins} د`;
+            return { buyerCity, originCity: o.city, distanceKm: roadKm, etaText };
+        }
+
+        function resolveImg(comm, fallback) {
+            const c = (comm || '').toLowerCase();
+            if (c.includes('طماطم')) return 'static/images/products/tomatoes.jpg';
+            if (c.includes('خيار')) return 'static/images/products/cucumbers.jpg';
+            if (c.includes('بطاطس')) return 'static/images/products/potatoes.jpg';
+            if (c.includes('تمر') || c.includes('خلاص') || c.includes('سكري')) return 'static/images/products/dates_sukari.jpg';
+            if (c.includes('بصل')) return 'static/images/products/zucchini.jpg';
+            return fallback || 'static/images/products/tomatoes.jpg';
+        }
+
+        function switchMobileTab(tab) {
+            ['auctions', 'map', 'orders', 'wallet'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`nav-${t}`);
+                btn.className = t === tab
+                    ? 'flex flex-col items-center gap-0.5 py-1 rounded-xl text-mewa-700 font-black'
+                    : 'flex flex-col items-center gap-0.5 py-1 rounded-xl text-slate-400 font-bold';
+            });
+            if (tab === 'map') {
+                setTimeout(renderMobileMap, 120);
+            } else if (tab === 'orders') {
+                renderMobileOrders();
+            } else if (tab === 'wallet') {
+                renderMobileWallet();
+            }
+            initIcons();
+        }
+
+        function onMobileCityChange() {
+            renderMobileAuctions();
+            if (!document.getElementById('tab-map').classList.contains('hidden')) {
+                renderMobileMap();
+            }
+        }
+
+        function loadData() {
+            if (window.FutureStaticStore) {
+                mobAuctions = window.FutureStaticStore.getAuctions();
+            }
+            renderMobileAuctions();
+            renderMobileWallet();
+        }
+
+        function renderMobileAuctions() {
+            const q = (document.getElementById('mob-search').value || '').trim().toLowerCase();
+            const cat = document.getElementById('mob-cat').value;
+            const list = mobAuctions.filter(a => {
+                const l = a.lot || {};
+                if (cat !== 'all' && !(l.commodity || '').includes(cat)) return false;
+                if (q && !`${l.commodity} ${l.farmer_name} ${a.auction_id}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const container = document.getElementById('mob-auctions-list');
+            if (list.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-xs text-slate-400 bg-white rounded-2xl border border-slate-200">لا توجد مزادات مطابقة</div>';
+                return;
+            }
+
+            container.innerHTML = list.map(auc => {
+                const l = auc.lot || {};
+                const assay = auc.assaying || {};
+                const geo = computeGeo(l);
+                const img = resolveImg(l.commodity, l.image_url);
+                const isClosed = auc.auction_status === 'closed';
+
+                return `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs space-y-2.5">
+                    <div class="relative h-32">
+                        <img src="${img}" alt="${l.commodity}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                        <span class="absolute top-2.5 right-2.5 bg-naamaGold-500 text-mewa-950 text-[10px] font-black px-2 py-0.5 rounded-full">${assay.quality_grade || 'الدرجة الممتازة'}</span>
+                        <span class="absolute top-2.5 left-2.5 bg-black/55 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${auc.time_remaining || 'جاري'}</span>
+                        <div class="absolute bottom-2.5 right-3 left-3 text-white">
+                            <h3 class="text-sm font-black truncate">${l.commodity || 'محصول'}</h3>
+                            <p class="text-[10.5px] text-emerald-200 truncate">${l.farmer_name || 'مزرعة معتمدة'} • ${l.farm_location || ''}</p>
+                        </div>
+                    </div>
+                    <div class="px-3.5 pb-3.5 space-y-2.5 text-xs">
+                        <div class="grid grid-cols-3 gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100 text-center">
+                            <div>
+                                <span class="text-[9.5px] text-slate-400 block">الكمية</span>
+                                <strong class="text-[11px] text-slate-800">${Number(l.quantity || 0).toLocaleString()}</strong>
+                            </div>
+                            <div>
+                                <span class="text-[9.5px] text-slate-400 block">المسافة</span>
+                                <strong class="text-[11px] text-sky-700 font-mono">${geo.distanceKm} كم</strong>
+                            </div>
+                            <div>
+                                <span class="text-[9.5px] text-slate-400 block">الوصول ETA</span>
+                                <strong class="text-[11px] text-emerald-700">${geo.etaText}</strong>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block">أعلى عرض للوحدة</span>
+                                <strong class="text-base font-black text-emerald-800">${Number(auc.current_bid).toFixed(2)} ر.س</strong>
+                            </div>
+                            ${!isClosed ? `
+                            <button type="button" onclick="openMobBidSheet('${auc.auction_id}', '${auc.lot_id}', '${(l.commodity || '').replace(/'/g, '')}', ${Number(auc.current_bid)})" class="px-4 py-2.5 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl text-xs shadow-sm transition flex items-center gap-1.5">
+                                <i data-lucide="gavel" class="w-3.5 h-3.5 text-naamaGold-300"></i>
+                                <span>تقديم مزايدة</span>
+                            </button>` : `<span class="px-3 py-1.5 bg-slate-100 text-slate-500 font-bold rounded-xl text-[11px]">مغلق بالترسية</span>`}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            initIcons();
+        }
+
+        function openMobBidSheet(aucId, lotId, commodity, currentBid) {
+            activeBidTarget = { aucId, lotId, commodity, currentBid };
+            document.getElementById('mbs-commodity').innerText = commodity;
+            document.getElementById('mbs-current').innerText = `${currentBid.toFixed(2)} ر.س`;
+            document.getElementById('mbs-amount').value = (currentBid + 0.5).toFixed(2);
+            document.getElementById('mob-bid-sheet').classList.remove('hidden');
+            initIcons();
+        }
+
+        function closeMobBidSheet() {
+            document.getElementById('mob-bid-sheet').classList.add('hidden');
+        }
+
+        function bumpMobBid(delta) {
+            const inp = document.getElementById('mbs-amount');
+            inp.value = (Number(inp.value || 0) + delta).toFixed(2);
+        }
+
+        function submitMobBid() {
+            if (!activeBidTarget || !window.FutureStaticStore) return;
+            const amount = parseFloat(document.getElementById('mbs-amount').value);
+            const buyerCity = document.getElementById('mob-buyer-city').value || 'الرياض';
+            try {
+                window.FutureStaticStore.placeBid(activeBidTarget.aucId, {
+                    bidder_name: 'شركة التميمي للأسواق',
+                    bidder_org: 'أسواق التميمي الفاخرة',
+                    bidder_city: buyerCity,
+                    bid_amount: amount
+                });
+                closeMobBidSheet();
+                loadData();
+                showMobToast(`تم تسجيل مزايدتك بنجاح بمبلغ ${amount.toFixed(2)} ر.س!`);
+            } catch (e) {
+                showMobToast(e.message, true);
+            }
+        }
+
+        function renderMobileMap() {
+            if (typeof L === 'undefined') return;
+            const buyerCity = document.getElementById('mob-buyer-city').value || 'الرياض';
+            document.getElementById('mob-map-count').innerText = `${mobAuctions.length} مزارع`;
+
+            if (!mobLeafletMap) {
+                mobLeafletMap = L.map('mob-leaflet-map').setView([24.5, 44.5], 5);
+                const gLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ar', {
+                    subdomains: '0123', maxZoom: 18
+                });
+                const eLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 });
+                gLayer.on('tileerror', () => { if (!mobLeafletMap.hasLayer(eLayer)) eLayer.addTo(mobLeafletMap); });
+                gLayer.addTo(mobLeafletMap);
+            } else {
+                mobLeafletMap.invalidateSize();
+            }
+
+            mobMarkers.forEach(m => mobLeafletMap.removeLayer(m));
+            mobMarkers = [];
+            const bounds = [];
+
+            const b = CITY_COORDS[buyerCity] || CITY_COORDS['الرياض'];
+            const bIcon = L.divIcon({
+                className: '', iconSize: [0, 0], iconAnchor: [0, 0],
+                html: `<div style="transform:translate(-50%,-50%);background:#0284c7;color:#fff;padding:3px 8px;border-radius:999px;font-family:Tajawal;font-weight:900;font-size:10px;border:2px solid #fff;white-space:nowrap;">📍 ${buyerCity}</div>`
+            });
+            mobMarkers.push(L.marker([b.lat, b.lng], { icon: bIcon }).addTo(mobLeafletMap));
+            bounds.push([b.lat, b.lng]);
+
+            mobAuctions.forEach((auc, idx) => {
+                const l = auc.lot || {};
+                const o = resolveCoords(l.farm_location || '');
+                const angle = idx * 2.2;
+                const lat = o.lat + Math.sin(angle) * 0.14;
+                const lng = o.lng + Math.cos(angle) * 0.14;
+                const fIcon = L.divIcon({
+                    className: '', iconSize: [0, 0], iconAnchor: [0, 0],
+                    html: `<div style="transform:translate(-50%,-100%);background:#00542c;color:#fff;padding:3px 7px;border-radius:10px;font-family:Tajawal;font-weight:900;font-size:10px;border:1.5px solid #e3b84c;white-space:nowrap;">🌱 ${Number(auc.current_bid).toFixed(1)} ر.س</div>`
+                });
+                const m = L.marker([lat, lng], { icon: fIcon }).addTo(mobLeafletMap)
+                    .bindPopup(`<div dir="rtl" style="font-family:Tajawal;font-size:11px;"><strong>${l.commodity}</strong><br>${l.farm_location}<br>أعلى عرض: ${Number(auc.current_bid).toFixed(2)} ر.س</div>`);
+                mobMarkers.push(m);
+                bounds.push([lat, lng]);
+            });
+            if (bounds.length > 1) mobLeafletMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 9 });
+
+            document.getElementById('mob-map-cards').innerHTML = mobAuctions.map(auc => {
+                const l = auc.lot || {};
+                const geo = computeGeo(l);
+                return `
+                <div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                    <div class="min-w-0">
+                        <div class="font-black text-slate-900 truncate">${l.commodity}</div>
+                        <div class="text-[10.5px] text-slate-500">${geo.distanceKm} كم • ${geo.etaText}</div>
+                    </div>
+                    <strong class="text-emerald-700 font-black shrink-0">${Number(auc.current_bid).toFixed(2)} ر.س</strong>
+                </div>`;
+            }).join('');
+        }
+
+        function renderMobileOrders() {
+            if (!window.FutureStaticStore) return;
+            const orders = window.FutureStaticStore.getBuyerOrders();
+            document.getElementById('mob-orders-count').innerText = `${orders.length} صفقات`;
+            document.getElementById('mob-orders-list').innerHTML = orders.map(ord => {
+                const isAwaiting = ord.status === 'awaiting_payment';
+                return `
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-black text-mewa-800 bg-mewa-50 px-2 py-0.5 rounded-lg">${ord.order_id}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isAwaiting ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                            ${isAwaiting ? 'بانتظار السداد' : 'مغطى بالضمان Escrow'}
+                        </span>
+                    </div>
+                    <div class="font-black text-slate-900">${ord.commodity}</div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500">
+                        <span>${Number(ord.quantity).toLocaleString()} ${ord.unit}</span>
+                        <strong class="text-emerald-800 font-black">${Number(ord.total_invoice).toLocaleString()} ر.س</strong>
+                    </div>
+                    ${isAwaiting ? `
+                    <button type="button" onclick="payOrderWithWallet('${ord.order_id}', ${Number(ord.total_invoice)})" class="w-full py-2 bg-mewa-700 text-white font-black rounded-xl text-[11px]">
+                        سداد عبر محفظة العميل
+                    </button>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        function payOrderWithWallet(orderId, total) {
+            try {
+                const res = window.WalletStore.debit('buyer', total, `سداد صفقة ${orderId}`, orderId);
+                window.FutureStaticStore.payOrderInvoice(orderId, 'محفظة العميل');
+                renderMobileOrders();
+                renderMobileWallet();
+                showMobToast(res.is_low_balance ? 'تم السداد! تنبيه: رصيد محفظتك أقل من 1,000 ر.س' : 'تم سداد الصفقة وإيداع الضمان بنجاح!', res.is_low_balance);
+            } catch (e) {
+                showMobToast(e.message, true);
+            }
+        }
+
+        function renderMobileWallet() {
+            if (!window.WalletStore) return;
+            const w = window.WalletStore.getWallet('buyer');
+            document.getElementById('mob-wallet-bal').innerText = `${w.balance.toLocaleString()} ر.س`;
+            document.getElementById('mob-w-bal').innerText = `${w.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`;
+            document.getElementById('mob-low-bal-banner').classList.toggle('hidden', !w.is_low_balance);
+
+            document.getElementById('mob-w-txs').innerHTML = w.transactions.slice(0, 6).map(tx => `
+                <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0 text-[11px]">
+                    <div class="min-w-0">
+                        <div class="font-bold text-slate-800 truncate">${tx.description}</div>
+                        <div class="text-[10px] text-slate-400 font-mono">${tx.created_at}</div>
+                    </div>
+                    <strong class="font-mono shrink-0 ${tx.type === 'credit' ? 'text-emerald-700' : 'text-rose-700'}">
+                        ${tx.type === 'credit' ? '+' : '-'}${Number(tx.amount).toLocaleString()} ر.س
+                    </strong>
+                </div>
+            `).join('');
+        }
+
+        function quickMobileTopUp(amt) {
+            window.WalletStore.topUp('buyer', amt, 'Apple Pay');
+            renderMobileWallet();
+            showMobToast(`تم شحن المحفظة بمبلغ ${amt.toLocaleString()} ر.س بنجاح!`);
+        }
+
+        window.addEventListener('wallet:updated', renderMobileWallet);
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            initIcons();
+        });
+    </script>
+</body>
+</html>
