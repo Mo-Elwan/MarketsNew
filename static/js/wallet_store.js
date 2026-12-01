@@ -213,5 +213,79 @@
 
     if (typeof window !== 'undefined') {
         window.WalletStore = new WalletManager();
+
+        function detectWalletRoleForPage() {
+            const path = (window.location.pathname || '').toLowerCase();
+            const search = (window.location.search || '').toLowerCase();
+            if (search.includes('role=buyer')) return 'buyer';
+            if (search.includes('role=seller') || search.includes('role=farmer')) return 'seller';
+            if (
+                path.includes('future_auction') ||
+                path.includes('future_buyer') ||
+                path.includes('store.html') ||
+                path.includes('my_orders')
+            ) {
+                return 'buyer';
+            }
+            return 'seller';
+        }
+
+        function renderHeaderWalletPill() {
+            const path = (window.location.pathname || '').toLowerCase();
+            if (path.includes('future_wallet')) return;
+            const header = document.querySelector('header');
+            if (!header) return;
+            const headerContainer = header.querySelector('div');
+            if (!headerContainer) return;
+
+            const role = detectWalletRoleForPage();
+            const w = window.WalletStore.getWallet(role);
+            const formattedBal = w.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            let pill = document.getElementById('global-header-wallet-pill');
+            if (!pill) {
+                pill = document.createElement('a');
+                pill.id = 'global-header-wallet-pill';
+                // Insert cleanly before the left-hand logo/auth block inside headerContainer
+                const children = Array.from(headerContainer.children);
+                if (children.length >= 2) {
+                    headerContainer.insertBefore(pill, children[children.length - 1]);
+                } else {
+                    headerContainer.appendChild(pill);
+                }
+            }
+
+            pill.href = `future_wallet.html?role=${role}`;
+            pill.title = w.is_low_balance
+                ? 'تنبيه: رصيد المحفظة أقل من 1,000 ريال — انقر للشحن الآن'
+                : 'عرض محفظة العميل وشحن الرصيد';
+
+            if (w.is_low_balance) {
+                pill.className = 'shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border-2 border-rose-400 shadow-sm transition text-[11px] sm:text-xs font-black mr-auto ml-2 sm:ml-3';
+                pill.innerHTML = `
+                    <span class="relative flex h-2.5 w-2.5 shrink-0">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                    <span class="hidden sm:inline">محفظتي:</span>
+                    <span class="font-mono font-black text-rose-700">${formattedBal} ر.س</span>
+                    <span class="hidden md:inline-block text-[10px] bg-rose-600 text-white px-1.5 py-0.5 rounded-md">رصيد منخفض</span>
+                `;
+            } else {
+                pill.className = 'shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-300 shadow-xs transition text-[11px] sm:text-xs font-black mr-auto ml-2 sm:ml-3';
+                pill.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                    <span class="hidden sm:inline">محفظتي:</span>
+                    <span class="font-mono font-black text-emerald-800">${formattedBal} ر.س</span>
+                `;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', renderHeaderWalletPill);
+        window.addEventListener('wallet:updated', renderHeaderWalletPill);
+        if (document.readyState !== 'loading') {
+            renderHeaderWalletPill();
+        }
     }
 })();
