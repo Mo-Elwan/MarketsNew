@@ -37,6 +37,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="static/js/future_static_store.js"></script>
     <style>
         body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
@@ -242,6 +244,10 @@
                             <option value="تبوك">تبوك</option>
                         </select>
                     </div>
+                    <button type="button" onclick="openInteractiveFarmsMap()" class="px-3.5 py-1.5 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl text-xs font-black transition flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="map" class="w-3.5 h-3.5 text-naamaGold-300"></i>
+                        <span>الخريطة التفاعلية للمزارع والمنتجات</span>
+                    </button>
                     <a href="future_coldchain.html" class="px-3 py-1.5 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
                         <i data-lucide="truck" class="w-3.5 h-3.5"></i> سلاسل التبريد المرتبطة
                     </a>
@@ -324,6 +330,49 @@
         </div>
 
     </main>
+
+    <!-- نافذة منبثقة للخريطة التفاعلية الشاملة لمواقع المزارع والمنتجات المعروضة في المزاد -->
+    <div id="interactive-farms-map-modal" onclick="if(event.target===this) closeInteractiveFarmsMap()" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 p-4 sm:p-6 space-y-4 my-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-200 shrink-0">
+                        <i data-lucide="map" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-slate-900">الخريطة التفاعلية لمواقع المزارع والمنتجات المعروضة في المزاد</h3>
+                        <p class="text-[11px] text-slate-500">انقر على أي مزرعة على الخريطة أو من القائمة لعرض تفاصيل المنتج، المسافة، وبدء المزايدة مباشرة</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200 px-3 py-1 rounded-full">
+                        موقعك: <strong id="imap-buyer-city">الرياض</strong>
+                    </span>
+                    <button type="button" onclick="closeInteractiveFarmsMap()" class="p-2 text-slate-400 hover:text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                <!-- الخريطة التفاعلية Leaflet -->
+                <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative min-h-[360px] sm:min-h-[460px]">
+                    <div id="leaflet-farms-map" class="w-full h-[360px] sm:h-[460px] z-10"></div>
+                </div>
+
+                <!-- قائمة المزارع والمنتجات التفاعلية -->
+                <div class="lg:col-span-4 bg-slate-50 rounded-2xl border border-slate-200 p-3 flex flex-col">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 text-xs">
+                        <span class="font-black text-slate-900">المزارع والمنتجات النشطة</span>
+                        <span id="imap-farms-count" class="bg-mewa-700 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="imap-farms-list" class="space-y-2.5 overflow-y-auto max-h-[320px] sm:max-h-[410px] pr-0.5">
+                        <!-- تعبأ ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- نافذة منبثقة لعرض موقع المزرعة/المركز والمسافة والزمن المتوقع للوصول -->
     <div id="auction-map-modal" onclick="if(event.target===this) closeAuctionMapModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -707,7 +756,163 @@
                 countEl.innerText = `عرض ${list.length} من أصل ${(activeAuctions || []).length} مزاد نشط`;
             }
 
+            lastFilteredAuctions = list;
             renderAuctions(list);
+        }
+
+        let lastFilteredAuctions = [];
+        let interactiveMap = null;
+        let interactiveMarkers = [];
+
+        function openInteractiveFarmsMap() {
+            const modal = document.getElementById('interactive-farms-map-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+
+            const buyerSelect = document.getElementById('buyer-geo-city');
+            const buyerCity = buyerSelect ? buyerSelect.value : 'الرياض';
+            document.getElementById('imap-buyer-city').innerText = buyerCity;
+
+            const list = (lastFilteredAuctions && lastFilteredAuctions.length > 0) ? lastFilteredAuctions : (activeAuctions || []);
+            renderInteractiveMapList(list);
+
+            setTimeout(() => {
+                renderLeafletFarmsMap(list, buyerCity);
+            }, 120);
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        }
+
+        function closeInteractiveFarmsMap() {
+            const modal = document.getElementById('interactive-farms-map-modal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        function renderInteractiveMapList(list) {
+            const container = document.getElementById('imap-farms-list');
+            document.getElementById('imap-farms-count').innerText = list.length;
+
+            if (list.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs">لا توجد مزارع مطابقة للفلاتر الحالية</div>';
+                return;
+            }
+
+            container.innerHTML = list.map((auc, idx) => {
+                const lot = auc.lot || {};
+                const geo = computeGeoAndEta(lot);
+                const img = resolveProductImage(lot.commodity, lot.image_url);
+                return `
+                <div onclick="focusFarmOnMap(${idx})" class="p-3 rounded-xl bg-white border border-slate-200 hover:border-mewa-600 cursor-pointer transition shadow-2xs space-y-2 text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <img src="${img}" alt="${lot.commodity || ''}" class="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <div class="font-black text-slate-900 truncate">${lot.commodity || 'محصول زراعي'}</div>
+                            <div class="text-[10.5px] text-slate-500 truncate">${lot.farmer_name || 'مزرعة معتمدة'} • ${lot.farm_location || geo.originLabel}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[11px]">
+                        <span class="font-black text-emerald-700">${Number(auc.current_bid || 0).toFixed(2)} ر.س</span>
+                        <span class="text-sky-800 font-bold">${geo.distanceKm} كم • ${geo.etaText}</span>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderLeafletFarmsMap(list, buyerCity) {
+            if (typeof L === 'undefined') return;
+            const mapEl = document.getElementById('leaflet-farms-map');
+            if (!mapEl) return;
+
+            if (!interactiveMap) {
+                interactiveMap = L.map('leaflet-farms-map').setView([24.5, 44.5], 6);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(interactiveMap);
+            } else {
+                interactiveMap.invalidateSize();
+            }
+
+            interactiveMarkers.forEach(m => interactiveMap.removeLayer(m));
+            interactiveMarkers = [];
+
+            const bounds = [];
+
+            // دبوس موقع المشتري
+            const bCoords = CITY_COORDS[buyerCity] || CITY_COORDS['الرياض'];
+            const buyerIcon = L.divIcon({
+                className: '',
+                html: `<div style="background:#0284c7;color:#fff;padding:4px 10px;border-radius:999px;font-family:Tajawal,sans-serif;font-weight:900;font-size:11px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap;">📍 موقعك (${buyerCity})</div>`,
+                iconAnchor: [45, 15]
+            });
+            const bMarker = L.marker([bCoords.lat, bCoords.lng], { icon: buyerIcon }).addTo(interactiveMap);
+            interactiveMarkers.push(bMarker);
+            bounds.push([bCoords.lat, bCoords.lng]);
+
+            // دبابيس المزارع والمنتجات المعروضة
+            list.forEach((auc, idx) => {
+                const lot = auc.lot || {};
+                const assay = auc.assaying || {};
+                const geo = computeGeoAndEta(lot);
+                const origin = resolveLocationCoords(lot.farm_location || lot.governorate || lot.region);
+                // إزاحة بسيطة إذا تكررت نفس المدينة
+                const lat = origin.lat + (idx % 3 - 1) * 0.045;
+                const lng = origin.lng + ((idx % 2 === 0 ? 1 : -1) * 0.045);
+
+                const farmIcon = L.divIcon({
+                    className: '',
+                    html: `<div style="background:#00542c;color:#fff;padding:4px 10px;border-radius:12px;font-family:Tajawal,sans-serif;font-weight:900;font-size:11px;border:2px solid #e3b84c;box-shadow:0 4px 12px rgba(0,0,0,.28);white-space:nowrap;">🌱 ${lot.commodity ? lot.commodity.split(' ')[0] : 'مزرعة'} • ${Number(auc.current_bid || 0).toFixed(1)} ر.س</div>`,
+                    iconAnchor: [55, 16]
+                });
+
+                const img = resolveProductImage(lot.commodity, lot.image_url);
+                const popupHtml = `
+                    <div dir="rtl" style="font-family:Tajawal,sans-serif;min-width:220px;">
+                        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+                            <img src="${img}" style="width:46px;height:46px;border-radius:8px;object-fit:cover;border:1px solid #e2e8f0;" />
+                            <div>
+                                <div style="font-weight:900;font-size:13px;color:#0f172a;">${lot.commodity || 'محصول زراعي'}</div>
+                                <div style="font-size:11px;color:#64748b;">${lot.farmer_name || 'مزرعة معتمدة'}</div>
+                            </div>
+                        </div>
+                        <div style="font-size:11px;background:#f8fafc;padding:6px 8px;border-radius:8px;margin-bottom:8px;line-height:1.6;">
+                            <div><strong>الموقع:</strong> ${lot.farm_location || origin.city}</div>
+                            <div><strong>الكمية:</strong> ${Number(lot.quantity || 0).toLocaleString()} ${lot.unit || ''}</div>
+                            <div><strong>الدرجة:</strong> ${assay.quality_grade || 'ممتازة'}</div>
+                            <div><strong>أعلى عرض:</strong> <span style="color:#047857;font-weight:900;">${Number(auc.current_bid || 0).toFixed(2)} ر.س</span></div>
+                            <div><strong>المسافة / الوصول:</strong> ${geo.distanceKm} كم (${geo.etaText})</div>
+                        </div>
+                        <button onclick="bidFromInteractiveMap('${auc.auction_id}', '${auc.lot_id}', '${(lot.commodity || '').replace(/'/g, '')}', ${Number(auc.current_bid || 0)}, '${(lot.unit || 'صندوق').replace(/'/g, '')}', ${Number(lot.quantity || 1)})" style="width:100%;background:#00542c;color:#fff;font-weight:800;font-size:11.5px;padding:7px;border-radius:8px;border:none;cursor:pointer;">
+                            تقديم مزايدة على هذا المنتج
+                        </button>
+                    </div>
+                `;
+
+                const marker = L.marker([lat, lng], { icon: farmIcon }).addTo(interactiveMap).bindPopup(popupHtml);
+                marker._farmIndex = idx;
+                interactiveMarkers.push(marker);
+                bounds.push([lat, lng]);
+            });
+
+            if (bounds.length > 1) {
+                interactiveMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 10 });
+            }
+        }
+
+        function focusFarmOnMap(idx) {
+            if (!interactiveMap) return;
+            const marker = interactiveMarkers.find(m => m._farmIndex === idx);
+            if (marker) {
+                interactiveMap.flyTo(marker.getLatLng(), 10, { duration: 0.7 });
+                marker.openPopup();
+            }
+        }
+
+        function bidFromInteractiveMap(aucId, lotId, commodity, currentBid, unit, qty) {
+            closeInteractiveFarmsMap();
+            setAuctionRole('buyer');
+            if (typeof openBidModal === 'function') {
+                openBidModal(aucId, lotId, commodity, currentBid, unit, qty);
+            }
         }
 
         function openAuctionMapModal(farmLocation, farmerName, distanceKm, etaText) {
