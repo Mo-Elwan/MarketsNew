@@ -825,9 +825,21 @@
 
             if (!interactiveMap) {
                 interactiveMap = L.map('leaflet-farms-map').setView([24.5, 44.5], 6);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap'
-                }).addTo(interactiveMap);
+                const cartoVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                    subdomains: 'abcd',
+                    maxZoom: 19,
+                    attribution: '&copy; CARTO &copy; OpenStreetMap'
+                });
+                const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 19,
+                    attribution: '&copy; Esri'
+                });
+                cartoVoyager.on('tileerror', () => {
+                    if (!interactiveMap.hasLayer(esriStreet)) {
+                        esriStreet.addTo(interactiveMap);
+                    }
+                });
+                cartoVoyager.addTo(interactiveMap);
             } else {
                 interactiveMap.invalidateSize();
             }
@@ -841,8 +853,9 @@
             const bCoords = CITY_COORDS[buyerCity] || CITY_COORDS['الرياض'];
             const buyerIcon = L.divIcon({
                 className: '',
-                html: `<div style="background:#0284c7;color:#fff;padding:4px 10px;border-radius:999px;font-family:Tajawal,sans-serif;font-weight:900;font-size:11px;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap;">📍 موقعك (${buyerCity})</div>`,
-                iconAnchor: [45, 15]
+                iconSize: [0, 0],
+                iconAnchor: [0, 0],
+                html: `<div style="transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:4px;background:#0284c7;color:#fff;padding:5px 12px;border-radius:999px;font-family:Tajawal,sans-serif;font-weight:900;font-size:11.5px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;">📍 موقعك (${buyerCity})</div>`
             });
             const bMarker = L.marker([bCoords.lat, bCoords.lng], { icon: buyerIcon }).addTo(interactiveMap);
             interactiveMarkers.push(bMarker);
@@ -860,8 +873,9 @@
 
                 const farmIcon = L.divIcon({
                     className: '',
-                    html: `<div style="background:#00542c;color:#fff;padding:4px 10px;border-radius:12px;font-family:Tajawal,sans-serif;font-weight:900;font-size:11px;border:2px solid #e3b84c;box-shadow:0 4px 12px rgba(0,0,0,.28);white-space:nowrap;">🌱 ${lot.commodity ? lot.commodity.split(' ')[0] : 'مزرعة'} • ${Number(auc.current_bid || 0).toFixed(1)} ر.س</div>`,
-                    iconAnchor: [55, 16]
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0],
+                    html: `<div style="transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:4px;background:#00542c;color:#fff;padding:5px 11px;border-radius:12px;font-family:Tajawal,sans-serif;font-weight:900;font-size:11px;border:2px solid #e3b84c;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;">🌱 ${lot.commodity ? lot.commodity.split(' ')[0] : 'مزرعة'} • ${Number(auc.current_bid || 0).toFixed(1)} ر.س</div>`
                 });
 
                 const img = resolveProductImage(lot.commodity, lot.image_url);
