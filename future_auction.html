@@ -559,13 +559,11 @@
 
             const straightKm = haversineKm(origin.lat, origin.lng, buyerCoords.lat, buyerCoords.lng);
             const roadKm = straightKm < 5 ? 24 : Math.round(straightKm * 1.18);
-            // متوسط سرعة الشاحنة المبردة 85 كم/س + 30 دقيقة تجهيز وتحميل
-            const totalMinutes = Math.round((roadKm / 85) * 60 + 30);
+            // متوسط سرعة الشاحنة المبردة 85 كم/س + 30 دقيقة تجهيز وتحميل (بحد أدنى ساعة واحدة)
+            const totalMinutes = Math.max(60, Math.round((roadKm / 85) * 60 + 30));
             const hrs = Math.floor(totalMinutes / 60);
             const mins = totalMinutes % 60;
-            const etaText = hrs === 0
-                ? `${mins} دقيقة`
-                : (mins === 0 ? `${hrs} ساعة` : `${hrs} س و ${mins} د`);
+            const etaText = mins === 0 ? `${hrs} ساعة` : `${hrs} س و ${mins} د`;
 
             const originLabel = lot.fulfillment_mode === 'broker'
                 ? `مركز خدمة (${origin.city})`
