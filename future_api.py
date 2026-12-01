@@ -37,6 +37,7 @@ class CreateLotRequest(BaseModel):
     payment_method: Optional[str] = "مدى (Mada)"
     payment_status: Optional[str] = "paid"
     payment_ref: Optional[str] = ""
+    request_id: Optional[str] = ""
 
 class ScheduleInspectionRequest(BaseModel):
     assigned_inspector: str
@@ -176,7 +177,8 @@ def ensure_future_lots_columns(cursor):
         ("assigned_inspector", "TEXT DEFAULT ''"),
         ("scheduled_inspection_at", "TEXT DEFAULT ''"),
         ("sms_notified", "INTEGER DEFAULT 0"),
-        ("sms_message", "TEXT DEFAULT ''")
+        ("sms_message", "TEXT DEFAULT ''"),
+        ("request_id", "TEXT DEFAULT ''")
     ]:
         if col not in existing_cols:
             cursor.execute(f"ALTER TABLE future_lots ADD COLUMN {col} {col_type}")
@@ -191,6 +193,7 @@ def create_future_lot(data: CreateLotRequest):
     count = cursor.execute("SELECT COUNT(*) as c FROM future_lots").fetchone()["c"] + 1
     lot_id = f"SA-2026-{count:04d}"
     target_market_val = (data.target_market or "").strip()
+    req_id_val = (data.request_id or "").strip() or lot_id
 
     cursor.execute("""
     INSERT INTO future_lots (
@@ -198,8 +201,8 @@ def create_future_lot(data: CreateLotRequest):
         commodity, category, spoilage_tier, quantity, unit, target_market, scheduled_arrival,
         status, image_url, applicant_type, doc_number, region, governorate,
         fulfillment_mode, broker_name, reference_price, description,
-        inspection_fee, payment_method, payment_status, payment_ref
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'registered', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        inspection_fee, payment_method, payment_status, payment_ref, request_id
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'registered', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         lot_id, data.farmer_name, data.farmer_phone, data.farm_name, data.farm_location,
         data.saudi_gap_cert, data.commodity, data.category, data.spoilage_tier,
@@ -208,7 +211,7 @@ def create_future_lot(data: CreateLotRequest):
         data.governorate or "", data.fulfillment_mode or "direct",
         data.broker_name, data.reference_price or 0.0, data.description or "",
         data.inspection_fee or 150.0, data.payment_method or "مدى (Mada)",
-        data.payment_status or "paid", data.payment_ref or ""
+        data.payment_status or "paid", data.payment_ref or "", req_id_val
     ))
 
     conn.commit()
@@ -235,12 +238,13 @@ def schedule_lot_inspection(lot_id: str, data: ScheduleInspectionRequest):
         f"بتاريخ {data.scheduled_inspection_at} عبر الفني المختص {data.assigned_inspector}. المنصة الوطنية للتسويق."
     )
 
+    req_id = lot["request_id"] if "request_id" in lot.keys() and lot["request_id"] else lot_id
     cursor.execute("""
     UPDATE future_lots
     SET assigned_inspector = ?, scheduled_inspection_at = ?, sms_notified = 1, sms_message = ?,
         status = CASE WHEN status = 'registered' THEN 'scheduled' ELSE status END
-    WHERE lot_id = ?
-    """, (data.assigned_inspector, data.scheduled_inspection_at, sms_text, lot_id))
+    WHERE lot_id = ? OR (request_id IS NOT NULL AND request_id != '' AND request_id = ?)
+    """, (data.assigned_inspector, data.scheduled_inspection_at, sms_text, lot_id, req_id))
 
     conn.commit()
     conn.close()

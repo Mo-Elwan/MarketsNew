@@ -181,9 +181,9 @@
                 <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">
                     <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> إدارة طلبات الفحص الميداني والاعتماد المخبري
                 </div>
-                <h2 class="text-xl sm:text-2xl font-black">إدارة طلبات الفحص الميداني، الجدولة، وإصدار الشهادات</h2>
+                <h2 class="text-xl sm:text-2xl font-black">سجل طلبات الفحص الميداني، الجدولة، واعتماد الأصناف</h2>
                 <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed font-normal">
-                    استعراض طلبات الفحص المسددة الواردة من المزارعين والمنتجين، وتحديد موعد الفحص وتعيين الفني الفاحص مع إشعار مقدم الطلب برسالة نصية (SMS)، ثم تسجيل بيانات الفحص الميداني وإصدار الشهادة المعتمدة لإتاحة عرض المنتجات في المزاد.
+                    استعراض جدول طلبات الفحص الواردة من المزارعين مع التصفية حسب المنطقة والمحافظة واسم المزرعة وعرض الموقع على الخريطة، ثم تحديد موعد الفحص وإشعار مقدم الطلب برسالة نصية، ليقوم الفني الفاحص بعدها بتسجيل نتائج الفحص على مستوى كل صنف وإصدار الشهادات المعتمدة.
                 </p>
             </div>
             <div class="grid grid-cols-3 gap-2.5 text-center flex-shrink-0">
@@ -197,214 +197,235 @@
                 </div>
                 <div class="bg-white/10 backdrop-blur-md px-3.5 py-3 rounded-xl border border-white/20">
                     <div class="text-xl font-black text-emerald-300" id="stat-graded-count">0</div>
-                    <div class="text-[10.5px] text-emerald-100 font-bold">شهادات معتمدة</div>
+                    <div class="text-[10.5px] text-emerald-100 font-bold">أصناف معتمدة</div>
                 </div>
             </div>
         </div>
 
-        <!-- مساحة العمل الرئيسية: قائمة الطلبات الواردة + معالجة الطلب (جدولة + فحص وإصدار شهادة) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- العمود الأيمن (5 أعمدة): طلبات الفحص الواردة من المزارعين -->
-            <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-mewa-600">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
-                            <i data-lucide="inbox" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm sm:text-base font-black text-slate-900">1. طلبات الفحص الواردة</h3>
-                            <p class="text-[11px] text-slate-500">اختر طلباً لتحديد الموعد والفاحص أو تسجيل النتائج</p>
-                        </div>
+        <!-- 1. جدول طلبات الفحص الكامل مع الفلاتر وزر الخريطة -->
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 naama-card border-t-4 border-t-mewa-600">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100 shrink-0">
+                        <i data-lucide="table-2" class="w-5 h-5"></i>
                     </div>
-                    <button type="button" onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:bg-mewa-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition flex items-center gap-1">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-slate-900">جدول طلبات الفحص الميداني الواردة</h3>
+                        <p class="text-xs text-slate-500">تصفية الطلبات حسب المنطقة والمحافظة واسم المزرعة، مع إمكانية عرض الموقع على الخريطة أو استعراض تفاصيل الطلب</p>
+                    </div>
+                </div>
+                <button type="button" onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:bg-mewa-50 px-3.5 py-2 rounded-xl border border-slate-200 transition flex items-center gap-1.5 self-start sm:self-auto">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>تحديث الجدول</span>
+                </button>
+            </div>
+
+            <!-- شريط الفلاتر المتعددة -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">المنطقة الإدارية</label>
+                    <select id="filter-region" onchange="onFilterRegionChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        <option value="all">جميع المناطق</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">المحافظة</label>
+                    <select id="filter-governorate" onchange="applyTableFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        <option value="all">جميع المحافظات</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">اسم المزرعة / مقدم الطلب</label>
+                    <input type="text" id="filter-farm" oninput="applyTableFilters()" placeholder="ابحث باسم المزرعة أو الرقم..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-medium focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1">حالة الطلب</label>
+                    <select id="filter-status" onchange="applyTableFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        <option value="all">جميع الحالات</option>
+                        <option value="registered">بانتظار الجدولة</option>
+                        <option value="scheduled">مجدول للفحص الميداني</option>
+                        <option value="graded">تم الفحص وإصدار الشهادة</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="button" onclick="resetTableFilters()" class="w-full px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-xl border border-slate-300 transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>إعادة ضبط الفلاتر</span>
                     </button>
                 </div>
-
-                <!-- فلاتر سريعة للطلبات -->
-                <div class="flex items-center gap-1.5 text-[11px] font-bold">
-                    <button type="button" onclick="setRequestFilter('all')" id="req-filter-all" class="px-3 py-1.5 rounded-xl bg-mewa-700 text-white transition">الكل</button>
-                    <button type="button" onclick="setRequestFilter('registered')" id="req-filter-registered" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">بانتظار الجدولة</button>
-                    <button type="button" onclick="setRequestFilter('scheduled')" id="req-filter-scheduled" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">مجدولة للفحص</button>
-                </div>
-
-                <div id="incoming-requests-list" class="space-y-3 max-h-[680px] overflow-y-auto pr-1">
-                    <div class="text-center py-10 text-slate-400 text-xs">جاري تحميل طلبات الفحص الواردة...</div>
-                </div>
             </div>
 
-            <!-- العمود الأيسر (7 أعمدة): لوحة جدولة الفحص + نموذج الفني الفاحص -->
-            <div class="lg:col-span-7 space-y-6">
+            <!-- جدول الطلبات -->
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs">
+                    <thead class="bg-slate-100 text-slate-700 font-black border-b border-slate-200">
+                        <tr>
+                            <th class="px-4 py-3.5 whitespace-nowrap">رقم الطلب</th>
+                            <th class="px-4 py-3.5 whitespace-nowrap">اسم المزرعة / مقدم الطلب</th>
+                            <th class="px-4 py-3.5 whitespace-nowrap">المنطقة والمحافظة</th>
+                            <th class="px-4 py-3.5">الأصناف المطلوب فحصها</th>
+                            <th class="px-4 py-3.5 whitespace-nowrap">السوق المستهدف</th>
+                            <th class="px-4 py-3.5 whitespace-nowrap">الحالة والسداد</th>
+                            <th class="px-4 py-3.5 text-center whitespace-nowrap">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requests-table-body" class="divide-y divide-slate-100 bg-white">
+                        <tr>
+                            <td colspan="7" class="px-4 py-10 text-center text-slate-400">جاري تحميل جدول طلبات الفحص...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-                <!-- بطاقة تفاصيل الطلب المحدد -->
-                <div id="selected-request-banner" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 hidden">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <span id="sel-lot-id" class="font-mono font-black text-sm text-mewa-800 bg-mewa-50 px-3 py-1 rounded-xl border border-mewa-200">SA-2026-0106</span>
-                            <h4 id="sel-commodity" class="text-sm sm:text-base font-black text-slate-900">طماطم محمية فاخرة</h4>
-                        </div>
-                        <span id="sel-payment-badge" class="inline-flex items-center gap-1 text-[11px] font-black text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> تم سداد رسوم الفحص (150 ر.س)
-                        </span>
-                    </div>
+        <!-- 2. لوحة استعراض تفاصيل الطلب الكاملة والجدولة والفحص (تظهر عند الضغط على استعراض الطلب) -->
+        <section id="request-details-panel" class="hidden space-y-6">
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <!-- بطاقة تفاصيل الطلب الكاملة -->
+            <div class="bg-white rounded-2xl p-6 border-2 border-mewa-600 shadow-md space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span id="det-req-id" class="font-mono font-black text-sm text-white bg-mewa-700 px-3.5 py-1.5 rounded-xl">REQ-2026-5001</span>
                         <div>
-                            <span class="text-slate-400 block text-[10.5px]">مقدم الطلب:</span>
-                            <strong id="sel-farmer" class="text-slate-800 font-bold">--</strong>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block text-[10.5px]">الموقع والمنطقة:</span>
-                            <strong id="sel-location" class="text-slate-800 font-bold">--</strong>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block text-[10.5px]">الكمية:</span>
-                            <strong id="sel-qty" class="text-emerald-800 font-black">--</strong>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block text-[10.5px]">السوق المستهدف:</span>
-                            <strong id="sel-market" class="text-slate-700 font-bold">--</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- المرحلة 2: تحديد موعد الفحص واختيار الموظف الفاحص وإشعار SMS -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-naamaGold-500">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-200">
-                                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm sm:text-base font-black text-slate-900">2. تحديد موعد الفحص الميداني وإشعار مقدم الطلب (SMS)</h3>
-                                <p class="text-[11px] text-slate-500">تعيين الموظف الفاحص وإرسال رسالة نصية تلقائية بموعد وتاريخ الفحص</p>
-                            </div>
-                        </div>
-                        <span id="schedule-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">بانتظار الجدولة</span>
-                    </div>
-
-                    <form id="schedule-form" onsubmit="submitInspectionSchedule(event)" class="space-y-4 text-xs">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">تاريخ ووقت الفحص *</label>
-                                <input type="datetime-local" id="sched_datetime" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-bold">
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">الموظف / الفني الفاحص *</label>
-                                <select id="sched_inspector" required onchange="syncInspectorName(this.value)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-bold">
-                                    <option value="م. فهد القحطاني">م. فهد القحطاني (فاحص جودة أول)</option>
-                                    <option value="م. تركي الشمري">م. تركي الشمري (مفتش ميداني معتمد)</option>
-                                    <option value="م. عبد الله الدوسري">م. عبد الله الدوسري (أخصائي مختبرات)</option>
-                                    <option value="م. خالد العتيبي">م. خالد العتيبي (فاحص منتجات زراعية)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">رقم جوال مقدم الطلب (SMS)</label>
-                                <input type="text" id="sched_phone" value="0551122334" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-mono font-bold">
-                            </div>
-                        </div>
-
-                        <div id="sms-confirmation-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
-                            <div class="flex items-center gap-2 text-emerald-900 font-black">
-                                <i data-lucide="message-square-check" class="w-4 h-4 text-emerald-600"></i>
-                                <span>تم إرسال رسالة نصية (SMS) لمقدم الطلب بنجاح</span>
-                            </div>
-                            <p id="sms-preview-text" class="text-[11.5px] text-emerald-800 leading-relaxed font-medium bg-white/80 p-2.5 rounded-lg border border-emerald-100"></p>
-                        </div>
-
-                        <div class="flex justify-end">
-                            <button type="submit" id="schedule-submit-btn" class="px-5 py-2.5 bg-naamaGold-500 hover:bg-naamaGold-600 text-mewa-900 font-black rounded-xl shadow-sm transition flex items-center gap-2">
-                                <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>اعتماد الموعد وإشعار مقدم الطلب (SMS)</span>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- المرحلة 3: تسجيل بيانات الفحص وإصدار الشهادة واعتماد المنتجات -->
-                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-mewa-600">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
-                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm sm:text-base font-black text-slate-900">3. تسجيل نتائج الفحص الميداني وإصدار الشهادة</h3>
-                                <p class="text-[11px] text-slate-500">يقوم الفني الفاحص بتسجيل نتائج اختبار العينات واعتماد المنتجات لطرحها في المزاد</p>
-                            </div>
+                            <h3 id="det-farmer-name" class="text-base sm:text-lg font-black text-slate-900">مزرعة واحة الخرج العضوية</h3>
+                            <p id="det-doc-info" class="text-xs text-slate-500 font-medium">سجل زراعي / سعودي جاب: AGRI-2026-98124</p>
                         </div>
                     </div>
-
-                    <form id="assaying-form" onsubmit="submitAssaying(event)" class="space-y-4 text-xs">
-                        <input type="hidden" id="a_lot_id" required>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">اسم الفني الفاحص *</label>
-                                <input type="text" id="a_inspector" required value="م. فهد القحطاني" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">المختبر / الوحدة الميدانية *</label>
-                                <input type="text" id="a_lab" required value="الوحدة الميدانية المتنقلة — مختبر الجودة المركزي" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">نسبة النقاوة %</label>
-                                <input type="number" step="0.1" id="a_purity" required value="99.2" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">نسبة الرطوبة %</label>
-                                <input type="number" step="0.1" id="a_moisture" required value="88.5" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">نسبة العيوب %</label>
-                                <input type="number" step="0.1" id="a_defect" required value="1.2" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">الحلاوة (Brix)</label>
-                                <input type="number" step="0.1" id="a_brix" value="5.8" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">درجة الجودة المعتمدة *</label>
-                                <select id="a_grade" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-bold text-emerald-800 bg-emerald-50/40 focus:ring-2 focus:ring-mewa-600 focus:outline-none">
-                                    <option value="الدرجة الممتازة (فاخر)">الدرجة الممتازة (فاخر)</option>
-                                    <option value="الدرجة الأولى">الدرجة الأولى</option>
-                                    <option value="الدرجة الثانية">الدرجة الثانية</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">السعر الاسترشادي المعتمد (ر.س) *</label>
-                                <input type="number" step="0.05" id="a_ref_price" required value="28.50" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-black text-emerald-800 bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">ملاحظات الفحص الميداني واعتماد المنتجات</label>
-                            <textarea id="a_notes" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none" placeholder="ملاحظات اختبار العينات في الموقع...">تمت زيارة الموقع وسحب العينات، المحصول مطابق لاشتراطات الجودة والسلامة ومعتمد للعرض في المزاد الوطني.</textarea>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs sm:text-sm">
-                            <i data-lucide="award" class="w-4 h-4 text-naamaGold-300"></i>
-                            <span>اعتماد المنتجات وإصدار شهادة الفحص</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openMapForCurrentRequest()" class="px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold text-xs transition flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sky-600"></i>
+                            <span>عرض الموقع على الخريطة</span>
                         </button>
-                    </form>
+                        <button type="button" onclick="closeDetailsPanel()" class="p-2 text-slate-400 hover:text-slate-700 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 transition" title="إغلاق التفاصيل">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
                 </div>
 
-            </div>
-        </div>
+                <!-- شبكة البيانات التفصيلية للطلب -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                    <div>
+                        <span class="text-slate-400 block text-[10.5px]">صفة مقدم الطلب:</span>
+                        <strong id="det-applicant-type" class="text-slate-800 font-black">--</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10.5px]">رقم الجوال:</span>
+                        <strong id="det-phone" class="text-slate-800 font-mono font-bold">--</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10.5px]">المنطقة والمحافظة:</span>
+                        <strong id="det-location" class="text-slate-800 font-bold">--</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10.5px]">السوق المستهدف:</span>
+                        <strong id="det-market" class="text-slate-800 font-bold">--</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10.5px]">آلية البيع والتسليم:</span>
+                        <strong id="det-fulfillment" class="text-slate-800 font-bold">--</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[10.5px]">سداد رسوم الفحص:</span>
+                        <strong id="det-payment" class="text-emerald-700 font-black">--</strong>
+                    </div>
+                </div>
 
-        <!-- سجل الشهادات الصادرة والمنتجات المعتمدة -->
+                <!-- جدول الأصناف المشمولة في هذا الطلب -->
+                <div class="space-y-2">
+                    <h4 class="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="package" class="w-4 h-4 text-mewa-600"></i>
+                        <span>الأصناف المشمولة في الطلب (<span id="det-items-count">0</span> أصناف):</span>
+                    </h4>
+                    <div id="det-items-summary" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- تعبأ ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- مرحلة الجدولة: تحديد موعد الفحص واختيار الموظف الفاحص وإشعار مقدم الطلب (SMS) -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-naamaGold-500">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-200">
+                            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black text-slate-900">تحديد موعد الفحص الميداني واختيار الفني الفاحص وإشعار (SMS)</h3>
+                            <p class="text-[11px] text-slate-500">عند اعتماد الموعد يتم إرسال رسالة نصية لمقدم الطلب وتفعيل نموذج تسجيل نتائج الفحص الميداني لكل صنف</p>
+                        </div>
+                    </div>
+                    <span id="schedule-status-pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start sm:self-auto">بانتظار تحديد الموعد</span>
+                </div>
+
+                <form id="schedule-form" onsubmit="submitInspectionSchedule(event)" class="space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">تاريخ ووقت الفحص الميداني *</label>
+                            <input type="datetime-local" id="sched_datetime" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">الموظف / الفني الفاحص *</label>
+                            <select id="sched_inspector" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-bold">
+                                <option value="م. فهد القحطاني">م. فهد القحطاني (فاحص جودة أول)</option>
+                                <option value="م. تركي الشمري">م. تركي الشمري (مفتش ميداني معتمد)</option>
+                                <option value="م. عبد الله الدوسري">م. عبد الله الدوسري (أخصائي مختبرات)</option>
+                                <option value="م. خالد العتيبي">م. خالد العتيبي (فاحص منتجات زراعية)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">رقم جوال مقدم الطلب للإشعار (SMS) *</label>
+                            <input type="text" id="sched_phone" value="0551122334" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-mono font-bold">
+                        </div>
+                    </div>
+
+                    <div id="sms-confirmation-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
+                        <div class="flex items-center gap-2 text-emerald-900 font-black">
+                            <i data-lucide="message-square-check" class="w-4 h-4 text-emerald-600"></i>
+                            <span>تم اعتماد الموعد وإرسال رسالة نصية (SMS) لمقدم الطلب بنجاح</span>
+                        </div>
+                        <p id="sms-preview-text" class="text-[11.5px] text-emerald-800 leading-relaxed font-medium bg-white/80 p-2.5 rounded-lg border border-emerald-100"></p>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" id="schedule-submit-btn" class="px-6 py-2.5 bg-naamaGold-500 hover:bg-naamaGold-600 text-mewa-900 font-black rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>اعتماد الموعد وإشعار مقدم الطلب (SMS)</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- مرحلة تسجيل نتائج الفحص الميداني (مخفية افتراضياً ولا تظهر إلا بعد تحديد موعد الفحص) -->
+            <div id="field-inspection-section" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 naama-card border-t-4 border-t-mewa-600">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                            <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black text-slate-900">تسجيل نتائج الفحص الميداني وإصدار الشهادة (على مستوى كل صنف)</h3>
+                            <p class="text-[11px] text-slate-500">يقوم الفني الفاحص المختص بتسجيل نتائج اختبار العينات واعتماد كل صنف على حدة لإصدار شهادته</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-black px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        الفاحص المكلف: <span id="insp-assigned-lbl">--</span>
+                    </span>
+                </div>
+
+                <!-- بطاقات الفحص على مستوى كل صنف -->
+                <div id="per-item-inspection-list" class="space-y-4">
+                    <!-- تعبأ ديناميكياً لكل صنف في الطلب -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. سجل الشهادات الصادرة والمنتجات المعتمدة -->
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
-                    <h3 class="text-base sm:text-lg font-black text-slate-900">سجل الشهادات الصادرة والمنتجات المعتمدة</h3>
-                    <p class="text-xs text-slate-500">بعد إصدار الشهادة يصبح بإمكان البائع عرض المنتجات مباشرة في قاعة المزاد الوطني</p>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">سجل الشهادات الصادرة والأصناف المعتمدة</h3>
+                    <p class="text-xs text-slate-500">بعد إصدار الشهادة يصبح بإمكان البائع عرض الأصناف المعتمدة في قاعة المزاد الوطني</p>
                 </div>
                 <a href="future_farmer_certificates.html" class="text-xs font-bold text-mewa-700 hover:underline flex items-center gap-1">
                     <span>عرض شاشة شهادات البائع</span>
@@ -418,6 +439,44 @@
         </section>
 
     </main>
+
+    <!-- نافذة منبثقة لعرض موقع المزرعة على الخريطة -->
+    <div id="map-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center border border-sky-200">
+                        <i data-lucide="map-pinned" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="map-farm-title" class="text-sm sm:text-base font-black text-slate-900">موقع المزرعة على الخريطة</h3>
+                        <p id="map-farm-subtitle" class="text-[11px] text-slate-500">--</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMapModal()" class="p-2 text-slate-400 hover:text-slate-700 bg-slate-50 rounded-xl">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div><span class="text-slate-400 block text-[10px]">المنطقة:</span><strong id="map-region" class="text-slate-800">--</strong></div>
+                <div><span class="text-slate-400 block text-[10px]">المحافظة:</span><strong id="map-gov" class="text-slate-800">--</strong></div>
+                <div><span class="text-slate-400 block text-[10px]">الإحداثيات:</span><strong id="map-coords" class="text-mewa-700 font-mono">--</strong></div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 h-72 relative">
+                <iframe id="map-iframe" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <span class="text-[11px] text-slate-500">يتم استخدام الموقع لتوجيه الفني الفاحص لأقرب مسار للمزرعة</span>
+                <a id="map-google-link" href="#" target="_blank" rel="noopener" class="px-4 py-2 bg-mewa-700 hover:bg-mewa-800 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>فتح في خرائط Google</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- تذييل الصفحة الرسمي -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500 no-print">
@@ -447,9 +506,31 @@
             if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
+        const LOCATION_COORDS = {
+            "الخرج": { lat: 24.1556, lng: 47.3118 },
+            "مدينة الرياض": { lat: 24.7136, lng: 46.6753 },
+            "الرياض": { lat: 24.7136, lng: 46.6753 },
+            "بريدة": { lat: 26.3260, lng: 43.9750 },
+            "القصيم": { lat: 26.3260, lng: 43.9750 },
+            "عنيزة": { lat: 26.0840, lng: 43.9935 },
+            "بقعاء": { lat: 27.8878, lng: 42.3983 },
+            "حائل": { lat: 27.5114, lng: 41.7208 },
+            "جدة": { lat: 21.4858, lng: 39.1925 },
+            "مكة المكرمة": { lat: 21.3891, lng: 39.8579 },
+            "الطائف": { lat: 21.2703, lng: 40.4158 },
+            "الأحساء": { lat: 25.3833, lng: 49.5867 },
+            "الهفوف": { lat: 25.3833, lng: 49.5867 },
+            "الدمام": { lat: 26.4207, lng: 50.0888 },
+            "المنطقة الشرقية": { lat: 26.4207, lng: 50.0888 },
+            "المدينة المنورة": { lat: 24.5247, lng: 39.5692 },
+            "أبها": { lat: 18.2164, lng: 42.5053 },
+            "عسير": { lat: 18.2164, lng: 42.5053 },
+            "وادي الدواسر": { lat: 20.4631, lng: 44.7928 }
+        };
+
         let allLots = [];
-        let selectedLotId = null;
-        let currentRequestFilter = 'all';
+        let groupedRequests = [];
+        let activeRequestId = null;
 
         function showToast(message, isError = false) {
             const toast = document.getElementById('toast');
@@ -464,28 +545,79 @@
 
         function setDefaultScheduleTime() {
             const input = document.getElementById('sched_datetime');
-            if (input && !input.value) {
+            if (input) {
                 const d = new Date();
                 d.setHours(d.getHours() + 3);
                 input.value = d.toISOString().slice(0, 16);
             }
         }
 
-        function syncInspectorName(val) {
-            const inp = document.getElementById('a_inspector');
-            if (inp && val) inp.value = val;
+        function extractRegionAndGov(lot) {
+            let reg = (lot.region || '').trim();
+            let gov = (lot.governorate || '').trim();
+            if (!reg || !gov) {
+                const loc = (lot.farm_location || '').trim();
+                const parts = loc.split('-').map(s => s.trim()).filter(Boolean);
+                if (parts.length >= 2) {
+                    if (!gov) gov = parts[0];
+                    if (!reg) reg = parts[1].replace('منطقة ', '');
+                } else if (parts.length === 1) {
+                    if (!gov) gov = parts[0];
+                    if (!reg) reg = parts[0];
+                }
+            }
+            return {
+                region: reg || 'الرياض',
+                governorate: gov || 'الخرج'
+            };
         }
 
-        function setRequestFilter(filter) {
-            currentRequestFilter = filter;
-            ['all', 'registered', 'scheduled'].forEach(f => {
-                const btn = document.getElementById(`req-filter-${f}`);
-                if (!btn) return;
-                btn.className = f === filter
-                    ? 'px-3 py-1.5 rounded-xl bg-mewa-700 text-white transition'
-                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        function buildGroupedRequests(lots) {
+            const map = new Map();
+            lots.forEach(lot => {
+                const reqId = (lot.request_id && String(lot.request_id).trim()) ? lot.request_id.trim() : lot.lot_id;
+                const locInfo = extractRegionAndGov(lot);
+                if (!map.has(reqId)) {
+                    map.set(reqId, {
+                        request_id: reqId,
+                        farmer_name: lot.farmer_name,
+                        farmer_phone: lot.farmer_phone || '0551122334',
+                        farm_location: lot.farm_location || `${locInfo.governorate} - ${locInfo.region}`,
+                        region: locInfo.region,
+                        governorate: locInfo.governorate,
+                        applicant_type: lot.applicant_type || 'farm',
+                        doc_number: lot.doc_number || lot.saudi_gap_cert || '',
+                        target_market: lot.target_market || '',
+                        fulfillment_mode: lot.fulfillment_mode || 'direct',
+                        broker_name: lot.broker_name || null,
+                        payment_status: lot.payment_status || 'paid',
+                        payment_method: lot.payment_method || 'مدى (Mada)',
+                        payment_ref: lot.payment_ref || 'PAY-2026-8841',
+                        inspection_fee: lot.inspection_fee || 150.0,
+                        assigned_inspector: lot.assigned_inspector || '',
+                        scheduled_inspection_at: lot.scheduled_inspection_at || '',
+                        sms_notified: Boolean(lot.sms_notified),
+                        sms_message: lot.sms_message || '',
+                        created_at: lot.created_at || '',
+                        items: []
+                    });
+                }
+                const grp = map.get(reqId);
+                grp.items.push(lot);
+                if (lot.assigned_inspector && !grp.assigned_inspector) grp.assigned_inspector = lot.assigned_inspector;
+                if (lot.scheduled_inspection_at && !grp.scheduled_inspection_at) grp.scheduled_inspection_at = lot.scheduled_inspection_at;
+                if (lot.sms_notified) grp.sms_notified = true;
+                if (lot.sms_message && !grp.sms_message) grp.sms_message = lot.sms_message;
             });
-            renderIncomingRequests();
+
+            return Array.from(map.values()).map(grp => {
+                const allGraded = grp.items.every(it => Boolean(it.assaying));
+                const anyScheduled = grp.sms_notified || grp.items.some(it => it.status === 'scheduled' || it.status === 'graded' || it.status === 'auction_active');
+                if (allGraded) grp.overall_status = 'graded';
+                else if (anyScheduled) grp.overall_status = 'scheduled';
+                else grp.overall_status = 'registered';
+                return grp;
+            });
         }
 
         async function loadAssayingLots() {
@@ -509,148 +641,366 @@
         }
 
         function afterLotsLoaded() {
-            const pendingCount = allLots.filter(l => l.status === 'registered').length;
-            const scheduledCount = allLots.filter(l => l.status === 'scheduled').length;
-            const gradedCount = allLots.filter(l => l.assaying).length;
+            groupedRequests = buildGroupedRequests(allLots);
 
-            document.getElementById('stat-pending-count').innerText = pendingCount;
-            document.getElementById('stat-scheduled-count').innerText = scheduledCount;
-            document.getElementById('stat-graded-count').innerText = gradedCount;
+            const pendingReqs = groupedRequests.filter(r => r.overall_status === 'registered').length;
+            const scheduledReqs = groupedRequests.filter(r => r.overall_status === 'scheduled').length;
+            const gradedItems = allLots.filter(l => l.assaying).length;
 
-            renderIncomingRequests();
+            document.getElementById('stat-pending-count').innerText = pendingReqs;
+            document.getElementById('stat-scheduled-count').innerText = scheduledReqs;
+            document.getElementById('stat-graded-count').innerText = gradedItems;
+
+            populateFilterOptions();
+            applyTableFilters();
             renderCertificates(allLots);
 
-            // Auto-select first incoming (registered or scheduled) lot, or keep current selection
-            const incoming = allLots.filter(l => l.status === 'registered' || l.status === 'scheduled');
-            if (!selectedLotId || !allLots.some(l => l.lot_id === selectedLotId)) {
-                const target = incoming[0] || allLots[0];
-                if (target) selectLotForInspection(target.lot_id);
-            } else {
-                selectLotForInspection(selectedLotId);
+            if (activeRequestId) {
+                const stillExists = groupedRequests.find(r => r.request_id === activeRequestId);
+                if (stillExists) {
+                    renderDetailsPanel(stillExists);
+                }
             }
         }
 
-        function renderIncomingRequests() {
-            const container = document.getElementById('incoming-requests-list');
-            let incoming = allLots.filter(l => l.status === 'registered' || l.status === 'scheduled' || !l.assaying);
+        function populateFilterOptions() {
+            const regSelect = document.getElementById('filter-region');
+            const prevReg = regSelect.value;
+            const regions = Array.from(new Set(groupedRequests.map(r => r.region).filter(Boolean)));
+            regSelect.innerHTML = '<option value="all">جميع المناطق</option>' +
+                regions.map(r => `<option value="${r}">${r}</option>`).join('');
+            if (regions.includes(prevReg)) regSelect.value = prevReg;
 
-            if (currentRequestFilter === 'registered') {
-                incoming = incoming.filter(l => l.status === 'registered');
-            } else if (currentRequestFilter === 'scheduled') {
-                incoming = incoming.filter(l => l.status === 'scheduled');
-            }
+            updateGovernorateFilterOptions();
+        }
 
-            if (incoming.length === 0) {
-                container.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">لا توجد طلبات فحص واردة مطابقة للتصفية الحالية</div>';
+        function onFilterRegionChange() {
+            updateGovernorateFilterOptions();
+            applyTableFilters();
+        }
+
+        function updateGovernorateFilterOptions() {
+            const selectedReg = document.getElementById('filter-region').value;
+            const govSelect = document.getElementById('filter-governorate');
+            const prevGov = govSelect.value;
+            const filtered = selectedReg === 'all'
+                ? groupedRequests
+                : groupedRequests.filter(r => r.region === selectedReg);
+            const govs = Array.from(new Set(filtered.map(r => r.governorate).filter(Boolean)));
+            govSelect.innerHTML = '<option value="all">جميع المحافظات</option>' +
+                govs.map(g => `<option value="${g}">${g}</option>`).join('');
+            if (govs.includes(prevGov)) govSelect.value = prevGov;
+        }
+
+        function resetTableFilters() {
+            document.getElementById('filter-region').value = 'all';
+            updateGovernorateFilterOptions();
+            document.getElementById('filter-governorate').value = 'all';
+            document.getElementById('filter-farm').value = '';
+            document.getElementById('filter-status').value = 'all';
+            applyTableFilters();
+        }
+
+        function applyTableFilters() {
+            const reg = document.getElementById('filter-region').value;
+            const gov = document.getElementById('filter-governorate').value;
+            const farmQuery = (document.getElementById('filter-farm').value || '').trim().toLowerCase();
+            const status = document.getElementById('filter-status').value;
+
+            const filtered = groupedRequests.filter(r => {
+                if (reg !== 'all' && r.region !== reg) return false;
+                if (gov !== 'all' && r.governorate !== gov) return false;
+                if (status !== 'all' && r.overall_status !== status) return false;
+                if (farmQuery) {
+                    const txt = `${r.request_id} ${r.farmer_name} ${r.doc_number} ${r.items.map(i => i.commodity).join(' ')}`.toLowerCase();
+                    if (!txt.includes(farmQuery)) return false;
+                }
+                return true;
+            });
+
+            renderRequestsTable(filtered);
+        }
+
+        function renderRequestsTable(requests) {
+            const tbody = document.getElementById('requests-table-body');
+            if (requests.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-10 text-center text-slate-400">لا توجد طلبات مطابقة لمعايير البحث والتصفية</td></tr>`;
                 return;
             }
 
-            container.innerHTML = incoming.map(lot => {
-                const isSelected = lot.lot_id === selectedLotId;
-                const isScheduled = lot.status === 'scheduled' || lot.sms_notified;
-                const borderClass = isSelected
-                    ? 'border-2 border-mewa-700 bg-mewa-50/40 shadow-sm'
-                    : 'border border-slate-200 bg-white hover:border-mewa-600';
+            tbody.innerHTML = requests.map(r => {
+                let statusBadge = '';
+                if (r.overall_status === 'registered') {
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-amber-100 text-amber-800 border border-amber-200 inline-block">بانتظار الجدولة</span>';
+                } else if (r.overall_status === 'scheduled') {
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-sky-100 text-sky-800 border border-sky-200 inline-block">مجدول للفحص • SMS ✔</span>';
+                } else {
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block">تم الفحص وإصدار الشهادة</span>';
+                }
 
-                const statusPill = isScheduled
-                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-200">مجدول • SMS مرسل ✔</span>`
-                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-200">طلب جديد بانتظار الجدولة</span>`;
+                const itemsSummary = r.items.map(it =>
+                    `<span class="inline-flex items-center gap-1 bg-slate-100 text-slate-800 px-2 py-0.5 rounded-lg text-[10.5px] font-bold border border-slate-200">${it.commodity} (${Number(it.quantity).toLocaleString()} ${it.unit})</span>`
+                ).join(' ');
+
+                const marketText = (r.target_market && r.target_market.trim()) ? r.target_market : 'مفتوح لجميع الأسواق';
+                const rowHighlight = r.request_id === activeRequestId ? 'bg-mewa-50/50' : 'hover:bg-slate-50/80';
 
                 return `
-                <div onclick="selectLotForInspection('${lot.lot_id}')" class="p-4 rounded-2xl cursor-pointer transition space-y-2.5 ${borderClass}">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono font-black text-xs text-mewa-800 bg-white px-2.5 py-0.5 rounded-lg border border-mewa-200">${lot.lot_id}</span>
-                        ${statusPill}
-                    </div>
-                    <div>
-                        <h4 class="text-xs sm:text-sm font-black text-slate-900">${lot.commodity}</h4>
-                        <p class="text-[11px] text-slate-500 mt-0.5">${lot.farmer_name} • ${lot.farm_location || 'المملكة'}</p>
-                    </div>
-                    <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
-                        <span class="font-bold text-slate-700">${Number(lot.quantity).toLocaleString()} ${lot.unit}</span>
-                        <span class="text-emerald-700 font-bold flex items-center gap-1">
-                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> رسوم الفحص مسددة
-                        </span>
-                    </div>
-                    ${isScheduled && lot.assigned_inspector ? `
-                    <div class="text-[10.5px] bg-sky-50 text-sky-900 px-2.5 py-1.5 rounded-lg border border-sky-100 flex items-center justify-between">
-                        <span>الفاحص: <strong>${lot.assigned_inspector}</strong></span>
-                        <span class="font-mono">${(lot.scheduled_inspection_at || '').replace('T', ' ')}</span>
-                    </div>` : ''}
-                </div>`;
+                <tr class="transition ${rowHighlight}">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                        <span class="font-mono font-black text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-lg border border-mewa-200">${r.request_id}</span>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <div class="font-black text-slate-900">${r.farmer_name}</div>
+                        <div class="text-[10.5px] text-slate-400 font-mono mt-0.5">${r.doc_number || 'موثق'}</div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                        <div class="font-bold text-slate-800">${r.region}</div>
+                        <div class="text-[11px] text-slate-500">${r.governorate}</div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <div class="flex flex-wrap gap-1 max-w-xs">${itemsSummary}</div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap text-slate-700 font-bold">
+                        ${marketText}
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap space-y-1">
+                        <div>${statusBadge}</div>
+                        <div class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> رسوم مسددة (${r.inspection_fee} ر.س)
+                        </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                        <div class="flex items-center justify-center gap-2">
+                            <button type="button" onclick="openMapModal('${r.request_id}')" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold text-[11px] transition flex items-center gap-1" title="إظهار موقع المزرعة على الخريطة">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-600"></i>
+                                <span>الخريطة</span>
+                            </button>
+                            <button type="button" onclick="openRequestDetails('${r.request_id}')" class="px-3 py-1.5 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl font-bold text-[11px] transition flex items-center gap-1 shadow-xs">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-naamaGold-300"></i>
+                                <span>استعراض الطلب</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
             }).join('');
             initIcons();
         }
 
-        function selectLotForInspection(lotId) {
-            selectedLotId = lotId;
-            const lot = allLots.find(l => l.lot_id === lotId);
-            if (!lot) return;
+        function openRequestDetails(reqId) {
+            activeRequestId = reqId;
+            const req = groupedRequests.find(r => r.request_id === reqId);
+            if (!req) return;
 
-            document.getElementById('a_lot_id').value = lot.lot_id;
-            document.getElementById('selected-request-banner').classList.remove('hidden');
-            document.getElementById('sel-lot-id').innerText = lot.lot_id;
-            document.getElementById('sel-commodity').innerText = lot.commodity;
-            document.getElementById('sel-farmer').innerText = lot.farmer_name;
-            document.getElementById('sel-location').innerText = lot.farm_location || 'المملكة';
-            document.getElementById('sel-qty').innerText = `${Number(lot.quantity).toLocaleString()} ${lot.unit}`;
-            document.getElementById('sel-market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'مفتوح لجميع الأسواق';
-            document.getElementById('sched_phone').value = lot.farmer_phone || '0551122334';
+            applyTableFilters();
+            renderDetailsPanel(req);
 
-            // Update schedule section UI
-            const smsBox = document.getElementById('sms-confirmation-box');
-            const smsTextEl = document.getElementById('sms-preview-text');
+            const panel = document.getElementById('request-details-panel');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeDetailsPanel() {
+            activeRequestId = null;
+            document.getElementById('request-details-panel').classList.add('hidden');
+            applyTableFilters();
+        }
+
+        function renderDetailsPanel(req) {
+            document.getElementById('det-req-id').innerText = req.request_id;
+            document.getElementById('det-farmer-name').innerText = req.farmer_name;
+            document.getElementById('det-doc-info').innerText = `رقم الوثيقة المعتمدة: ${req.doc_number || 'موثق بسجلات الوزارة'}`;
+
+            const typeMap = { farm: 'مزرعة محلية', breeder: 'مربي ماشية', importer: 'مستورد معتمد' };
+            document.getElementById('det-applicant-type').innerText = typeMap[req.applicant_type] || 'مزرعة محلية';
+            document.getElementById('det-phone').innerText = req.farmer_phone;
+            document.getElementById('det-location').innerText = `${req.region} — ${req.governorate}`;
+            document.getElementById('det-market').innerText = (req.target_market && req.target_market.trim()) ? req.target_market : 'مفتوح لجميع الأسواق';
+            document.getElementById('det-fulfillment').innerText = req.fulfillment_mode === 'broker' ? (req.broker_name || 'مركز خدمة معتمد') : 'البيع والتسليم المباشر';
+            document.getElementById('det-payment').innerText = `مسددة (${req.inspection_fee} ر.س • ${req.payment_method})`;
+
+            document.getElementById('det-items-count').innerText = req.items.length;
+            document.getElementById('det-items-summary').innerHTML = req.items.map((it, idx) => `
+                <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-xs">
+                    <img src="${it.image_url || 'static/images/products/tomatoes.jpg'}" alt="${it.commodity}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <strong class="text-slate-900 font-black truncate">${idx + 1}. ${it.commodity}</strong>
+                            <span class="font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-slate-200 text-mewa-800 font-bold">${it.lot_id}</span>
+                        </div>
+                        <div class="text-[11px] text-slate-600 mt-0.5">
+                            الكمية: <strong class="text-emerald-800">${Number(it.quantity).toLocaleString()} ${it.unit}</strong>
+                            ${it.reference_price ? `• السعر المقترح: <strong>${it.reference_price} ر.س</strong>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Schedule Section
+            document.getElementById('sched_phone').value = req.farmer_phone || '0551122334';
             const schedPill = document.getElementById('schedule-status-pill');
+            const smsBox = document.getElementById('sms-confirmation-box');
+            const smsText = document.getElementById('sms-preview-text');
+            const fieldInspectionSec = document.getElementById('field-inspection-section');
 
-            if (lot.status === 'scheduled' || lot.sms_notified) {
-                if (lot.scheduled_inspection_at) document.getElementById('sched_datetime').value = lot.scheduled_inspection_at.replace(' ', 'T');
-                if (lot.assigned_inspector) {
-                    document.getElementById('sched_inspector').value = lot.assigned_inspector;
-                    syncInspectorName(lot.assigned_inspector);
+            const isScheduledOrBeyond = req.overall_status === 'scheduled' || req.overall_status === 'graded' || req.sms_notified;
+
+            if (isScheduledOrBeyond) {
+                if (req.scheduled_inspection_at) {
+                    document.getElementById('sched_datetime').value = req.scheduled_inspection_at.replace(' ', 'T').slice(0, 16);
+                } else {
+                    setDefaultScheduleTime();
                 }
-                schedPill.className = 'text-[11px] font-black px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200';
-                schedPill.innerText = 'مجدول • تم إشعار مقدم الطلب';
+                if (req.assigned_inspector) {
+                    document.getElementById('sched_inspector').value = req.assigned_inspector;
+                }
+                schedPill.className = 'text-[11px] font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+                schedPill.innerText = 'تم تحديد الموعد وإرسال SMS ✔';
                 smsBox.classList.remove('hidden');
-                smsTextEl.innerText = lot.sms_message || `عزيزي ${lot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${lot.lot_id} بتاريخ ${lot.scheduled_inspection_at} عبر الفني المختص ${lot.assigned_inspector}. المنصة الوطنية للتسويق.`;
+                smsText.innerText = req.sms_message || `عزيزي ${req.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${req.request_id} بتاريخ ${req.scheduled_inspection_at || 'المحدد'} عبر الفني المختص ${req.assigned_inspector || 'م. فهد القحطاني'}. المنصة الوطنية للتسويق.`;
+
+                // إظهار قسم تسجيل نتائج الفحص الميداني فقط بعد تحديد موعد الفحص
+                fieldInspectionSec.classList.remove('hidden');
+                document.getElementById('insp-assigned-lbl').innerText = req.assigned_inspector || document.getElementById('sched_inspector').value;
+                renderPerItemInspectionForms(req);
             } else {
                 setDefaultScheduleTime();
-                schedPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+                schedPill.className = 'text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
                 schedPill.innerText = 'بانتظار تحديد الموعد';
                 smsBox.classList.add('hidden');
+
+                // إخفاء قسم تسجيل نتائج الفحص الميداني قبل تحديد الموعد
+                fieldInspectionSec.classList.add('hidden');
             }
 
-            // Fill inspection defaults
-            if (lot.reference_price && Number(lot.reference_price) > 0) {
-                document.getElementById('a_ref_price').value = Number(lot.reference_price).toFixed(2);
-            } else if ((lot.commodity || '').includes('بطاطس')) {
-                document.getElementById('a_ref_price').value = '32.00';
-            } else if ((lot.commodity || '').includes('تمر')) {
-                document.getElementById('a_ref_price').value = '85.00';
-            } else {
-                document.getElementById('a_ref_price').value = '28.50';
-            }
+            initIcons();
+        }
 
-            renderIncomingRequests();
+        function renderPerItemInspectionForms(req) {
+            const container = document.getElementById('per-item-inspection-list');
+            const defaultInspector = req.assigned_inspector || document.getElementById('sched_inspector').value;
+
+            container.innerHTML = req.items.map((item, idx) => {
+                if (item.assaying) {
+                    const a = item.assaying;
+                    return `
+                    <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-300 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-700 text-white font-black text-xs flex items-center justify-center">${idx + 1}</span>
+                                <div>
+                                    <h4 class="text-sm font-black text-slate-900">${item.commodity}</h4>
+                                    <span class="text-[11px] text-slate-500 font-mono">${item.lot_id} • ${Number(item.quantity).toLocaleString()} ${item.unit}</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-700 text-white flex items-center gap-1">
+                                <i data-lucide="award" class="w-3.5 h-3.5 text-naamaGold-300"></i> تم الاعتماد وإصدار الشهادة (${a.certificate_no})
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs bg-white p-3 rounded-xl border border-emerald-100">
+                            <div><span class="text-slate-400 block text-[10px]">درجة الجودة:</span><strong class="text-emerald-800">${a.quality_grade}</strong></div>
+                            <div><span class="text-slate-400 block text-[10px]">السعر الاسترشادي:</span><strong class="text-mewa-800">${a.reference_price} ر.س</strong></div>
+                            <div><span class="text-slate-400 block text-[10px]">النقاوة:</span><strong>${a.purity_pct}%</strong></div>
+                            <div><span class="text-slate-400 block text-[10px]">الرطوبة:</span><strong>${a.moisture_pct}%</strong></div>
+                            <div><span class="text-slate-400 block text-[10px]">العيوب:</span><strong>${a.defect_pct}%</strong></div>
+                        </div>
+                    </div>`;
+                }
+
+                const defaultRefPrice = item.reference_price && Number(item.reference_price) > 0
+                    ? Number(item.reference_price).toFixed(2)
+                    : ((item.commodity || '').includes('بطاطس') ? '32.00' : ((item.commodity || '').includes('تمر') ? '85.00' : '28.50'));
+
+                return `
+                <form onsubmit="submitItemAssaying(event, '${item.lot_id}')" class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-mewa-700 text-white font-black text-xs flex items-center justify-center">${idx + 1}</span>
+                            <div>
+                                <h4 class="text-sm font-black text-slate-900">${item.commodity}</h4>
+                                <span class="text-[11px] text-slate-500">كود الصنف: <strong class="font-mono text-mewa-800">${item.lot_id}</strong> • الكمية: <strong>${Number(item.quantity).toLocaleString()} ${item.unit}</strong></span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10.5px] font-bold bg-amber-100 text-amber-800">بانتظار تسجيل نتيجة الفحص</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">اسم الفني الفاحص *</label>
+                            <input type="text" name="inspector_name" required value="${defaultInspector}" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">المختبر / الوحدة الميدانية *</label>
+                            <input type="text" name="lab_name" required value="الوحدة الميدانية المتنقلة — مختبر الجودة المركزي" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white p-3 rounded-xl border border-slate-200/80">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">نسبة النقاوة %</label>
+                            <input type="number" step="0.1" name="purity_pct" required value="99.2" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">نسبة الرطوبة %</label>
+                            <input type="number" step="0.1" name="moisture_pct" required value="88.5" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">نسبة العيوب %</label>
+                            <input type="number" step="0.1" name="defect_pct" required value="1.2" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">الحلاوة (Brix)</label>
+                            <input type="number" step="0.1" name="sugar_brix" value="5.8" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">درجة الجودة المعتمدة *</label>
+                            <select name="quality_grade" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-bold text-emerald-800 bg-emerald-50/40 focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                                <option value="الدرجة الممتازة (فاخر)">الدرجة الممتازة (فاخر)</option>
+                                <option value="الدرجة الأولى">الدرجة الأولى</option>
+                                <option value="الدرجة الثانية">الدرجة الثانية</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">السعر الاسترشادي (ر.س) *</label>
+                            <input type="number" step="0.05" name="reference_price" required value="${defaultRefPrice}" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-black text-emerald-800 bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">ملاحظات الفحص لهذا الصنف</label>
+                            <input type="text" name="inspection_notes" value="مطابق لاشتراطات الجودة والسلامة ومعتمد للعرض في المزاد." class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-5 py-2.5 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl shadow-sm transition flex items-center gap-2">
+                            <i data-lucide="award" class="w-4 h-4 text-naamaGold-300"></i>
+                            <span>اعتماد الصنف وإصدار شهادة الفحص</span>
+                        </button>
+                    </div>
+                </form>`;
+            }).join('');
+
             initIcons();
         }
 
         async function submitInspectionSchedule(e) {
             e.preventDefault();
-            if (!selectedLotId) {
-                showToast('يرجى اختيار طلب فحص أولاً من القائمة', true);
-                return;
-            }
+            if (!activeRequestId) return;
+            const req = groupedRequests.find(r => r.request_id === activeRequestId);
+            if (!req || req.items.length === 0) return;
+
             const dt = document.getElementById('sched_datetime').value.replace('T', ' ');
             const inspector = document.getElementById('sched_inspector').value;
             const phone = document.getElementById('sched_phone').value.trim();
-            const lot = allLots.find(l => l.lot_id === selectedLotId);
-
-            const smsMsg = `عزيزي ${lot ? lot.farmer_name : 'المستفيد'}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${selectedLotId} بتاريخ ${dt} عبر الفني المختص ${inspector}. المنصة الوطنية للتسويق.`;
+            const firstLotId = req.items[0].lot_id;
+            const smsMsg = `عزيزي ${req.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${req.request_id} بتاريخ ${dt} عبر الفني المختص ${inspector}. المنصة الوطنية للتسويق.`;
 
             let doneViaApi = false;
             try {
                 if (window.location.protocol !== 'file:') {
-                    const res = await fetch(`/api/future/lots/${encodeURIComponent(selectedLotId)}/schedule-inspection`, {
+                    const res = await fetch(`/api/future/lots/${encodeURIComponent(firstLotId)}/schedule-inspection`, {
                         method: 'POST',
                         headers: {'Content-Type': 'application/json'},
                         body: JSON.stringify({
@@ -666,36 +1016,31 @@
             }
 
             if (!doneViaApi && window.FutureStaticStore) {
-                window.FutureStaticStore.scheduleInspection(selectedLotId, {
+                window.FutureStaticStore.scheduleInspection(firstLotId, {
                     assigned_inspector: inspector,
                     scheduled_inspection_at: dt,
                     sms_message: smsMsg
                 });
             }
 
-            showToast(`تم اعتماد الموعد وإرسال رسالة SMS إلى الجوال ${phone}`);
-            loadAssayingLots();
+            showToast(`تم اعتماد موعد الفحص وإرسال رسالة SMS إلى الجوال ${phone} وتفعيل نموذج الفحص لكل صنف`);
+            await loadAssayingLots();
         }
 
-        async function submitAssaying(e) {
+        async function submitItemAssaying(e, lotId) {
             e.preventDefault();
-            const lotId = document.getElementById('a_lot_id').value;
-            if (!lotId) {
-                showToast('يرجى اختيار طلب فحص أولاً', true);
-                return;
-            }
-
+            const form = e.target;
             const payload = {
                 lot_id: lotId,
-                inspector_name: document.getElementById('a_inspector').value,
-                lab_name: document.getElementById('a_lab').value,
-                purity_pct: parseFloat(document.getElementById('a_purity').value),
-                moisture_pct: parseFloat(document.getElementById('a_moisture').value),
-                defect_pct: parseFloat(document.getElementById('a_defect').value),
-                sugar_brix: parseFloat(document.getElementById('a_brix').value || 0),
-                quality_grade: document.getElementById('a_grade').value,
-                reference_price: parseFloat(document.getElementById('a_ref_price').value),
-                inspection_notes: document.getElementById('a_notes').value
+                inspector_name: form.querySelector('[name="inspector_name"]').value,
+                lab_name: form.querySelector('[name="lab_name"]').value,
+                purity_pct: parseFloat(form.querySelector('[name="purity_pct"]').value),
+                moisture_pct: parseFloat(form.querySelector('[name="moisture_pct"]').value),
+                defect_pct: parseFloat(form.querySelector('[name="defect_pct"]').value),
+                sugar_brix: parseFloat(form.querySelector('[name="sugar_brix"]').value || 0),
+                quality_grade: form.querySelector('[name="quality_grade"]').value,
+                reference_price: parseFloat(form.querySelector('[name="reference_price"]').value),
+                inspection_notes: form.querySelector('[name="inspection_notes"]').value
             };
 
             try {
@@ -708,21 +1053,46 @@
                     if (res.ok) {
                         const data = await res.json();
                         showToast(data.message);
-                        selectedLotId = null;
-                        loadAssayingLots();
+                        await loadAssayingLots();
                         return;
                     }
                 }
             } catch (err) {
-                console.log('Using static store fallback for assaying submission');
+                console.log('Using static store fallback for item assaying');
             }
 
             if (window.FutureStaticStore) {
                 const cert = window.FutureStaticStore.addAssaying(payload);
-                showToast(`تم اعتماد المنتجات وإصدار شهادة الفحص (${cert.certificate_no}). يمكن للبائع الآن عرضها في المزاد.`);
-                selectedLotId = null;
-                loadAssayingLots();
+                showToast(`تم اعتماد الصنف وإصدار شهادة الجودة (${cert.certificate_no}) بنجاح!`);
+                await loadAssayingLots();
             }
+        }
+
+        function openMapModal(reqId) {
+            const req = groupedRequests.find(r => r.request_id === reqId);
+            if (!req) return;
+            const coords = LOCATION_COORDS[req.governorate] || LOCATION_COORDS[req.region] || { lat: 24.1556, lng: 47.3118 };
+
+            document.getElementById('map-farm-title').innerText = req.farmer_name;
+            document.getElementById('map-farm-subtitle').innerText = `رقم الطلب: ${req.request_id} • ${req.farm_location}`;
+            document.getElementById('map-region').innerText = req.region;
+            document.getElementById('map-gov').innerText = req.governorate;
+            document.getElementById('map-coords').innerText = `${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`;
+
+            const bbox = `${coords.lng - 0.08},${coords.lat - 0.05},${coords.lng + 0.08},${coords.lat + 0.05}`;
+            document.getElementById('map-iframe').src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${coords.lat},${coords.lng}`;
+            document.getElementById('map-google-link').href = `https://www.google.com/maps/search/?api=1&query=${coords.lat},${coords.lng}`;
+
+            document.getElementById('map-modal').classList.remove('hidden');
+            initIcons();
+        }
+
+        function openMapForCurrentRequest() {
+            if (activeRequestId) openMapModal(activeRequestId);
+        }
+
+        function closeMapModal() {
+            document.getElementById('map-modal').classList.add('hidden');
         }
 
         function renderCertificates(lots) {
@@ -762,7 +1132,7 @@
                         <div><span class="text-[10px] text-slate-400 block">الاسترشادي</span><strong class="text-mewa-800">${a.reference_price} ر.س</strong></div>
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-slate-500">
-                        <span>الفاحص: <strong class="text-slate-800">${a.inspector_name}</strong></span>
+                        <span>المزرعة: <strong class="text-slate-800">${lot.farmer_name}</strong> • الفاحص: <strong class="text-slate-800">${a.inspector_name}</strong></span>
                         <a href="future_farmer_certificates.html?lot_id=${lot.lot_id}" class="text-mewa-700 font-bold hover:underline">عرض الشهادة ←</a>
                     </div>
                 </div>`;

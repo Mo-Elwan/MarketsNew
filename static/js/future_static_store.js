@@ -11,6 +11,7 @@
         lots: [
             {
                 lot_id: "SA-2026-0106",
+                request_id: "REQ-2026-5001",
                 farmer_name: "مزرعة واحة الخرج العضوية (سليمان العبدالله)",
                 farmer_phone: "0551122334",
                 farm_name: "مزرعة واحة الخرج العضوية",
@@ -36,6 +37,35 @@
                 payment_ref: "PAY-2026-8841",
                 created_at: "2026-12-01 09:30",
                 image_url: "static/images/products/tomatoes.jpg"
+            },
+            {
+                lot_id: "SA-2026-0107",
+                request_id: "REQ-2026-5001",
+                farmer_name: "مزرعة واحة الخرج العضوية (سليمان العبدالله)",
+                farmer_phone: "0551122334",
+                farm_name: "مزرعة واحة الخرج العضوية",
+                farm_location: "الخرج - الرياض",
+                saudi_gap_cert: "AGRI-2026-98124",
+                commodity: "خيار بلدي بيوت محمية درجة أولى",
+                category: "خضروات طازجة",
+                spoilage_tier: "المرحلة 1: سريع التلف",
+                quantity: 350,
+                unit: "كرتون (5 كجم)",
+                target_market: "",
+                scheduled_arrival: "2026-12-01 11:00",
+                status: "registered",
+                applicant_type: "farm",
+                doc_number: "AGRI-2026-98124",
+                region: "الرياض",
+                governorate: "الخرج",
+                fulfillment_mode: "direct",
+                reference_price: 22.0,
+                inspection_fee: 150.0,
+                payment_method: "مدى (Mada)",
+                payment_status: "paid",
+                payment_ref: "PAY-2026-8841",
+                created_at: "2026-12-01 09:30",
+                image_url: "static/images/products/cucumbers.jpg"
             },
             {
                 lot_id: "SA-2026-0101",
@@ -740,17 +770,23 @@
         }
 
         scheduleInspection(lotId, { assigned_inspector, scheduled_inspection_at, sms_message }) {
-            const lot = this.data.lots.find(l => l.lot_id === lotId);
-            if (!lot) throw new Error('الطلب غير موجود');
-            lot.assigned_inspector = assigned_inspector;
-            lot.scheduled_inspection_at = scheduled_inspection_at;
-            lot.sms_notified = true;
-            lot.sms_message = sms_message || `عزيزي ${lot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${lotId} بتاريخ ${scheduled_inspection_at} عبر الفني المختص ${assigned_inspector}. المنصة الوطنية للتسويق.`;
-            if (lot.status === 'registered') {
-                lot.status = 'scheduled';
-            }
+            const targetLot = this.data.lots.find(l => l.lot_id === lotId);
+            if (!targetLot) throw new Error('الطلب غير موجود');
+            const reqId = targetLot.request_id || targetLot.lot_id;
+            const msg = sms_message || `عزيزي ${targetLot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${reqId} بتاريخ ${scheduled_inspection_at} عبر الفني المختص ${assigned_inspector}. المنصة الوطنية للتسويق.`;
+            this.data.lots.forEach(lot => {
+                if (lot.lot_id === lotId || (lot.request_id && lot.request_id === reqId)) {
+                    lot.assigned_inspector = assigned_inspector;
+                    lot.scheduled_inspection_at = scheduled_inspection_at;
+                    lot.sms_notified = true;
+                    lot.sms_message = msg;
+                    if (lot.status === 'registered') {
+                        lot.status = 'scheduled';
+                    }
+                }
+            });
             this.save();
-            return lot;
+            return targetLot;
         }
 
         // --- عمليات الفحص (Assaying) ---

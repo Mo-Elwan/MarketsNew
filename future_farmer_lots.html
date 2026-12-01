@@ -1339,10 +1339,12 @@
             const saudiGapVal = applicantType === 'farm' ? docNumber : 'غير حاصل على شهادة';
 
             let firstCreatedLotId = null;
+            const sharedRequestId = 'REQ-2026-' + Math.floor(1000 + Math.random() * 9000);
 
             for (const item of items) {
                 const isPerishable = item.name.includes('طماطم') || item.name.includes('خيار') || item.category.includes('خضروات') || item.category.includes('فواكه');
                 const payload = {
+                    request_id: sharedRequestId,
                     farmer_name: entityName,
                     farmer_phone: "0551122334",
                     farm_name: entityName,
