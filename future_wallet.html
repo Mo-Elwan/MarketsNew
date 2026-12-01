@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظة العميل الإلكترونية | المنصة الوطنية للتسويق — منصة نماء</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: {
+                            50: '#f0f9f4',
+                            100: '#dbf0e4',
+                            600: '#006837',
+                            700: '#00542c',
+                            800: '#034424',
+                            900: '#02381e',
+                        },
+                        naamaGold: {
+                            100: '#fcf8ec',
+                            300: '#edd88b',
+                            400: '#e3b84c',
+                            500: '#c59b27',
+                            600: '#a7801a',
+                        }
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/wallet_store.js"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .naama-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 20px -2px rgba(0, 104, 55, 0.05);
+        }
+        .type-radio:checked + div {
+            border-color: #006837;
+            background-color: #f0f9f4;
+            box-shadow: 0 0 0 2px #006837;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <div class="h-1.5 gold-line w-full"></div>
+
+    <!-- شريط الخدمات المصغر الموحد -->
+    <div class="bg-white border-b border-slate-200/80 text-xs py-2 text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 overflow-x-auto whitespace-nowrap no-scrollbar">
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                <span class="font-bold text-slate-700">المملكة العربية السعودية | محفظة العميل الإلكترونية — وضع B2B & B2C</span>
+            </div>
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                <a href="future_portal.html" class="text-mewa-700 hover:underline font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-mewa-600"></i> بوابة B2B
+                </a>
+                <span class="text-slate-300">|</span>
+                <a href="portal.html" class="text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
+                    <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-naamaGold-600"></i> وضع B2C
+                </a>
+                <span class="text-slate-300">|</span>
+                <a href="future_infographic.html" class="text-mewa-700 hover:underline font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
+                    <i data-lucide="presentation" class="w-3.5 h-3.5 text-mewa-600"></i> الإنفوجرافيك 4K
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ترويسة الصفحة الرسمية -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-24 gap-2 sm:gap-4">
+            <div class="flex items-center gap-3">
+                <a href="future_portal.html" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-mewa-50 text-mewa-800 hover:bg-mewa-700 hover:text-white border border-mewa-200 flex items-center justify-center transition shadow-xs">
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="future_portal.html" class="flex items-center gap-2 sm:gap-4 min-w-0">
+                    <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-10 sm:h-16 w-auto object-contain flex-shrink-0">
+                    <div class="border-r-2 border-slate-200 pr-2.5 sm:pr-4 flex flex-col justify-center min-w-0">
+                        <h1 class="text-sm sm:text-xl md:text-2xl font-black text-mewa-800 tracking-tight leading-tight truncate">محفظة العميل الإلكترونية</h1>
+                        <p class="hidden md:block text-[11px] sm:text-xs text-slate-500 font-medium leading-tight mt-0.5 truncate">شحن الرصيد، المتابعة اللحظية للعمليات، والدفع المباشر في المنصة الوطنية للتسويق</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+                <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> محفظة مالية معتمدة
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
+
+        <!-- تابات التنقل الموحدة -->
+        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
+            <a href="future_farmer_lots.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                <i data-lucide="sprout" class="w-4 h-4 text-emerald-600"></i>
+                <span>المزارع والمنتج الزراعي</span>
+            </a>
+            <a href="future_auction.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-600"></i>
+                <span>المشتري والتاجر والتموين</span>
+            </a>
+            <a href="future_wallet.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
+                <i data-lucide="wallet" class="w-4 h-4 text-naamaGold-300"></i>
+                <span>محفظة العميل (نشط)</span>
+            </a>
+            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 border border-transparent mr-auto">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>لوحة المنظومة الشاملة</span>
+            </a>
+        </div>
+
+        <!-- اختيار محفظة البائع أو محفظة المشتري -->
+        <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="switchWalletRole('seller')" id="tab-role-seller" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 bg-mewa-700 text-white shadow-xs">
+                    <i data-lucide="sprout" class="w-4 h-4 text-naamaGold-300"></i>
+                    <span>محفظة البائع / المزارع</span>
+                </button>
+                <button type="button" onclick="switchWalletRole('buyer')" id="tab-role-buyer" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i>
+                    <span>محفظة المشتري / التاجر</span>
+                </button>
+            </div>
+            <div class="text-xs text-slate-500 px-3 flex items-center gap-1.5 font-medium">
+                <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600"></i>
+                <span>تنبيه تلقائي عند انخفاض الرصيد عن <strong class="text-slate-800">1,000 ر.س</strong></span>
+            </div>
+        </div>
+
+        <!-- إشعار انخفاض الرصيد عن 1000 ريال (يظهر تلقائياً عند رصيد < 1000 ر.س) -->
+        <div id="low-balance-alert" class="hidden bg-gradient-to-l from-rose-50 via-amber-50 to-rose-50 border-2 border-rose-300 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm animate-pulse">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-0.5">
+                    <h4 class="text-sm sm:text-base font-black text-rose-900">تنبيه انخفاض رصيد المحفظة (أقل من 1,000 ريال)</h4>
+                    <p class="text-xs text-rose-800 font-medium">
+                        رصيدك الحالي (<strong id="alert-current-balance" class="font-mono">0.00 ر.س</strong>) أقل من الحد التنبيهي الموصى به (1,000.00 ر.س). يرجى شحن رصيدك لضمان استمرارية سداد رسوم الفحص وطلبات الشراء دون انقطاع.
+                    </p>
+                </div>
+            </div>
+            <button type="button" onclick="focusTopUpAmount()" class="w-full sm:w-auto px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-black text-xs rounded-xl shadow-sm transition flex items-center justify-center gap-1.5 shrink-0">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>شحن الرصيد الآن</span>
+            </button>
+        </div>
+
+        <!-- بطاقة الرصيد اللحظي + إحصائيات المحفظة -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- بطاقة الرصيد الرئيسية -->
+            <div class="lg:col-span-5 relative bg-gradient-to-br from-mewa-900 via-mewa-800 to-mewa-700 rounded-3xl p-6 sm:p-7 text-white shadow-xl border-b-4 border-naamaGold-500 flex flex-col justify-between space-y-6 overflow-hidden">
+                <div class="absolute -left-10 -top-10 w-44 h-44 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="flex items-start justify-between gap-3 relative z-10">
+                    <div>
+                        <span id="w-role-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-naamaGold-300 border border-white/15">
+                            محفظة البائع / المزارع
+                        </span>
+                        <h2 id="w-owner-name" class="text-base sm:text-lg font-black mt-2 leading-snug">--</h2>
+                        <p class="text-[11px] text-emerald-200 font-mono mt-0.5">رقم المحفظة: <span id="w-account-no">--</span></p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="wallet" class="w-6 h-6 text-naamaGold-300"></i>
+                    </div>
+                </div>
+
+                <div class="relative z-10 bg-black/20 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <span class="text-xs text-emerald-200 font-bold block">الرصيد المتاح لحظياً:</span>
+                    <div class="flex items-baseline gap-2 mt-1">
+                        <span id="w-balance" class="text-3xl sm:text-4xl font-black text-white font-mono">0.00</span>
+                        <span class="text-sm font-bold text-naamaGold-300">ريال سعودي</span>
+                    </div>
+                    <div id="w-status-line" class="mt-2 text-[11px] font-bold flex items-center gap-1.5 text-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>جاهزة للدفع الفوري في المنصة</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 text-center relative z-10 text-xs">
+                    <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+                        <span class="text-[10px] text-emerald-200 block">إجمالي الإيداعات</span>
+                        <strong id="w-total-credits" class="font-mono text-sm text-emerald-300">0 ر.س</strong>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+                        <span class="text-[10px] text-emerald-200 block">إجمالي المدفوعات</span>
+                        <strong id="w-total-debits" class="font-mono text-sm text-amber-300">0 ر.س</strong>
+                    </div>
+                    <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+                        <span class="text-[10px] text-emerald-200 block">عدد العمليات</span>
+                        <strong id="w-tx-count" class="font-mono text-sm text-white">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج شحن وإضافة رصيد -->
+            <div class="lg:col-span-7 naama-card rounded-3xl p-6 space-y-5 border-t-4 border-t-naamaGold-500">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-200">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-black text-slate-900">شحن وإضافة رصيد للمحفظة</h3>
+                            <p class="text-xs text-slate-500">إيداع فوري لتغطية رسوم الفحص، الطلبات المباشرة، وعربون المزادات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="topup-form" onsubmit="handleTopUpSubmit(event)" class="space-y-4 text-xs">
+                    <!-- أزرار مبالغ سريعة -->
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-2">اختر مبلغ شحن سريع أو أدخل المبلغ المطلوب:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                            <button type="button" onclick="setTopUpAmount(500)" class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mewa-50 hover:border-mewa-600 font-black text-slate-800 transition">+ 500 ر.س</button>
+                            <button type="button" onclick="setTopUpAmount(1000)" class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mewa-50 hover:border-mewa-600 font-black text-slate-800 transition">+ 1,000 ر.س</button>
+                            <button type="button" onclick="setTopUpAmount(2500)" class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mewa-50 hover:border-mewa-600 font-black text-slate-800 transition">+ 2,500 ر.س</button>
+                            <button type="button" onclick="setTopUpAmount(5000)" class="py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mewa-50 hover:border-mewa-600 font-black text-slate-800 transition">+ 5,000 ر.س</button>
+                        </div>
+                        <div class="relative">
+                            <input type="number" step="0.01" min="1" id="topup-amount" value="1000" required class="w-full px-4 py-3 border border-slate-300 rounded-xl font-black text-base text-mewa-800 focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">ر.س</span>
+                        </div>
+                    </div>
+
+                    <!-- وسيلة الشحن -->
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-2">وسيلة الإيداع والشحن:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="topup_method" value="مدى (Mada)" checked class="hidden type-radio">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 bg-white text-center font-bold text-slate-800 transition">مدى (Mada)</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="topup_method" value="Apple Pay" class="hidden type-radio">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 bg-white text-center font-bold text-slate-800 transition">Apple Pay</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="topup_method" value="بطاقة ائتمانية" class="hidden type-radio">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 bg-white text-center font-bold text-slate-800 transition">بطاقة ائتمانية</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="topup_method" value="تحويل بنكي / سداد" class="hidden type-radio">
+                                <div class="p-3 rounded-xl border-2 border-slate-200 bg-white text-center font-bold text-slate-800 transition">تحويل / سداد</div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                        <div class="flex-1">
+                            <label class="block font-bold text-slate-700 mb-1">ملاحظة / مرجع (اختياري)</label>
+                            <input type="text" id="topup-note" placeholder="مثال: شحن رصيد لطلبات الموسم..." class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        </div>
+                        <button type="submit" class="px-6 py-3 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-naamaGold-300"></i>
+                            <span>شحن وإضافة الرصيد الآن</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- سجل العمليات اللحظي على الرصيد -->
+        <section class="naama-card rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">سجل العمليات على رصيد المحفظة</h3>
+                    <p class="text-xs text-slate-500">متابعة لحظية لكافة عمليات الشحن، الإيداع، والمدفوعات التي تمت عبر المحفظة</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-bold">
+                    <button type="button" onclick="setTxFilter('all')" id="tx-filter-all" class="px-3 py-1.5 rounded-xl bg-mewa-700 text-white transition">الكل</button>
+                    <button type="button" onclick="setTxFilter('credit')" id="tx-filter-credit" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">الإيداع والشحن (+)</button>
+                    <button type="button" onclick="setTxFilter('debit')" id="tx-filter-debit" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">المدفوعات (-)</button>
+                </div>
+            </div>
+
+            <!-- جدول سطح المكتب -->
+            <div class="hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full text-right text-xs">
+                    <thead class="bg-slate-100 text-slate-700 font-black border-b border-slate-200">
+                        <tr>
+                            <th class="px-4 py-3">رقم العملية</th>
+                            <th class="px-4 py-3">النوع</th>
+                            <th class="px-4 py-3">البيان والتفاصيل</th>
+                            <th class="px-4 py-3">الوسيلة</th>
+                            <th class="px-4 py-3">المبلغ</th>
+                            <th class="px-4 py-3">الرصيد بعد العملية</th>
+                            <th class="px-4 py-3">التاريخ والوقت</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tx-table-body" class="divide-y divide-slate-100 bg-white"></tbody>
+                </table>
+            </div>
+
+            <!-- كروت الموبايل -->
+            <div id="tx-mobile-list" class="md:hidden space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر الرسمي -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <img src="static/images/naama_logo.png" alt="نماء" class="h-6 w-auto">
+                <span class="font-bold text-slate-700">المنصة الوطنية للتسويق — محفظة العميل الإلكترونية</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="future_portal.html" class="hover:text-emerald-700 transition">بوابة B2B</a>
+                <a href="portal.html" class="hover:text-emerald-700 transition">بوابة B2C</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 transform transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <div id="toast-inner" class="bg-mewa-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-naamaGold-500">
+            <span id="toast-msg">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        let activeRole = new URLSearchParams(window.location.search).get('role') === 'buyer' ? 'buyer' : 'seller';
+        let txFilter = 'all';
+
+        function initIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        }
+
+        function showToast(message, isWarning = false) {
+            const toast = document.getElementById('toast');
+            const inner = document.getElementById('toast-inner');
+            document.getElementById('toast-msg').innerText = message;
+            inner.className = isWarning
+                ? "bg-rose-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-rose-400"
+                : "bg-mewa-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-naamaGold-500";
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 4000);
+        }
+
+        function switchWalletRole(role) {
+            activeRole = role === 'buyer' ? 'buyer' : 'seller';
+            const sellerBtn = document.getElementById('tab-role-seller');
+            const buyerBtn = document.getElementById('tab-role-buyer');
+
+            if (activeRole === 'seller') {
+                sellerBtn.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 bg-mewa-700 text-white shadow-xs';
+                buyerBtn.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+            } else {
+                buyerBtn.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 bg-mewa-700 text-white shadow-xs';
+                sellerBtn.className = 'flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200';
+            }
+            renderWallet();
+        }
+
+        function setTopUpAmount(val) {
+            document.getElementById('topup-amount').value = val;
+        }
+
+        function focusTopUpAmount() {
+            const inp = document.getElementById('topup-amount');
+            inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            inp.focus();
+        }
+
+        function setTxFilter(filter) {
+            txFilter = filter;
+            ['all', 'credit', 'debit'].forEach(f => {
+                const btn = document.getElementById(`tx-filter-${f}`);
+                btn.className = f === filter
+                    ? 'px-3 py-1.5 rounded-xl bg-mewa-700 text-white transition'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            renderWallet();
+        }
+
+        function handleTopUpSubmit(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('topup-amount').value);
+            const method = document.querySelector('input[name="topup_method"]:checked')?.value || 'مدى (Mada)';
+            const note = document.getElementById('topup-note').value;
+
+            try {
+                const res = window.WalletStore.topUp(activeRole, amount, method, note);
+                document.getElementById('topup-note').value = '';
+                renderWallet();
+                showToast(`تم شحن المحفظة بمبلغ ${amount.toLocaleString()} ر.س بنجاح! رصيدك الحالي: ${res.wallet.balance.toLocaleString()} ر.س`);
+            } catch (err) {
+                showToast(err.message || 'تعذر إتمام عملية الشحن', true);
+            }
+        }
+
+        function renderWallet() {
+            if (!window.WalletStore) return;
+            const w = window.WalletStore.getWallet(activeRole);
+
+            document.getElementById('w-role-badge').innerText = w.role_label;
+            document.getElementById('w-owner-name').innerText = w.owner_name;
+            document.getElementById('w-account-no').innerText = w.account_no;
+            document.getElementById('w-balance').innerText = w.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const alertBox = document.getElementById('low-balance-alert');
+            const statusLine = document.getElementById('w-status-line');
+            if (w.is_low_balance) {
+                alertBox.classList.remove('hidden');
+                document.getElementById('alert-current-balance').innerText = `${w.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`;
+                statusLine.className = 'mt-2 text-[11px] font-bold flex items-center gap-1.5 text-amber-300';
+                statusLine.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span><span>تنبيه: الرصيد أقل من 1,000 ريال</span>`;
+            } else {
+                alertBox.classList.add('hidden');
+                statusLine.className = 'mt-2 text-[11px] font-bold flex items-center gap-1.5 text-emerald-200';
+                statusLine.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>الرصيد كافٍ وجاهز للدفع الفوري في المنصة</span>`;
+            }
+
+            const totalCredits = w.transactions.filter(t => t.type === 'credit').reduce((s, t) => s + Number(t.amount), 0);
+            const totalDebits = w.transactions.filter(t => t.type === 'debit').reduce((s, t) => s + Number(t.amount), 0);
+            document.getElementById('w-total-credits').innerText = `${totalCredits.toLocaleString()} ر.س`;
+            document.getElementById('w-total-debits').innerText = `${totalDebits.toLocaleString()} ر.س`;
+            document.getElementById('w-tx-count').innerText = w.transactions.length;
+
+            const txs = txFilter === 'all' ? w.transactions : w.transactions.filter(t => t.type === txFilter);
+            const tbody = document.getElementById('tx-table-body');
+            const mobileList = document.getElementById('tx-mobile-list');
+
+            if (txs.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">لا توجد عمليات مسجلة في هذا التصنيف</td></tr>`;
+                mobileList.innerHTML = `<div class="text-center py-6 text-slate-400 text-xs">لا توجد عمليات مسجلة</div>`;
+                initIcons();
+                return;
+            }
+
+            tbody.innerHTML = txs.map(tx => {
+                const isCredit = tx.type === 'credit';
+                const badge = isCredit
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-black bg-emerald-100 text-emerald-800">إيداع / شحن (+)</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-black bg-rose-100 text-rose-800">سداد / خصم (-)</span>';
+                const amountClass = isCredit ? 'text-emerald-700 font-black' : 'text-rose-700 font-black';
+                const sign = isCredit ? '+' : '-';
+
+                return `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="px-4 py-3 font-mono font-bold text-slate-700">${tx.tx_id}</td>
+                    <td class="px-4 py-3">${badge}</td>
+                    <td class="px-4 py-3 font-bold text-slate-800">${tx.description}</td>
+                    <td class="px-4 py-3 text-slate-600 font-medium">${tx.method}</td>
+                    <td class="px-4 py-3 font-mono ${amountClass}">${sign} ${Number(tx.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</td>
+                    <td class="px-4 py-3 font-mono font-bold text-slate-800">${Number(tx.balance_after).toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س</td>
+                    <td class="px-4 py-3 font-mono text-slate-500">${tx.created_at}</td>
+                </tr>`;
+            }).join('');
+
+            mobileList.innerHTML = txs.map(tx => {
+                const isCredit = tx.type === 'credit';
+                const badge = isCredit
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">إيداع (+)</span>'
+                    : '<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800">خصم (-)</span>';
+                const amountClass = isCredit ? 'text-emerald-700' : 'text-rose-700';
+                const sign = isCredit ? '+' : '-';
+
+                return `
+                <div class="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-bold text-slate-600">${tx.tx_id}</span>
+                        ${badge}
+                    </div>
+                    <div class="font-bold text-slate-900">${tx.description}</div>
+                    <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                        <span class="font-mono font-black text-sm ${amountClass}">${sign} ${Number(tx.amount).toLocaleString()} ر.س</span>
+                        <span class="text-[11px] text-slate-500">الرصيد: <strong class="font-mono text-slate-800">${Number(tx.balance_after).toLocaleString()} ر.س</strong></span>
+                    </div>
+                </div>`;
+            }).join('');
+
+            initIcons();
+        }
+
+        window.addEventListener('wallet:updated', () => renderWallet());
+        document.addEventListener('DOMContentLoaded', () => {
+            switchWalletRole(activeRole);
+            initIcons();
+        });
+    </script>
+</body>
+</html>

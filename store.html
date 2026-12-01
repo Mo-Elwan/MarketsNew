@@ -43,6 +43,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="static/js/qrcode.min.js"></script>
+    <script src="static/js/wallet_store.js"></script>
     <style>
         body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
         .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
@@ -478,6 +479,13 @@
                                 <label class="flex items-center gap-1.5 p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white font-medium text-slate-700 cursor-pointer">
                                     <input type="radio" name="payment_method" value="cod" class="text-mewa-600">
                                     <span>عند الاستلام</span>
+                                </label>
+                                <label class="col-span-2 flex items-center justify-between gap-1.5 p-2 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 font-bold text-emerald-900 cursor-pointer">
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="radio" name="payment_method" value="wallet" class="text-mewa-600">
+                                        <span>محفظة العميل الإلكترونية</span>
+                                    </div>
+                                    <span id="store-wallet-bal" class="text-[10px] font-mono text-emerald-700">-- ر.س</span>
                                 </label>
                             </div>
                         </div>
@@ -2356,6 +2364,21 @@
             let orderId = `ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`;
             let orderSuccess = false;
 
+            if (paymentMethod === 'wallet' && window.WalletStore) {
+                const cartTotal = cart.reduce((sum, it) => sum + (Number(it.price || 0) * Number(it.qty || 0)), 0);
+                try {
+                    const wRes = window.WalletStore.debit('buyer', cartTotal, `شراء مباشر من المتجر — ${orderId}`, orderId);
+                    if (wRes.is_low_balance) {
+                        showToast(`تم السداد من المحفظة. تنبيه: رصيد محفظتك الحالي أقل من 1,000 ريال!`, true);
+                    }
+                    const wEl = document.getElementById('store-wallet-bal');
+                    if (wEl) wEl.innerText = `${wRes.wallet.balance.toLocaleString()} ر.س`;
+                } catch (err) {
+                    showToast(err.message, true);
+                    return;
+                }
+            }
+
             // محاولة الحفظ عبر API إن كان السيرفر يعمل
             try {
                 const res = await fetch('/api/store/checkout', {
@@ -2490,7 +2513,8 @@
                 'mada': 'بطاقة مدى الإلكترونية (Mada)',
                 'applepay': 'خدمة الدفع Apple Pay',
                 'sadad': 'نظام سداد للمدفوعات (SADAD)',
-                'cod': 'الدفع نقداً عند الاستلام'
+                'cod': 'الدفع نقداً عند الاستلام',
+                'wallet': 'محفظة العميل الإلكترونية'
             };
             document.getElementById('inv-payment-method').innerText = paymentMap[orderData.paymentMethod] || 'مدى';
 
@@ -2571,11 +2595,21 @@
             modal.classList.remove('flex');
         }
 
+        function refreshStoreWalletLabel() {
+            if (window.WalletStore) {
+                const w = window.WalletStore.getWallet('buyer');
+                const el = document.getElementById('store-wallet-bal');
+                if (el) el.innerText = `${w.balance.toLocaleString()} ر.س`;
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             updateCategoryBadges();
             applyFilters();
             loadStoreProducts();
+            refreshStoreWalletLabel();
         });
+        window.addEventListener('wallet:updated', refreshStoreWalletLabel);
     </script>
     <script src="static/js/nafath.js"></script>
     <script>

@@ -770,3 +770,128 @@ def dispute_future_buyer_order(order_id: str, data: DisputeBuyerOrderRequest):
     order["dispute_id"] = disp_id
     order["dispute_reason"] = data.reason
     return {"status": "success", "message": f"تم تسجيل الاعتراض برقم {disp_id} وتجميد الضمان", "dispute_id": disp_id}
+
+
+# === نظام محفظة العميل (للبائع والمشتري) ===
+
+class WalletTopUpRequest(BaseModel):
+    role: str = "seller"  # seller or buyer
+    amount: float
+    method: str = "مدى (Mada)"
+    description: Optional[str] = ""
+
+class WalletDebitRequest(BaseModel):
+    role: str = "seller"
+    amount: float
+    description: str = "سداد عبر محفظة العميل"
+    ref_id: Optional[str] = ""
+
+def ensure_wallet_tables(cursor):
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS wallets (
+        role TEXT PRIMARY KEY,
+        owner_name TEXT NOT NULL,
+        account_no TEXT NOT NULL,
+        balance REAL NOT NULL DEFAULT 0.0,
+        updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS wallet_transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tx_id TEXT NOT NULL,
+        role TEXT NOT NULL,
+        tx_type TEXT NOT NULL, -- credit or debit
+        amount REAL NOT NULL,
+        balance_after REAL NOT NULL,
+        method TEXT NOT NULL,
+        description TEXT NOT NULL,
+        ref_id TEXT DEFAULT '',
+        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+    if cursor.execute("SELECT COUNT(*) as c FROM wallets").fetchone()["c"] == 0:
+        cursor.executemany(
+            "INSERT INTO wallets (role, owner_name, account_no, balance) VALUES (?, ?, ?, ?)",
+            [
+                ("seller", "مزرعة واحة الخرج العضوية (سليمان العبدالله)", "WAL-SA-SEL-9812", 850.00),
+                ("buyer", "شركة التميمي للأسواق والتموين", "WAL-SA-BUY-4409", 1150.00),
+            ],
+        )
+        cursor.executemany(
+            "INSERT INTO wallet_transactions (tx_id, role, tx_type, amount, balance_after, method, description, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            [
+                ("TX-2026-3041", "seller", "debit", 150.00, 850.00, "محفظة العميل", "سداد رسوم الفحص الميداني في الموقع — طلب REQ-2026-5001", "2026-12-01 09:30"),
+                ("TX-2026-3035", "seller", "credit", 2400.00, 2400.00, "حساب الضمان (Escrow)", "إيداع صافي مستحقات توريد دفعة طماطم محمية SA-2026-0101", "2026-11-28 11:20"),
+                ("TX-2026-4012", "buyer", "debit", 850.00, 1150.00, "محفظة العميل", "سداد طلب شراء مباشر — سلة منتجات طازجة", "2026-11-30 16:40"),
+                ("TX-2026-4008", "buyer", "credit", 2000.00, 2000.00, "مدى (Mada)", "شحن رصيد المحفظة الإلكتروني الفوري", "2026-11-28 10:05"),
+            ],
+        )
+
+@future_router.get("/api/future/wallet/{role}")
+def get_wallet(role: str):
+    key = "buyer" if role == "buyer" else "seller"
+    conn = get_connection()
+    cursor = conn.cursor()
+    ensure_wallet_tables(cursor)
+    conn.commit()
+
+    wallet = dict(cursor.execute("SELECT * FROM wallets WHERE role = ?", (key,)).fetchone())
+    txs = [dict(r) for r in cursor.execute("SELECT * FROM wallet_transactions WHERE role = ? ORDER BY id DESC", (key,)).fetchall()]
+    conn.close()
+
+    wallet["is_low_balance"] = wallet["balance"] < 1000.0
+    wallet["low_balance_threshold"] = 1000.0
+    wallet["transactions"] = txs
+    return wallet
+
+@future_router.post("/api/future/wallet/topup")
+def topup_wallet(data: WalletTopUpRequest):
+    if data.amount <= 0:
+        raise HTTPException(status_code=400, detail="يرجى إدخال مبلغ شحن صحيح")
+    key = "buyer" if data.role == "buyer" else "seller"
+    conn = get_connection()
+    cursor = conn.cursor()
+    ensure_wallet_tables(cursor)
+
+    w = cursor.execute("SELECT * FROM wallets WHERE role = ?", (key,)).fetchone()
+    new_bal = round(float(w["balance"]) + float(data.amount), 2)
+    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    tx_id = f"TX-2026-{datetime.datetime.now().strftime('%H%M%S')}"
+    desc = data.description.strip() if data.description else f"شحن وإضافة رصيد عبر {data.method}"
+
+    cursor.execute("UPDATE wallets SET balance = ?, updated_at = ? WHERE role = ?", (new_bal, now_str, key))
+    cursor.execute(
+        "INSERT INTO wallet_transactions (tx_id, role, tx_type, amount, balance_after, method, description, created_at) VALUES (?, ?, 'credit', ?, ?, ?, ?, ?)",
+        (tx_id, key, round(float(data.amount), 2), new_bal, data.method, desc, now_str),
+    )
+    conn.commit()
+    conn.close()
+    return {"status": "success", "balance": new_bal, "is_low_balance": new_bal < 1000.0, "tx_id": tx_id}
+
+@future_router.post("/api/future/wallet/debit")
+def debit_wallet(data: WalletDebitRequest):
+    if data.amount <= 0:
+        raise HTTPException(status_code=400, detail="قيمة الخصم غير صالحة")
+    key = "buyer" if data.role == "buyer" else "seller"
+    conn = get_connection()
+    cursor = conn.cursor()
+    ensure_wallet_tables(cursor)
+
+    w = cursor.execute("SELECT * FROM wallets WHERE role = ?", (key,)).fetchone()
+    if float(w["balance"]) < float(data.amount):
+        conn.close()
+        raise HTTPException(status_code=400, detail="رصيد المحفظة غير كافٍ لإتمام العملية")
+
+    new_bal = round(float(w["balance"]) - float(data.amount), 2)
+    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    tx_id = f"TX-2026-{datetime.datetime.now().strftime('%H%M%S')}"
+
+    cursor.execute("UPDATE wallets SET balance = ?, updated_at = ? WHERE role = ?", (new_bal, now_str, key))
+    cursor.execute(
+        "INSERT INTO wallet_transactions (tx_id, role, tx_type, amount, balance_after, method, description, ref_id, created_at) VALUES (?, ?, 'debit', ?, ?, 'محفظة العميل', ?, ?, ?)",
+        (tx_id, key, round(float(data.amount), 2), new_bal, data.description, data.ref_id or "", now_str),
+    )
+    conn.commit()
+    conn.close()
+    return {"status": "success", "balance": new_bal, "is_low_balance": new_bal < 1000.0, "tx_id": tx_id}

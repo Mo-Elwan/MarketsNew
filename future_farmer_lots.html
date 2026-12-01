@@ -39,6 +39,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="static/js/qrcode.min.js"></script>
     <script src="static/js/future_static_store.js"></script>
+    <script src="static/js/wallet_store.js"></script>
     <style>
         body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
         .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
@@ -79,6 +80,11 @@
                 <span class="font-bold text-slate-700">المملكة العربية السعودية | بوابة المزارع والمنتج الزراعي — وضع B2B</span>
             </div>
             <div class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                <a href="future_wallet.html?role=seller" id="header-wallet-pill" class="px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1.5 transition text-[11px] sm:text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-mewa-600"></i>
+                    <span>محفظتي: <strong id="header-wallet-bal">--</strong></span>
+                </a>
+                <span class="text-slate-300">|</span>
                 <a href="future_portal.html" class="text-mewa-700 hover:underline font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-mewa-600"></i> لوحة البوابات
                 </a>
@@ -445,7 +451,20 @@
                 </div>
 
                 <!-- خيارات الدفع الإلكتروني -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="payment_method" value="محفظة العميل" class="hidden type-radio">
+                        <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-slate-300 flex items-center gap-2.5 h-full">
+                            <div class="w-8 h-8 rounded-lg bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0 border border-mewa-200">
+                                <i data-lucide="wallet" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-slate-900">محفظة العميل</div>
+                                <div class="text-[10px] text-emerald-700 font-bold truncate" id="lot-wallet-bal-lbl">الرصيد: -- ر.س</div>
+                            </div>
+                        </div>
+                    </label>
+
                     <label class="cursor-pointer">
                         <input type="radio" name="payment_method" value="مدى (Mada)" checked class="hidden type-radio">
                         <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-slate-300 flex items-center gap-2.5">
@@ -1224,6 +1243,22 @@
         let inspectionFeePaid = false;
         let inspectionPaymentRef = '';
 
+        function refreshSellerWalletUI() {
+            if (!window.WalletStore) return;
+            const w = window.WalletStore.getWallet('seller');
+            const balLbl = document.getElementById('lot-wallet-bal-lbl');
+            if (balLbl) balLbl.innerText = `الرصيد: ${w.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`;
+
+            const hdrBal = document.getElementById('header-wallet-bal');
+            const hdrPill = document.getElementById('header-wallet-pill');
+            if (hdrBal) hdrBal.innerText = `${w.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`;
+            if (hdrPill) {
+                hdrPill.className = w.is_low_balance
+                    ? 'px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1.5 transition text-[11px] sm:text-xs bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100'
+                    : 'px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1.5 transition text-[11px] sm:text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100';
+            }
+        }
+
         function payInspectionFee() {
             const btn = document.getElementById('pay-fee-btn');
             const statusBox = document.getElementById('payment-status-box');
@@ -1233,8 +1268,25 @@
             btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-mewa-900 border-t-transparent rounded-full"></span> جاري معالجة السداد...`;
 
             setTimeout(() => {
+                let lowBalanceWarn = false;
+                if (method === 'محفظة العميل' && window.WalletStore) {
+                    try {
+                        const res = window.WalletStore.debit('seller', 150.0, 'سداد رسوم الفحص الميداني في الموقع');
+                        inspectionPaymentRef = res.transaction.tx_id;
+                        lowBalanceWarn = res.is_low_balance;
+                        refreshSellerWalletUI();
+                    } catch (err) {
+                        btn.disabled = false;
+                        btn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i><span>سداد رسوم الفحص (150 ر.س)</span>`;
+                        if (window.lucide) lucide.createIcons();
+                        showToast(err.message, true);
+                        return;
+                    }
+                } else {
+                    inspectionPaymentRef = 'PAY-2026-' + Math.floor(1000 + Math.random() * 9000);
+                }
+
                 inspectionFeePaid = true;
-                inspectionPaymentRef = 'PAY-2026-' + Math.floor(1000 + Math.random() * 9000);
 
                 statusBox.className = 'flex items-center gap-2 text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-300 px-3.5 py-2.5 rounded-xl';
                 statusBox.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>تم سداد رسوم الفحص (150.00 ر.س) بنجاح ✔ • الوسيلة: ${method} • رقم الإيصال: <strong class="font-mono">${inspectionPaymentRef}</strong></span>`;
@@ -1243,8 +1295,12 @@
                 btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>تم السداد بنجاح</span>`;
 
                 if (window.lucide) lucide.createIcons();
-                showToast(`تم سداد رسوم الفحص بنجاح (${inspectionPaymentRef}). يمكنك الآن إرسال طلب الفحص في الموقع.`);
-            }, 600);
+                if (lowBalanceWarn) {
+                    showToast(`تم السداد بنجاح (${inspectionPaymentRef}). تنبيه: رصيد محفظتك الحالي أقل من 1,000 ريال!`, true);
+                } else {
+                    showToast(`تم سداد رسوم الفحص بنجاح (${inspectionPaymentRef}). يمكنك الآن إرسال طلب الفحص في الموقع.`);
+                }
+            }, 500);
         }
 
         async function handleFormSubmit(e) {
@@ -1405,8 +1461,10 @@
         window.addEventListener('DOMContentLoaded', () => {
             handleRegionChange();
             resetItemsList();
+            refreshSellerWalletUI();
             if (window.lucide) lucide.createIcons();
         });
+        window.addEventListener('wallet:updated', refreshSellerWalletUI);
     </script>
 </body>
 </html>
