@@ -7,7 +7,7 @@ import os
 import datetime
 from database import get_connection
 
-future_router = APIRouter(tags=["الوضع المستقبلي"])
+future_router = APIRouter(tags=["وضع B2B"])
 
 # === نماذج البيانات (Pydantic Models) ===
 

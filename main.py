@@ -512,7 +512,7 @@ def mobile_app_page():
         return f.read()
 
 # =========================================================================
-# === شاشات وواجهات الوضع المستقبلي (Future State National Architecture) ===
+# === شاشات وواجهات وضع B2B (Future State National Architecture) ===
 # =========================================================================
 from future_api import future_router
 app.include_router(future_router)
