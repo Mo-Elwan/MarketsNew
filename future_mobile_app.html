@@ -82,47 +82,64 @@
 
     <!-- إطار الجوال -->
     <div class="phone-mockup">
-        <!-- النوتش العلوي وشريط الحالة -->
-        <div class="bg-mewa-900 text-white px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-bold shrink-0">
-            <span>9:41</span>
-            <div class="w-24 h-4 bg-black rounded-full"></div>
-            <div class="flex items-center gap-1.5">
+        <!-- شريط الحالة العلوي + Dynamic Island مطابق للتصميم -->
+        <div class="bg-white text-slate-900 px-5 pt-2.5 pb-2 flex items-center justify-between text-[11px] font-black shrink-0">
+            <span>11:48</span>
+            <div class="bg-black text-white px-3.5 py-1 rounded-full flex items-center gap-2 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-[10px] font-bold text-naamaGold-300">المزادات الوطنية</span>
+                <span class="w-2 h-2 rounded-full bg-slate-800 border border-slate-700"></span>
+            </div>
+            <div class="flex items-center gap-1.5 text-slate-800">
+                <span class="text-[10px] font-black">5G</span>
                 <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
-                <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
+                <i data-lucide="battery-full" class="w-4 h-4 text-emerald-700"></i>
             </div>
         </div>
 
-        <!-- هيدر التطبيق للمشتري -->
-        <div class="bg-gradient-to-l from-mewa-900 via-mewa-800 to-mewa-700 text-white px-4 py-3 shrink-0 border-b-2 border-naamaGold-500 space-y-2.5">
+        <!-- هيدر التطبيق الأخضر الموحد مع الموقع + شريط البحث -->
+        <div class="bg-gradient-to-b from-mewa-900 to-mewa-800 text-white px-4 pt-3 pb-4 shrink-0 space-y-3 shadow-md">
             <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 min-w-0">
-                    <img src="static/images/mewa_logo.png" alt="MEWA" class="h-8 w-auto bg-white rounded-lg p-0.5 shrink-0">
-                    <div class="min-w-0">
-                        <h1 class="text-xs font-black truncate">تطبيق المشتري — المزادات الوطنية</h1>
-                        <p class="text-[10px] text-emerald-200 truncate">منظور المشتري والتاجر (B2B)</p>
+                <!-- كبسولة التوصيل إلى (المدينة) -->
+                <div class="flex items-center gap-2 bg-white/10 border border-white/15 rounded-2xl px-2.5 py-1.5 min-w-0">
+                    <div class="w-7 h-7 rounded-full bg-naamaGold-500 text-mewa-950 flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    </div>
+                    <div class="leading-tight min-w-0">
+                        <span class="text-[9.5px] text-emerald-200 block font-medium">التوصيل إلى</span>
+                        <select id="mob-buyer-city" onchange="onMobileCityChange()" class="bg-transparent text-white font-black text-xs focus:outline-none cursor-pointer pr-0">
+                            <option value="الرياض" class="text-slate-900" selected>الرياض، حي الملقا</option>
+                            <option value="الخرج" class="text-slate-900">الخرج</option>
+                            <option value="بريدة" class="text-slate-900">بريدة (القصيم)</option>
+                            <option value="جدة" class="text-slate-900">جدة</option>
+                            <option value="الدمام" class="text-slate-900">الدمام</option>
+                            <option value="الأحساء" class="text-slate-900">الأحساء</option>
+                            <option value="حائل" class="text-slate-900">حائل</option>
+                            <option value="أبها" class="text-slate-900">أبها</option>
+                        </select>
                     </div>
                 </div>
-                <button type="button" onclick="switchMobileTab('wallet')" id="mob-wallet-pill" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-[10.5px] font-black flex items-center gap-1 shrink-0 transition">
-                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-naamaGold-300"></i>
-                    <span id="mob-wallet-bal">-- ر.س</span>
-                </button>
+
+                <!-- أيقونات المحفظة والصفقات والتنبيهات -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="switchMobileTab('wallet')" id="mob-wallet-pill" class="relative h-9 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center gap-1.5 transition" title="محفظة المشتري">
+                        <i data-lucide="wallet" class="w-4 h-4 text-naamaGold-300"></i>
+                        <span id="mob-wallet-bal" class="text-[10.5px] font-black font-mono">--</span>
+                        <span id="mob-wallet-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"></span>
+                    </button>
+                    <button type="button" onclick="switchMobileTab('orders')" class="relative w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition" title="صفقاتي وطلباتي">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-white"></i>
+                        <span id="mob-orders-badge" class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-naamaGold-500 text-mewa-950 text-[10px] font-black flex items-center justify-center">3</span>
+                    </button>
+                </div>
             </div>
 
-            <!-- محدد موقع استلام المشتري -->
-            <div class="flex items-center justify-between gap-2 bg-black/20 px-3 py-1.5 rounded-xl text-[11px]">
-                <span class="flex items-center gap-1 text-emerald-100 font-bold">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-naamaGold-400"></i> موقع التوصيل:
-                </span>
-                <select id="mob-buyer-city" onchange="onMobileCityChange()" class="bg-white/95 text-mewa-900 font-black rounded-lg px-2 py-0.5 text-[11px] focus:outline-none">
-                    <option value="الرياض" selected>الرياض</option>
-                    <option value="الخرج">الخرج</option>
-                    <option value="بريدة">بريدة (القصيم)</option>
-                    <option value="جدة">جدة</option>
-                    <option value="الدمام">الدمام</option>
-                    <option value="الأحساء">الأحساء</option>
-                    <option value="حائل">حائل</option>
-                    <option value="أبها">أبها</option>
-                </select>
+            <!-- شريط البحث الأبيض داخل الهيدر -->
+            <div class="bg-white rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm text-slate-700">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                <input type="text" id="mob-search" oninput="renderMobileAuctions()" placeholder="ابحث عن طماطم، بطاطس، تمور، مزرعة..." class="flex-1 text-xs font-medium text-slate-800 bg-transparent focus:outline-none">
+                <i data-lucide="mic" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                <i data-lucide="qr-code" class="w-4 h-4 text-slate-400 shrink-0"></i>
             </div>
         </div>
 
@@ -140,10 +157,10 @@
 
             <!-- 1. تبويب قاعة المزادات (المشتري) -->
             <div id="tab-auctions" class="space-y-3">
-                <div class="flex items-center gap-2">
-                    <input type="text" id="mob-search" oninput="renderMobileAuctions()" placeholder="ابحث عن محصول أو مزرعة..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium focus:ring-2 focus:ring-mewa-600 focus:outline-none">
-                    <select id="mob-cat" onchange="renderMobileAuctions()" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none">
-                        <option value="all">الكل</option>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-black text-slate-800">المزادات الحية المتاحة</span>
+                    <select id="mob-cat" onchange="renderMobileAuctions()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-bold focus:outline-none">
+                        <option value="all">جميع المحاصيل</option>
                         <option value="طماطم">طماطم</option>
                         <option value="بطاطس">بطاطس</option>
                         <option value="خيار">خيار</option>
@@ -565,6 +582,12 @@
             document.getElementById('mob-wallet-bal').innerText = `${w.balance.toLocaleString()} ر.س`;
             document.getElementById('mob-w-bal').innerText = `${w.balance.toLocaleString('en-US', { minimumFractionDigits: 2 })} ر.س`;
             document.getElementById('mob-low-bal-banner').classList.toggle('hidden', !w.is_low_balance);
+            const dot = document.getElementById('mob-wallet-dot');
+            if (dot) dot.classList.toggle('hidden', !w.is_low_balance);
+            if (window.FutureStaticStore) {
+                const badge = document.getElementById('mob-orders-badge');
+                if (badge) badge.innerText = window.FutureStaticStore.getBuyerOrders().length;
+            }
 
             document.getElementById('mob-w-txs').innerHTML = w.transactions.slice(0, 6).map(tx => `
                 <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0 text-[11px]">
