@@ -282,8 +282,9 @@
             </div>
         </section>
 
-        <!-- 2. لوحة استعراض تفاصيل الطلب الكاملة والجدولة والفحص (تظهر عند الضغط على استعراض الطلب) -->
-        <section id="request-details-panel" class="hidden space-y-6">
+        <!-- 2. نافذة منبثقة لاستعراض تفاصيل الطلب الكاملة والجدولة والفحص (تظهر عند الضغط على استعراض الطلب) -->
+        <div id="request-details-panel" onclick="if(event.target===this) closeDetailsPanel()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+            <div class="bg-slate-50 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 p-4 sm:p-6 space-y-5 my-auto relative">
 
             <!-- بطاقة تفاصيل الطلب الكاملة -->
             <div class="bg-white rounded-2xl p-6 border-2 border-mewa-600 shadow-md space-y-5">
@@ -422,7 +423,8 @@
                 </div>
             </div>
 
-        </section>
+            </div>
+        </div>
 
         <!-- 3. سجل الشهادات الصادرة والمنتجات المعتمدة -->
         <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
@@ -843,14 +845,31 @@
 
             const panel = document.getElementById('request-details-panel');
             panel.classList.remove('hidden');
-            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.body.classList.add('overflow-hidden');
+            const innerScroll = panel.firstElementChild;
+            if (innerScroll) innerScroll.scrollTop = 0;
         }
 
         function closeDetailsPanel() {
             activeRequestId = null;
             document.getElementById('request-details-panel').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
             applyTableFilters();
         }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const mapModal = document.getElementById('map-modal');
+                if (mapModal && !mapModal.classList.contains('hidden')) {
+                    closeMapModal();
+                    return;
+                }
+                const detPanel = document.getElementById('request-details-panel');
+                if (detPanel && !detPanel.classList.contains('hidden')) {
+                    closeDetailsPanel();
+                }
+            }
+        });
 
         function renderDetailsPanel(req) {
             document.getElementById('det-req-id').innerText = req.request_id;
