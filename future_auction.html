@@ -825,21 +825,21 @@
 
             if (!interactiveMap) {
                 interactiveMap = L.map('leaflet-farms-map').setView([24.5, 44.5], 6);
-                const cartoVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                    subdomains: 'abcd',
+                const googleArLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=ar', {
+                    subdomains: '0123',
                     maxZoom: 19,
-                    attribution: '&copy; CARTO &copy; OpenStreetMap'
+                    attribution: '&copy; Google Maps'
                 });
                 const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
                     maxZoom: 19,
                     attribution: '&copy; Esri'
                 });
-                cartoVoyager.on('tileerror', () => {
+                googleArLayer.on('tileerror', () => {
                     if (!interactiveMap.hasLayer(esriStreet)) {
                         esriStreet.addTo(interactiveMap);
                     }
                 });
-                cartoVoyager.addTo(interactiveMap);
+                googleArLayer.addTo(interactiveMap);
             } else {
                 interactiveMap.invalidateSize();
             }
@@ -867,9 +867,10 @@
                 const assay = auc.assaying || {};
                 const geo = computeGeoAndEta(lot);
                 const origin = resolveLocationCoords(lot.farm_location || lot.governorate || lot.region);
-                // إزاحة بسيطة إذا تكررت نفس المدينة
-                const lat = origin.lat + (idx % 3 - 1) * 0.045;
-                const lng = origin.lng + ((idx % 2 === 0 ? 1 : -1) * 0.045);
+                // توزيع دائري أنيق للمزارع في نفس المدينة لمنع التداخل البصري
+                const angle = (idx * 2.2);
+                const lat = origin.lat + Math.sin(angle) * 0.14;
+                const lng = origin.lng + Math.cos(angle) * 0.14;
 
                 const farmIcon = L.divIcon({
                     className: '',
