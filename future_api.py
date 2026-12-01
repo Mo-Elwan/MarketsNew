@@ -33,6 +33,10 @@ class CreateLotRequest(BaseModel):
     broker_name: Optional[str] = None
     reference_price: Optional[float] = 0.0
     description: Optional[str] = ""
+    inspection_fee: Optional[float] = 150.0
+    payment_method: Optional[str] = "مدى (Mada)"
+    payment_status: Optional[str] = "paid"
+    payment_ref: Optional[str] = ""
 
 class SubmitAssayingRequest(BaseModel):
     lot_id: str
@@ -159,7 +163,11 @@ def ensure_future_lots_columns(cursor):
         ("fulfillment_mode", "TEXT DEFAULT 'direct'"),
         ("broker_name", "TEXT"),
         ("reference_price", "REAL DEFAULT 0.0"),
-        ("description", "TEXT DEFAULT ''")
+        ("description", "TEXT DEFAULT ''"),
+        ("inspection_fee", "REAL DEFAULT 150.0"),
+        ("payment_method", "TEXT DEFAULT 'مدى (Mada)'"),
+        ("payment_status", "TEXT DEFAULT 'paid'"),
+        ("payment_ref", "TEXT DEFAULT ''")
     ]:
         if col not in existing_cols:
             cursor.execute(f"ALTER TABLE future_lots ADD COLUMN {col} {col_type}")
@@ -180,15 +188,18 @@ def create_future_lot(data: CreateLotRequest):
         lot_id, farmer_name, farmer_phone, farm_name, farm_location, saudi_gap_cert,
         commodity, category, spoilage_tier, quantity, unit, target_market, scheduled_arrival,
         status, image_url, applicant_type, doc_number, region, governorate,
-        fulfillment_mode, broker_name, reference_price, description
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'registered', ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        fulfillment_mode, broker_name, reference_price, description,
+        inspection_fee, payment_method, payment_status, payment_ref
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'registered', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         lot_id, data.farmer_name, data.farmer_phone, data.farm_name, data.farm_location,
         data.saudi_gap_cert, data.commodity, data.category, data.spoilage_tier,
         data.quantity, data.unit, target_market_val, data.scheduled_arrival, data.image_url,
         data.applicant_type or "farm", data.doc_number or "", data.region or "",
         data.governorate or "", data.fulfillment_mode or "direct",
-        data.broker_name, data.reference_price or 0.0, data.description or ""
+        data.broker_name, data.reference_price or 0.0, data.description or "",
+        data.inspection_fee or 150.0, data.payment_method or "مدى (Mada)",
+        data.payment_status or "paid", data.payment_ref or ""
     ))
 
     conn.commit()
@@ -196,7 +207,7 @@ def create_future_lot(data: CreateLotRequest):
     return {
         "status": "success",
         "lot_id": lot_id,
-        "message": f"تم تسجيل الدفعة وإصدار الهوية الرقمية الموحدة {lot_id} بنجاح"
+        "message": f"تم سداد رسوم الفحص وتقديم طلب الفحص في الموقع ({lot_id}) بنجاح"
     }
 
 @future_router.post("/api/future/assaying")
@@ -223,10 +234,46 @@ def submit_future_assaying(data: SubmitAssayingRequest):
         data.reference_price, data.inspection_notes
     ))
 
-    # إنشاء جلسة مزاد آلياً للدفعة
+    # تحديث حالة الدفعة إلى "تم الفحص وإصدار الشهادة" ليتمكن البائع من عرضها في المزاد
+    cursor.execute("UPDATE future_lots SET status = 'graded' WHERE lot_id = ?", (data.lot_id,))
+
+    conn.commit()
+    conn.close()
+    return {
+        "status": "success",
+        "certificate_no": cert_no,
+        "message": f"تم فحص العينات في الموقع وإصدار شهادة الجودة المعتمدة {cert_no} بنجاح. يمكن للبائع الآن عرض المنتج في المزاد."
+    }
+
+@future_router.post("/api/future/lots/{lot_id}/launch-auction")
+def launch_lot_auction(lot_id: str):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    lot = cursor.execute("SELECT * FROM future_lots WHERE lot_id = ?", (lot_id,)).fetchone()
+    if not lot:
+        conn.close()
+        raise HTTPException(status_code=404, detail="الدفعة غير موجودة")
+
+    assay = cursor.execute("SELECT * FROM future_assaying WHERE lot_id = ?", (lot_id,)).fetchone()
+    if not assay:
+        conn.close()
+        raise HTTPException(status_code=400, detail="يجب إتمام الفحص الميداني وإصدار الشهادة قبل عرض المنتج في المزاد")
+
+    existing_auc = cursor.execute("SELECT * FROM future_auctions WHERE lot_id = ?", (lot_id,)).fetchone()
+    if existing_auc:
+        cursor.execute("UPDATE future_lots SET status = 'auction_active' WHERE lot_id = ?", (lot_id,))
+        conn.commit()
+        conn.close()
+        return {
+            "status": "success",
+            "auction_id": existing_auc["auction_id"],
+            "message": f"المنتج مدرج بالفعل في قاعة المزاد ({existing_auc['auction_id']})"
+        }
+
     auc_count = cursor.execute("SELECT COUNT(*) as c FROM future_auctions").fetchone()["c"] + 1
     auc_id = f"AUC-2026-{100 + auc_count:03d}"
-    start_price = round(data.reference_price * 0.85, 2)
+    start_price = round((assay["reference_price"] or 10.0) * 0.85, 2)
     closing_time = (datetime.datetime.now() + datetime.timedelta(hours=4)).strftime("%Y-%m-%d %H:%M")
 
     cursor.execute("""
@@ -234,17 +281,15 @@ def submit_future_assaying(data: SubmitAssayingRequest):
         auction_id, lot_id, start_price, current_bid, highest_bidder_name,
         highest_bidder_city, bid_count, auction_status, closing_time
     ) VALUES (?, ?, ?, ?, 'في انتظار المزايدات الأولى', 'سوق وطني موحد', 0, 'active', ?)
-    """, (auc_id, data.lot_id, start_price, start_price, closing_time))
+    """, (auc_id, lot_id, start_price, start_price, closing_time))
 
-    cursor.execute("UPDATE future_lots SET status = 'auction_active' WHERE lot_id = ?", (data.lot_id,))
-
+    cursor.execute("UPDATE future_lots SET status = 'auction_active' WHERE lot_id = ?", (lot_id,))
     conn.commit()
     conn.close()
     return {
         "status": "success",
-        "certificate_no": cert_no,
         "auction_id": auc_id,
-        "message": f"تم إصدار شهادة الفحص المعتمدة {cert_no} وإدراج الدفعة في قاعة المزاد الوطني بنجاح"
+        "message": f"تم عرض المنتج في المزاد الوطني بنجاح ({auc_id})"
     }
 
 @future_router.get("/api/future/auctions")

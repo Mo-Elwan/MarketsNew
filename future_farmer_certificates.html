@@ -751,11 +751,18 @@
                                 <span>عرض وطباعة الشهادة</span>
                             </button>
 
-                            <!-- زر متابعة المزاد المرتبط بالشهادة -->
+                            <!-- زر عرض المنتج في المزاد (يظهر بعد صدور الشهادة وقبل الإدراج) أو متابعة المزاد الحي -->
+                            ${lot.auction || lot.status === 'auction_active' ? `
                             <a href="future_auction.html?role=farmer" class="flex-1 sm:flex-none px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs">
                                 <i data-lucide="gavel" class="w-4 h-4"></i>
                                 <span>متابعة المزاد الحي</span>
                             </a>
+                            ` : `
+                            <button onclick="launchLotToAuction('${lot.lot_id}')" class="flex-1 sm:flex-none px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-black rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <i data-lucide="gavel" class="w-4 h-4 text-naamaGold-300"></i>
+                                <span>عرض المنتج في المزاد</span>
+                            </button>
+                            `}
                         </div>
                     </div>
 
@@ -807,6 +814,30 @@
 
         function closeCertModal() {
             document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        async function launchLotToAuction(lotId) {
+            try {
+                if (window.location.protocol !== 'file:') {
+                    const res = await fetch(`/api/future/lots/${encodeURIComponent(lotId)}/launch-auction`, {
+                        method: 'POST'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        alert(data.message || 'تم عرض المنتج في المزاد بنجاح!');
+                        loadFarmerCertificates();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.log('Using static store fallback for launchAuction');
+            }
+
+            if (window.FutureStaticStore && typeof window.FutureStaticStore.launchAuction === 'function') {
+                const auc = window.FutureStaticStore.launchAuction(lotId);
+                alert(`تم بنجاح عرض المنتج في المزاد الوطني (${auc.auction_id})!`);
+                loadFarmerCertificates();
+            }
         }
 
         // تشغيل التحميل الأولي

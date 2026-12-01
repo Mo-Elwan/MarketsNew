@@ -183,7 +183,7 @@
                 </div>
                 <h2 class="text-xl sm:text-2xl font-black">مختبر الجودة والتحليل القياسي لأسواق النفع العام</h2>
                 <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed font-normal">
-                    لا تكتمل الشفافية بدون فحص معتمد. يتم سحب عينات عشوائية من كل دفعة فور وصولها لبوابة السوق وقياس الرطوبة، النقاوة، ونسبة العيوب، لإصدار شهادة فحص وجودة رقمية تحدد درجة جودة المحصول وتُعلن في المزاد قبل بدء المزايدة مع السعر الاسترشادي.
+                    لا تكتمل الشفافية بدون فحص معتمد. بعد سداد رسوم الفحص وتقديم طلب الفحص في الموقع، يقوم الموظف المختص بزيارة الموقع وسحب العينات وقياس الرطوبة والنقاوة ونسبة العيوب، لإصدار شهادة فحص وجودة رقمية تتيح للبائع عرض منتجاته في المزاد الوطني بالسعر الاسترشادي.
                 </p>
             </div>
             <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-center flex-shrink-0">
@@ -376,8 +376,8 @@
             <div class="lg:col-span-2 space-y-4">
                 <div class="flex items-center justify-between">
                     <div>
-                        <h3 class="text-base sm:text-lg font-black text-slate-900">سجل شهادات الفحص المخبري المعتمدة</h3>
-                        <p class="text-xs text-slate-500">الشهادات الصادرة تظهر فوراً في قاعة المزاد الوطني الإلكتروني</p>
+                        <h3 class="text-base sm:text-lg font-black text-slate-900">سجل شهادات الفحص الميداني والمخبري المعتمدة</h3>
+                        <p class="text-xs text-slate-500">بعد إصدار الشهادة يصبح بإمكان البائع عرض المنتجات مباشرة في قاعة المزاد الوطني</p>
                     </div>
                     <button onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:text-mewa-800 bg-white border border-slate-200 hover:border-mewa-600 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-xs">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-mewa-600"></i> تحديث
@@ -690,7 +690,7 @@
 
             if (window.FutureStaticStore) {
                 const cert = window.FutureStaticStore.addAssaying(payload);
-                alert(`تم بنجاح اعتماد الفحص وإصدار شهادة الفحص والجودة (${cert.certificate_no}) للدفعة ${payload.lot_id}`);
+                alert(`تم بنجاح اعتماد الفحص الميداني وإصدار شهادة الجودة (${cert.certificate_no}) للدفعة ${payload.lot_id}. يمكن للبائع الآن عرض المنتج في المزاد.`);
                 loadAssayingLots();
             }
         }

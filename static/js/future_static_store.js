@@ -669,12 +669,46 @@
                 target_market: '',
                 applicant_type: 'farm',
                 fulfillment_mode: 'direct',
+                inspection_fee: 150.0,
+                payment_method: 'مدى (Mada)',
+                payment_status: 'paid',
+                payment_ref: `PAY-2026-${Math.floor(1000 + Math.random() * 9000)}`,
                 created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
                 image_url: 'static/images/products/tomatoes.jpg'
             }, lot);
             this.data.lots.unshift(newLot);
             this.save();
             return newLot;
+        }
+
+        launchAuction(lotId) {
+            const lot = this.data.lots.find(l => l.lot_id === lotId);
+            if (!lot) throw new Error('الدفعة غير موجودة');
+            if (!lot.assaying) throw new Error('يجب إتمام الفحص الميداني وإصدار الشهادة أولاً');
+            if (lot.auction) {
+                lot.status = 'auction_active';
+                this.save();
+                return lot.auction;
+            }
+            const aucId = `AUC-2026-${Math.floor(4400 + Math.random() * 500)}`;
+            const startPrice = Number(((lot.assaying.reference_price || 15) * 0.85).toFixed(2));
+            lot.auction = {
+                auction_id: aucId,
+                start_price: startPrice,
+                reserve_price: startPrice,
+                current_bid: startPrice,
+                highest_bidder_name: 'في انتظار المزايدات الأولى',
+                highest_bidder_org: 'سوق وطني موحد',
+                highest_bidder_city: 'المملكة',
+                bid_count: 0,
+                auction_status: 'active',
+                time_remaining: '04 ساعات و 00 دقيقة',
+                starts_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+                ends_at: new Date(Date.now() + 4 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ')
+            };
+            lot.status = 'auction_active';
+            this.save();
+            return lot.auction;
         }
 
         // --- عمليات الفحص (Assaying) ---
