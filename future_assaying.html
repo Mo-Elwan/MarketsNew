@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مختبر الفحص والتصنيف القياسي | المنصة الوطنية للتسويق — منصة نماء</title>
+    <title>مختبر الفحص والتصنيف القياسي | السوق الزراعي الرقمي — منصة نماء</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -923,7 +923,7 @@
                 schedPill.className = 'text-[11px] font-black px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
                 schedPill.innerText = 'تم تحديد الموعد وإرسال SMS ✔';
                 smsBox.classList.remove('hidden');
-                smsText.innerText = req.sms_message || `عزيزي ${req.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${req.request_id} بتاريخ ${req.scheduled_inspection_at || 'المحدد'} عبر الفني المختص ${req.assigned_inspector || 'م. فهد القحطاني'}. المنصة الوطنية للتسويق.`;
+                smsText.innerText = req.sms_message || `عزيزي ${req.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${req.request_id} بتاريخ ${req.scheduled_inspection_at || 'المحدد'} عبر الفني المختص ${req.assigned_inspector || 'م. فهد القحطاني'}. السوق الزراعي الرقمي.`;
 
                 // إظهار قسم تسجيل نتائج الفحص الميداني فقط بعد تحديد موعد الفحص
                 fieldInspectionSec.classList.remove('hidden');
@@ -1061,7 +1061,7 @@
             const inspector = document.getElementById('sched_inspector').value;
             const phone = document.getElementById('sched_phone').value.trim();
             const firstLotId = req.items[0].lot_id;
-            const smsMsg = `عزيزي ${req.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${req.request_id} بتاريخ ${dt} عبر الفني المختص ${inspector}. المنصة الوطنية للتسويق.`;
+            const smsMsg = `عزيزي ${req.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${req.request_id} بتاريخ ${dt} عبر الفني المختص ${inspector}. السوق الزراعي الرقمي.`;
 
             let doneViaApi = false;
             try {

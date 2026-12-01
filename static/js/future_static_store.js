@@ -773,7 +773,7 @@
             const targetLot = this.data.lots.find(l => l.lot_id === lotId);
             if (!targetLot) throw new Error('الطلب غير موجود');
             const reqId = targetLot.request_id || targetLot.lot_id;
-            const msg = sms_message || `عزيزي ${targetLot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${reqId} بتاريخ ${scheduled_inspection_at} عبر الفني المختص ${assigned_inspector}. المنصة الوطنية للتسويق.`;
+            const msg = sms_message || `عزيزي ${targetLot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${reqId} بتاريخ ${scheduled_inspection_at} عبر الفني المختص ${assigned_inspector}. السوق الزراعي الرقمي.`;
             this.data.lots.forEach(lot => {
                 if (lot.lot_id === lotId || (lot.request_id && lot.request_id === reqId)) {
                     lot.assigned_inspector = assigned_inspector;

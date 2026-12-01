@@ -235,7 +235,7 @@ def schedule_lot_inspection(lot_id: str, data: ScheduleInspectionRequest):
 
     sms_text = data.sms_message or (
         f"عزيزي {lot['farmer_name']}، تم تحديد موعد الفحص الميداني لطلبكم رقم {lot_id} "
-        f"بتاريخ {data.scheduled_inspection_at} عبر الفني المختص {data.assigned_inspector}. المنصة الوطنية للتسويق."
+        f"بتاريخ {data.scheduled_inspection_at} عبر الفني المختص {data.assigned_inspector}. السوق الزراعي الرقمي."
     )
 
     req_id = lot["request_id"] if "request_id" in lot.keys() and lot["request_id"] else lot_id
