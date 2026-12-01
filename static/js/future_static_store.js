@@ -10,6 +10,34 @@
     const DEFAULT_SEED_DATA = {
         lots: [
             {
+                lot_id: "SA-2026-0106",
+                farmer_name: "مزرعة واحة الخرج العضوية (سليمان العبدالله)",
+                farmer_phone: "0551122334",
+                farm_name: "مزرعة واحة الخرج العضوية",
+                farm_location: "الخرج - الرياض",
+                saudi_gap_cert: "AGRI-2026-98124",
+                commodity: "طماطم محمية فاخرة (صنف سكارليت)",
+                category: "خضروات طازجة",
+                spoilage_tier: "المرحلة 1: سريع التلف",
+                quantity: 500,
+                unit: "صندوق (6 كجم)",
+                target_market: "",
+                scheduled_arrival: "2026-12-01 11:00",
+                status: "registered",
+                applicant_type: "farm",
+                doc_number: "AGRI-2026-98124",
+                region: "الرياض",
+                governorate: "الخرج",
+                fulfillment_mode: "direct",
+                reference_price: 28.5,
+                inspection_fee: 150.0,
+                payment_method: "مدى (Mada)",
+                payment_status: "paid",
+                payment_ref: "PAY-2026-8841",
+                created_at: "2026-12-01 09:30",
+                image_url: "static/images/products/tomatoes.jpg"
+            },
+            {
                 lot_id: "SA-2026-0101",
                 farmer_name: "مزارع الوادي الوطنية",
                 farmer_phone: "0501234567",
@@ -709,6 +737,20 @@
             lot.status = 'auction_active';
             this.save();
             return lot.auction;
+        }
+
+        scheduleInspection(lotId, { assigned_inspector, scheduled_inspection_at, sms_message }) {
+            const lot = this.data.lots.find(l => l.lot_id === lotId);
+            if (!lot) throw new Error('الطلب غير موجود');
+            lot.assigned_inspector = assigned_inspector;
+            lot.scheduled_inspection_at = scheduled_inspection_at;
+            lot.sms_notified = true;
+            lot.sms_message = sms_message || `عزيزي ${lot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${lotId} بتاريخ ${scheduled_inspection_at} عبر الفني المختص ${assigned_inspector}. المنصة الوطنية للتسويق.`;
+            if (lot.status === 'registered') {
+                lot.status = 'scheduled';
+            }
+            this.save();
+            return lot;
         }
 
         // --- عمليات الفحص (Assaying) ---

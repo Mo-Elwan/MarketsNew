@@ -175,221 +175,247 @@
             </a>
         </div>
 
-        <!-- بنر تعريفي بمختبر الفحص بهوية نما -->
+        <!-- بنر تعريفي بالمنظومة الجديدة للفحص الميداني -->
         <div class="relative bg-gradient-to-r from-mewa-900 via-mewa-800 to-mewa-700 rounded-2xl p-6 text-white shadow-md border-b-4 border-naamaGold-500 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
                 <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">
-                    <i data-lucide="check-check" class="w-3.5 h-3.5"></i> الفحص المعتمد أساس الثقة والمزايدة الرقمية عن بُعد
+                    <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> إدارة طلبات الفحص الميداني والاعتماد المخبري
                 </div>
-                <h2 class="text-xl sm:text-2xl font-black">مختبر الجودة والتحليل القياسي لأسواق النفع العام</h2>
+                <h2 class="text-xl sm:text-2xl font-black">إدارة طلبات الفحص الميداني، الجدولة، وإصدار الشهادات</h2>
                 <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed font-normal">
-                    لا تكتمل الشفافية بدون فحص معتمد. بعد سداد رسوم الفحص وتقديم طلب الفحص في الموقع، يقوم الموظف المختص بزيارة الموقع وسحب العينات وقياس الرطوبة والنقاوة ونسبة العيوب، لإصدار شهادة فحص وجودة رقمية تتيح للبائع عرض منتجاته في المزاد الوطني بالسعر الاسترشادي.
+                    استعراض طلبات الفحص المسددة الواردة من المزارعين والمنتجين، وتحديد موعد الفحص وتعيين الفني الفاحص مع إشعار مقدم الطلب برسالة نصية (SMS)، ثم تسجيل بيانات الفحص الميداني وإصدار الشهادة المعتمدة لإتاحة عرض المنتجات في المزاد.
                 </p>
             </div>
-            <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-center flex-shrink-0">
-                <div class="text-xs text-emerald-200 font-bold">نسبة إلزامية الفحص بالبوابة</div>
-                <div class="text-3xl font-black text-naamaGold-400">100%</div>
-                <div class="text-[11px] text-emerald-100">فحص فوري قبل فتح المزاد للمشترين</div>
+            <div class="grid grid-cols-3 gap-2.5 text-center flex-shrink-0">
+                <div class="bg-white/10 backdrop-blur-md px-3.5 py-3 rounded-xl border border-white/20">
+                    <div class="text-xl font-black text-amber-300" id="stat-pending-count">0</div>
+                    <div class="text-[10.5px] text-emerald-100 font-bold">بانتظار الجدولة</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-3.5 py-3 rounded-xl border border-white/20">
+                    <div class="text-xl font-black text-sky-300" id="stat-scheduled-count">0</div>
+                    <div class="text-[10.5px] text-emerald-100 font-bold">مجدولة للفحص</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md px-3.5 py-3 rounded-xl border border-white/20">
+                    <div class="text-xl font-black text-emerald-300" id="stat-graded-count">0</div>
+                    <div class="text-[10.5px] text-emerald-100 font-bold">شهادات معتمدة</div>
+                </div>
             </div>
         </div>
 
-        <!-- قسم العمليات: نموذج الفحص + قائمة الشهادات الصادرة -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            
-            <!-- نموذج إدخال نتائج الفحص (عمود 1) -->
-            <div class="lg:col-span-1 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5 naama-card border-t-4 border-t-mewa-600">
-                <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
-                    <div class="w-10 h-10 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center font-bold border border-mewa-100">
-                        <i data-lucide="flask-conical" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-black text-slate-900">تسجيل نتائج الفحص المخبري</h3>
-                        <p class="text-[11px] text-slate-500">إصدار الشهادة وتحديد السعر المرجعي</p>
-                    </div>
-                </div>
+        <!-- مساحة العمل الرئيسية: قائمة الطلبات الواردة + معالجة الطلب (جدولة + فحص وإصدار شهادة) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-                <form id="assaying-form" onsubmit="submitAssaying(event)" class="space-y-4 text-xs">
-                    
-                    <!-- مسار اختيار الدفعة: مسح/إدخال الباركود أو الاختيار من القائمة -->
-                    <div class="space-y-3 p-3.5 bg-emerald-50/60 rounded-2xl border border-emerald-200">
-                        <div class="flex items-center justify-between">
-                            <label class="block font-black text-slate-800 text-xs flex items-center gap-1.5">
-                                <i data-lucide="scan-barcode" class="w-4 h-4 text-emerald-700"></i>
-                                <span>إدخال أو مسح باركود الدفعة الواصلة</span>
-                            </label>
-                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-black px-2 py-0.5 rounded-full flex items-center gap-1">
-                                <i data-lucide="zap" class="w-3 h-3 text-emerald-700"></i> قراءة فورية
-                            </span>
-                        </div>
-
-                        <!-- حقل مسح الباركود المباشر -->
-                        <div class="flex items-center gap-2">
-                            <div class="relative flex-1">
-                                <input type="text" id="barcode_input" oninput="handleBarcodeSearch(this.value)" placeholder="امسح الباركود بجهاز المسح أو أدخل رقم الباركود/الكود..." class="w-full px-3 py-2.5 pr-9 border border-slate-300 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none text-xs bg-white font-mono font-bold text-slate-900 shadow-2xs">
-                                <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-slate-400">
-                                    <i data-lucide="barcode" class="w-4 h-4"></i>
-                                </div>
-                            </div>
-                            <button type="button" onclick="triggerBarcodeLookup()" class="px-3.5 py-2.5 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shrink-0 shadow-xs">
-                                <i data-lucide="search" class="w-3.5 h-3.5 text-naamaGold-400"></i>
-                                <span>تحقق</span>
-                            </button>
-                        </div>
-
-                        <!-- أزرار تجربة سريعة لمسح الباركودات النموذجية الواصلة للبوابة -->
-                        <div class="flex items-center gap-1.5 flex-wrap pt-0.5">
-                            <span class="text-[10px] text-slate-400 font-bold">تجربة مسح باركود:</span>
-                            <button type="button" onclick="simulateBarcodeScan('6281000202602')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[10px] font-mono font-bold transition">
-                                🥔 بطاطس (6281000202602)
-                            </button>
-                            <button type="button" onclick="simulateBarcodeScan('6281000202601')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[10px] font-mono font-bold transition">
-                                🍅 طماطم (6281000202601)
-                            </button>
-                            <button type="button" onclick="simulateBarcodeScan('6281000202604')" class="px-2 py-0.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-md text-[10px] font-mono font-bold transition">
-                                🌴 تمور (6281000202604)
-                            </button>
-                        </div>
-
-                        <!-- أو اختيار الدفعة من القائمة المنسدلة -->
-                        <div class="pt-2 border-t border-emerald-100">
-                            <label class="block font-bold text-slate-700 mb-1 text-[11px]">أو اختيار الدفعة الواصلة للبوابة من القائمة:</label>
-                            <select id="a_lot_id" required onchange="handleLotSelect(this.value)" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold text-slate-800 bg-white">
-                                <option value="">-- جاري تحميل الدفعات --</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- بطاقة إظهار البيانات الخاصة بالباركود المقروء -->
-                    <div id="scanned-lot-details" class="hidden p-4 rounded-2xl bg-white border-2 border-emerald-500 shadow-md space-y-3 text-xs">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                            <div class="flex items-center gap-2">
-                                <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0">
-                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                                </span>
-                                <div>
-                                    <span class="text-[10px] text-slate-400 font-bold block">بيانات الشحنة المقروءة بالباركود:</span>
-                                    <strong class="font-mono text-mewa-900 font-black text-sm" id="scanned-lot-id">SA-2026-0102</strong>
-                                </div>
-                            </div>
-                            <span class="text-[10.5px] font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200" id="scanned-barcode-display">
-                                باركود: 6281000202602
-                            </span>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <img id="scanned-img" src="static/images/products/potatoes.jpg" alt="المحصول" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0">
-                            <div class="min-w-0 flex-1">
-                                <h4 class="font-black text-slate-900 text-sm truncate" id="scanned-commodity">بطاطس مائدة صنف سبونتا</h4>
-                                <span class="text-[11px] text-slate-500 block truncate" id="scanned-farm">مؤسسة حائل للتنمية الزراعية • بقعاء</span>
-                                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                                    <span class="text-[10px] font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100" id="scanned-gap-badge">
-                                        سعودي جاب معتمد
-                                    </span>
-                                    <span class="text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded" id="scanned-qty">
-                                        12,000 كيس شبكي
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px]">
-                            <div>
-                                <span class="text-slate-400 block text-[10px]">الشاحنة والناقل:</span>
-                                <strong class="text-slate-800 font-mono" id="scanned-truck">ح ل ق 9876</strong>
-                                <span class="text-slate-500 block text-[9.5px]" id="scanned-driver">خالد المطيري</span>
-                            </div>
-                            <div>
-                                <span class="text-slate-400 block text-[10px]">حرارة التبريد عند الوصول:</span>
-                                <strong class="text-blue-900 font-black" id="scanned-temp">14.2°C (مطابق)</strong>
-                                <span class="text-slate-500 block text-[9.5px]" id="scanned-eta">وصلت البوابة الآن</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">اسم المفتش / الفاحص</label>
-                            <input type="text" id="a_inspector" required value="م. عبد العزيز الدوسري" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+            <!-- العمود الأيمن (5 أعمدة): طلبات الفحص الواردة من المزارعين -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-mewa-600">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                            <i data-lucide="inbox" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <label class="block font-bold text-slate-700 mb-1">المختبر المعتمد</label>
-                            <input type="text" id="a_lab" required value="مختبر الجودة المركزي - الرياض" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <h3 class="text-sm sm:text-base font-black text-slate-900">1. طلبات الفحص الواردة</h3>
+                            <p class="text-[11px] text-slate-500">اختر طلباً لتحديد الموعد والفاحص أو تسجيل النتائج</p>
                         </div>
                     </div>
-
-                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
-                        <div class="font-bold text-slate-800 text-[11px] flex items-center gap-1">
-                            <i data-lucide="sliders" class="w-3.5 h-3.5 text-mewa-600"></i> المعايير الفيزيائية والمخبرية:
-                        </div>
-                        
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-slate-600 mb-1">نسبة الرطوبة (%)</label>
-                                <input type="number" step="0.1" id="a_moisture" required value="88.5" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white focus:ring-1 focus:ring-mewa-600">
-                            </div>
-                            <div>
-                                <label class="block text-slate-600 mb-1">نسبة النقاوة (%)</label>
-                                <input type="number" step="0.1" id="a_purity" required value="99.2" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white focus:ring-1 focus:ring-mewa-600">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-slate-600 mb-1">نسبة العيوب والتلف (%)</label>
-                                <input type="number" step="0.1" id="a_defect" required value="1.2" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white focus:ring-1 focus:ring-mewa-600">
-                            </div>
-                            <div>
-                                <label class="block text-slate-600 mb-1">درجة الحلاوة (Brix)</label>
-                                <input type="number" step="0.1" id="a_brix" value="5.8" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-white focus:ring-1 focus:ring-mewa-600">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">درجة الجودة الممنوحة</label>
-                            <select id="a_grade" required onchange="updateRefPrice(this.value)" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-black text-mewa-900 bg-mewa-50/50">
-                                <option value="الدرجة الممتازة (فاخر)">الدرجة الممتازة (فاخر)</option>
-                                <option value="الدرجة الأولى">الدرجة الأولى</option>
-                                <option value="الدرجة الثانية">الدرجة الثانية</option>
-                                <option value="مرفوض (غير مطابق)">مرفوض (غير مطابق)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">السعر المرجعي (ر.س)</label>
-                            <input type="number" step="0.25" id="a_ref_price" required value="18.50" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none font-black text-emerald-800 bg-emerald-50/50">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block font-bold text-slate-700 mb-1">ملاحظات الفاحص وتوصية التبريد</label>
-                        <textarea id="a_notes" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">مطابق للمواصفات القياسية السعودية، خالي من بقايا المبيدات، ينصح بدرجة حرارة نقل 8-10 مئوية.</textarea>
-                    </div>
-
-                    <button type="submit" class="w-full py-3 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl shadow-md transition flex items-center justify-center gap-2">
-                        <i data-lucide="award" class="w-4 h-4 text-naamaGold-300"></i> إصدار شهادة الفحص واعتماد درجة الجودة
-                    </button>
-                </form>
-            </div>
-
-            <!-- قائمة الشهادات الصادرة والدفعات المفحوصة (عمودين 2 و 3) -->
-            <div class="lg:col-span-2 space-y-4">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-base sm:text-lg font-black text-slate-900">سجل شهادات الفحص الميداني والمخبري المعتمدة</h3>
-                        <p class="text-xs text-slate-500">بعد إصدار الشهادة يصبح بإمكان البائع عرض المنتجات مباشرة في قاعة المزاد الوطني</p>
-                    </div>
-                    <button onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:text-mewa-800 bg-white border border-slate-200 hover:border-mewa-600 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-xs">
-                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-mewa-600"></i> تحديث
+                    <button type="button" onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:bg-mewa-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition flex items-center gap-1">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
 
-                <div class="space-y-3" id="certificates-list">
-                    <div class="text-center py-12 text-slate-400">جاري تحميل الشهادات...</div>
+                <!-- فلاتر سريعة للطلبات -->
+                <div class="flex items-center gap-1.5 text-[11px] font-bold">
+                    <button type="button" onclick="setRequestFilter('all')" id="req-filter-all" class="px-3 py-1.5 rounded-xl bg-mewa-700 text-white transition">الكل</button>
+                    <button type="button" onclick="setRequestFilter('registered')" id="req-filter-registered" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">بانتظار الجدولة</button>
+                    <button type="button" onclick="setRequestFilter('scheduled')" id="req-filter-scheduled" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">مجدولة للفحص</button>
+                </div>
+
+                <div id="incoming-requests-list" class="space-y-3 max-h-[680px] overflow-y-auto pr-1">
+                    <div class="text-center py-10 text-slate-400 text-xs">جاري تحميل طلبات الفحص الواردة...</div>
                 </div>
             </div>
 
+            <!-- العمود الأيسر (7 أعمدة): لوحة جدولة الفحص + نموذج الفني الفاحص -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- بطاقة تفاصيل الطلب المحدد -->
+                <div id="selected-request-banner" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <span id="sel-lot-id" class="font-mono font-black text-sm text-mewa-800 bg-mewa-50 px-3 py-1 rounded-xl border border-mewa-200">SA-2026-0106</span>
+                            <h4 id="sel-commodity" class="text-sm sm:text-base font-black text-slate-900">طماطم محمية فاخرة</h4>
+                        </div>
+                        <span id="sel-payment-badge" class="inline-flex items-center gap-1 text-[11px] font-black text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i> تم سداد رسوم الفحص (150 ر.س)
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <div>
+                            <span class="text-slate-400 block text-[10.5px]">مقدم الطلب:</span>
+                            <strong id="sel-farmer" class="text-slate-800 font-bold">--</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-[10.5px]">الموقع والمنطقة:</span>
+                            <strong id="sel-location" class="text-slate-800 font-bold">--</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-[10.5px]">الكمية:</span>
+                            <strong id="sel-qty" class="text-emerald-800 font-black">--</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-[10.5px]">السوق المستهدف:</span>
+                            <strong id="sel-market" class="text-slate-700 font-bold">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المرحلة 2: تحديد موعد الفحص واختيار الموظف الفاحص وإشعار SMS -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-naamaGold-500">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-200">
+                                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-black text-slate-900">2. تحديد موعد الفحص الميداني وإشعار مقدم الطلب (SMS)</h3>
+                                <p class="text-[11px] text-slate-500">تعيين الموظف الفاحص وإرسال رسالة نصية تلقائية بموعد وتاريخ الفحص</p>
+                            </div>
+                        </div>
+                        <span id="schedule-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">بانتظار الجدولة</span>
+                    </div>
+
+                    <form id="schedule-form" onsubmit="submitInspectionSchedule(event)" class="space-y-4 text-xs">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">تاريخ ووقت الفحص *</label>
+                                <input type="datetime-local" id="sched_datetime" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">الموظف / الفني الفاحص *</label>
+                                <select id="sched_inspector" required onchange="syncInspectorName(this.value)" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-bold">
+                                    <option value="م. فهد القحطاني">م. فهد القحطاني (فاحص جودة أول)</option>
+                                    <option value="م. تركي الشمري">م. تركي الشمري (مفتش ميداني معتمد)</option>
+                                    <option value="م. عبد الله الدوسري">م. عبد الله الدوسري (أخصائي مختبرات)</option>
+                                    <option value="م. خالد العتيبي">م. خالد العتيبي (فاحص منتجات زراعية)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">رقم جوال مقدم الطلب (SMS)</label>
+                                <input type="text" id="sched_phone" value="0551122334" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none bg-white font-mono font-bold">
+                            </div>
+                        </div>
+
+                        <div id="sms-confirmation-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
+                            <div class="flex items-center gap-2 text-emerald-900 font-black">
+                                <i data-lucide="message-square-check" class="w-4 h-4 text-emerald-600"></i>
+                                <span>تم إرسال رسالة نصية (SMS) لمقدم الطلب بنجاح</span>
+                            </div>
+                            <p id="sms-preview-text" class="text-[11.5px] text-emerald-800 leading-relaxed font-medium bg-white/80 p-2.5 rounded-lg border border-emerald-100"></p>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="submit" id="schedule-submit-btn" class="px-5 py-2.5 bg-naamaGold-500 hover:bg-naamaGold-600 text-mewa-900 font-black rounded-xl shadow-sm transition flex items-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>اعتماد الموعد وإشعار مقدم الطلب (SMS)</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- المرحلة 3: تسجيل بيانات الفحص وإصدار الشهادة واعتماد المنتجات -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4 naama-card border-t-4 border-t-mewa-600">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-black text-slate-900">3. تسجيل نتائج الفحص الميداني وإصدار الشهادة</h3>
+                                <p class="text-[11px] text-slate-500">يقوم الفني الفاحص بتسجيل نتائج اختبار العينات واعتماد المنتجات لطرحها في المزاد</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="assaying-form" onsubmit="submitAssaying(event)" class="space-y-4 text-xs">
+                        <input type="hidden" id="a_lot_id" required>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">اسم الفني الفاحص *</label>
+                                <input type="text" id="a_inspector" required value="م. فهد القحطاني" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">المختبر / الوحدة الميدانية *</label>
+                                <input type="text" id="a_lab" required value="الوحدة الميدانية المتنقلة — مختبر الجودة المركزي" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">نسبة النقاوة %</label>
+                                <input type="number" step="0.1" id="a_purity" required value="99.2" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">نسبة الرطوبة %</label>
+                                <input type="number" step="0.1" id="a_moisture" required value="88.5" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">نسبة العيوب %</label>
+                                <input type="number" step="0.1" id="a_defect" required value="1.2" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">الحلاوة (Brix)</label>
+                                <input type="number" step="0.1" id="a_brix" value="5.8" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-bold">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">درجة الجودة المعتمدة *</label>
+                                <select id="a_grade" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-bold text-emerald-800 bg-emerald-50/40 focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                                    <option value="الدرجة الممتازة (فاخر)">الدرجة الممتازة (فاخر)</option>
+                                    <option value="الدرجة الأولى">الدرجة الأولى</option>
+                                    <option value="الدرجة الثانية">الدرجة الثانية</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-700 mb-1">السعر الاسترشادي المعتمد (ر.س) *</label>
+                                <input type="number" step="0.05" id="a_ref_price" required value="28.50" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-black text-emerald-800 bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">ملاحظات الفحص الميداني واعتماد المنتجات</label>
+                            <textarea id="a_notes" rows="2" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none" placeholder="ملاحظات اختبار العينات في الموقع...">تمت زيارة الموقع وسحب العينات، المحصول مطابق لاشتراطات الجودة والسلامة ومعتمد للعرض في المزاد الوطني.</textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs sm:text-sm">
+                            <i data-lucide="award" class="w-4 h-4 text-naamaGold-300"></i>
+                            <span>اعتماد المنتجات وإصدار شهادة الفحص</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
         </div>
+
+        <!-- سجل الشهادات الصادرة والمنتجات المعتمدة -->
+        <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black text-slate-900">سجل الشهادات الصادرة والمنتجات المعتمدة</h3>
+                    <p class="text-xs text-slate-500">بعد إصدار الشهادة يصبح بإمكان البائع عرض المنتجات مباشرة في قاعة المزاد الوطني</p>
+                </div>
+                <a href="future_farmer_certificates.html" class="text-xs font-bold text-mewa-700 hover:underline flex items-center gap-1">
+                    <span>عرض شاشة شهادات البائع</span>
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="certificates-list">
+                <div class="text-center py-10 text-slate-400 col-span-full text-xs">جاري تحميل الشهادات المعتمدة...</div>
+            </div>
+        </section>
 
     </main>
 
@@ -409,6 +435,12 @@
             </div>
         </div>
     </footer>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 transform transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <div id="toast-inner" class="bg-mewa-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-naamaGold-500">
+            <span id="toast-msg">تمت العملية بنجاح</span>
+        </div>
+    </div>
 
     <script>
         function initIcons() {
@@ -416,6 +448,45 @@
         }
 
         let allLots = [];
+        let selectedLotId = null;
+        let currentRequestFilter = 'all';
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const inner = document.getElementById('toast-inner');
+            document.getElementById('toast-msg').innerText = message;
+            inner.className = isError
+                ? "bg-rose-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-rose-500"
+                : "bg-mewa-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-naamaGold-500";
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3800);
+        }
+
+        function setDefaultScheduleTime() {
+            const input = document.getElementById('sched_datetime');
+            if (input && !input.value) {
+                const d = new Date();
+                d.setHours(d.getHours() + 3);
+                input.value = d.toISOString().slice(0, 16);
+            }
+        }
+
+        function syncInspectorName(val) {
+            const inp = document.getElementById('a_inspector');
+            if (inp && val) inp.value = val;
+        }
+
+        function setRequestFilter(filter) {
+            currentRequestFilter = filter;
+            ['all', 'registered', 'scheduled'].forEach(f => {
+                const btn = document.getElementById(`req-filter-${f}`);
+                if (!btn) return;
+                btn.className = f === filter
+                    ? 'px-3 py-1.5 rounded-xl bg-mewa-700 text-white transition'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            renderIncomingRequests();
+        }
 
         async function loadAssayingLots() {
             try {
@@ -423,8 +494,7 @@
                     const res = await fetch('/api/future/lots');
                     if (res.ok) {
                         allLots = await res.json();
-                        populateSelect(allLots);
-                        renderCertificates(allLots);
+                        afterLotsLoaded();
                         return;
                     }
                 }
@@ -434,226 +504,184 @@
 
             if (window.FutureStaticStore) {
                 allLots = window.FutureStaticStore.getLots();
-                populateSelect(allLots);
-                renderCertificates(allLots);
+                afterLotsLoaded();
             }
         }
 
-        function populateSelect(lots) {
-            const select = document.getElementById('a_lot_id');
-            if (!select) return;
-            select.innerHTML = '<option value="">-- اختر الدفعة المراد فحصها --</option>' +
-                lots.map(l => `<option value="${l.lot_id}">[${l.lot_id}] ${l.commodity} - ${l.farmer_name} (${Number(l.quantity).toLocaleString()} ${l.unit})</option>`).join('');
+        function afterLotsLoaded() {
+            const pendingCount = allLots.filter(l => l.status === 'registered').length;
+            const scheduledCount = allLots.filter(l => l.status === 'scheduled').length;
+            const gradedCount = allLots.filter(l => l.assaying).length;
 
-            // الفحص التلقائي لباراميتر الـ URL أو الدفعة النموذجية
-            const urlParams = new URLSearchParams(window.location.search);
-            const targetLotId = urlParams.get('lot_id') || 'SA-2026-0102';
-            const initialLot = lots.find(l => l.lot_id === targetLotId) || lots[0];
-            if (initialLot) {
-                select.value = initialLot.lot_id;
-                handleLotSelect(initialLot.lot_id);
-            }
-        }
+            document.getElementById('stat-pending-count').innerText = pendingCount;
+            document.getElementById('stat-scheduled-count').innerText = scheduledCount;
+            document.getElementById('stat-graded-count').innerText = gradedCount;
 
-        function handleLotSelect(lotId) {
-            const lot = allLots.find(l => l.lot_id === lotId);
-            if (!lot) {
-                const card = document.getElementById('scanned-lot-details');
-                if (card) card.classList.add('hidden');
-                return;
-            }
+            renderIncomingRequests();
+            renderCertificates(allLots);
 
-            // تحديث حقل الباركود برقم الباركود المعتمد
-            const bcode = (lot.packaging && lot.packaging.label_barcode) || `6281000${lot.lot_id.replace(/\D/g, '')}02`;
-            const bInput = document.getElementById('barcode_input');
-            if (bInput) bInput.value = bcode;
-
-            displayScannedLotDetails(lot);
-            fillInspectionDefaults(lot);
-        }
-
-        function handleBarcodeSearch(val) {
-            const query = (val || '').trim().toLowerCase();
-            if (!query) {
-                const card = document.getElementById('scanned-lot-details');
-                if (card) card.classList.add('hidden');
-                return;
-            }
-
-            const found = allLots.find(l => {
-                const lid = (l.lot_id || '').toLowerCase();
-                const bcode = (l.packaging && l.packaging.label_barcode) ? l.packaging.label_barcode.toLowerCase() : '';
-                const altBcode = `6281000${lid.replace(/\D/g, '')}01`;
-                const altBcode2 = `6281000${lid.replace(/\D/g, '')}02`;
-                const comm = (l.commodity || '').toLowerCase();
-                return lid === query || lid.includes(query) || bcode === query || bcode.includes(query) || altBcode.includes(query) || altBcode2.includes(query) || comm.includes(query);
-            });
-
-            if (found) {
-                document.getElementById('a_lot_id').value = found.lot_id;
-                displayScannedLotDetails(found);
-                fillInspectionDefaults(found);
-            }
-        }
-
-        function triggerBarcodeLookup() {
-            const val = document.getElementById('barcode_input').value;
-            handleBarcodeSearch(val);
-        }
-
-        function simulateBarcodeScan(barcode) {
-            const bInput = document.getElementById('barcode_input');
-            if (bInput) bInput.value = barcode;
-            handleBarcodeSearch(barcode);
-        }
-
-        function displayScannedLotDetails(lot) {
-            const card = document.getElementById('scanned-lot-details');
-            if (!card) return;
-
-            document.getElementById('scanned-lot-id').innerText = lot.lot_id;
-            const bcode = (lot.packaging && lot.packaging.label_barcode) || `6281000${lot.lot_id.replace(/\D/g, '')}02`;
-            document.getElementById('scanned-barcode-display').innerText = `باركود: ${bcode}`;
-            document.getElementById('scanned-commodity').innerText = lot.commodity;
-            document.getElementById('scanned-farm').innerText = `${lot.farmer_name} • ${lot.farm_location || lot.farm_name || 'المملكة'}`;
-            document.getElementById('scanned-qty').innerText = `${Number(lot.quantity).toLocaleString()} ${lot.unit}`;
-            
-            const isGap = lot.saudi_gap_cert && lot.saudi_gap_cert !== 'غير حاصل على شهادة' && lot.saudi_gap_cert.trim() !== '';
-            const gapBadge = document.getElementById('scanned-gap-badge');
-            if (gapBadge) {
-                gapBadge.innerText = isGap ? `سعودي جاب: ${lot.saudi_gap_cert}` : 'توريد زراعي قياسي';
-                gapBadge.className = isGap ? 'text-[10px] font-black text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200' : 'text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded';
-            }
-
-            if (lot.image_url) {
-                document.getElementById('scanned-img').src = lot.image_url;
-            }
-
-            const cold = lot.coldchain || {};
-            const pkg = lot.packaging || {};
-            document.getElementById('scanned-truck').innerText = cold.truck_plate || pkg.truck_plate || 'ح ل ق 9876';
-            document.getElementById('scanned-driver').innerText = cold.driver_name || pkg.driver_name || 'خالد المطيري';
-            document.getElementById('scanned-temp').innerText = cold.current_temp ? `${cold.current_temp}°C (مطابق)` : (pkg.precooling_temp ? `${pkg.precooling_temp}°C (مطابق)` : '14.2°C (مطابق)');
-            document.getElementById('scanned-eta').innerText = cold.eta || 'وصلت البوابة الآن';
-
-            card.classList.remove('hidden');
-            initIcons();
-        }
-
-        function fillInspectionDefaults(lot) {
-            if (lot.commodity.includes('طماطم')) {
-                document.getElementById('a_moisture').value = 89.2;
-                document.getElementById('a_purity').value = 99.4;
-                document.getElementById('a_defect').value = 1.1;
-                document.getElementById('a_brix').value = 5.6;
-                document.getElementById('a_ref_price').value = 18.50;
-                document.getElementById('a_notes').value = "مطابق لاشتراطات سعودي جاب، صلابة ممتازة، لا توجد لسعات شمس، جاهز للتبريد المباشر.";
-            } else if (lot.commodity.includes('بطاطس')) {
-                document.getElementById('a_moisture').value = 78.5;
-                document.getElementById('a_purity').value = 98.8;
-                document.getElementById('a_defect').value = 1.8;
-                document.getElementById('a_brix').value = 0.0;
-                document.getElementById('a_ref_price').value = 2.40;
-                document.getElementById('a_notes').value = "درنات مائدة صلبة خالية من العفن، أقطار متجانسة بين 70-85 ملم.";
-            } else if (lot.commodity.includes('تمر')) {
-                document.getElementById('a_moisture').value = 14.5;
-                document.getElementById('a_purity').value = 99.7;
-                document.getElementById('a_defect').value = 0.4;
-                document.getElementById('a_brix').value = 68.0;
-                document.getElementById('a_ref_price').value = 185.00;
-                document.getElementById('a_notes').value = "خلاص فاخر مكنوز بحبة ملكية جامبو، لون أشقر متجانس ونسبة سكر ممتازة.";
-            } else if (lot.commodity.includes('خيار')) {
-                document.getElementById('a_moisture').value = 95.0;
-                document.getElementById('a_purity').value = 99.1;
-                document.getElementById('a_defect').value = 0.8;
-                document.getElementById('a_brix').value = 3.2;
-                document.getElementById('a_ref_price').value = 16.00;
-                document.getElementById('a_notes').value = "خيار بيوت محمية درجة أولى، طازج قطاف الفجر، لا توجد انحناءات مفرطة.";
+            // Auto-select first incoming (registered or scheduled) lot, or keep current selection
+            const incoming = allLots.filter(l => l.status === 'registered' || l.status === 'scheduled');
+            if (!selectedLotId || !allLots.some(l => l.lot_id === selectedLotId)) {
+                const target = incoming[0] || allLots[0];
+                if (target) selectLotForInspection(target.lot_id);
             } else {
-                document.getElementById('a_moisture').value = 85.0;
-                document.getElementById('a_purity').value = 99.0;
-                document.getElementById('a_defect').value = 1.0;
-                document.getElementById('a_brix').value = 4.0;
-                document.getElementById('a_ref_price').value = 12.00;
-                document.getElementById('a_notes').value = "المحصول مطابق لاشتراطات الجودة المعتمدة.";
+                selectLotForInspection(selectedLotId);
             }
         }
 
-        function updateRefPrice(grade) {
-            let base = parseFloat(document.getElementById('a_ref_price').value);
-            if (grade.includes('ممتاز') || grade.includes('فاخر') || grade.includes('A')) base = Math.max(base, base);
-            else if (grade.includes('أولى') || grade.includes('أول') || grade.includes('B')) base = base * 0.85;
-            else if (grade.includes('ثانية') || grade.includes('ثاني') || grade.includes('C')) base = base * 0.70;
-            document.getElementById('a_ref_price').value = base.toFixed(2);
-        }
+        function renderIncomingRequests() {
+            const container = document.getElementById('incoming-requests-list');
+            let incoming = allLots.filter(l => l.status === 'registered' || l.status === 'scheduled' || !l.assaying);
 
-        function renderCertificates(lots) {
-            const container = document.getElementById('certificates-list');
-            if (!container) return;
-            const certifiedLots = lots.filter(l => l.assaying);
+            if (currentRequestFilter === 'registered') {
+                incoming = incoming.filter(l => l.status === 'registered');
+            } else if (currentRequestFilter === 'scheduled') {
+                incoming = incoming.filter(l => l.status === 'scheduled');
+            }
 
-            if (certifiedLots.length === 0) {
-                container.innerHTML = '<div class="text-center py-10 text-slate-400">لا توجد شهادات فحص صادرة حتى الآن</div>';
+            if (incoming.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-slate-400 text-xs bg-slate-50 rounded-xl border border-dashed border-slate-200">لا توجد طلبات فحص واردة مطابقة للتصفية الحالية</div>';
                 return;
             }
 
-            container.innerHTML = certifiedLots.map(lot => {
-                const a = lot.assaying;
+            container.innerHTML = incoming.map(lot => {
+                const isSelected = lot.lot_id === selectedLotId;
+                const isScheduled = lot.status === 'scheduled' || lot.sms_notified;
+                const borderClass = isSelected
+                    ? 'border-2 border-mewa-700 bg-mewa-50/40 shadow-sm'
+                    : 'border border-slate-200 bg-white hover:border-mewa-600';
+
+                const statusPill = isScheduled
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-200">مجدول • SMS مرسل ✔</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-200">طلب جديد بانتظار الجدولة</span>`;
+
                 return `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm space-y-4 hover:border-mewa-600 transition naama-card border-t-4 border-t-mewa-600">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-100 pb-3">
-                        <div class="flex items-center gap-3">
-                            <span class="px-3 py-1 rounded-xl text-xs font-black bg-mewa-700 text-white shadow-sm border border-mewa-800">
-                                ${a.quality_grade}
-                            </span>
-                            <div>
-                                <span class="font-black text-sm text-slate-900">${lot.commodity}</span>
-                                <span class="text-xs text-slate-400 font-mono block">رقم الدفعة: ${lot.lot_id} | شهادة رقم: ${a.certificate_no}</span>
-                            </div>
-                        </div>
-                        <div class="text-left">
-                            <span class="text-[11px] text-slate-400 block">السعر المرجعي اليومي:</span>
-                            <span class="text-base font-black text-emerald-700">${a.reference_price} ر.س / ${lot.unit}</span>
-                        </div>
+                <div onclick="selectLotForInspection('${lot.lot_id}')" class="p-4 rounded-2xl cursor-pointer transition space-y-2.5 ${borderClass}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono font-black text-xs text-mewa-800 bg-white px-2.5 py-0.5 rounded-lg border border-mewa-200">${lot.lot_id}</span>
+                        ${statusPill}
                     </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100 text-xs">
-                        <div>
-                            <span class="text-slate-400 block">نسبة الرطوبة:</span>
-                            <span class="font-bold text-slate-800">${a.moisture_pct}%</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block">نسبة النقاوة:</span>
-                            <span class="font-bold text-emerald-700 font-black">${a.purity_pct}%</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block">نسبة العيوب:</span>
-                            <span class="font-bold text-rose-700">${a.defect_pct}%</span>
-                        </div>
-                        <div>
-                            <span class="text-slate-400 block">الصلابة / بريكس:</span>
-                            <span class="font-bold text-slate-800">${a.sugar_brix > 0 ? a.sugar_brix + ' Brix' : 'قياسي'}</span>
-                        </div>
+                    <div>
+                        <h4 class="text-xs sm:text-sm font-black text-slate-900">${lot.commodity}</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${lot.farmer_name} • ${lot.farm_location || 'المملكة'}</p>
                     </div>
-
-                    <div class="text-xs text-slate-600 bg-mewa-50/50 p-2.5 rounded-xl border border-mewa-100/60 flex items-start gap-2">
-                        <i data-lucide="file-check-2" class="w-4 h-4 text-mewa-700 flex-shrink-0 mt-0.5"></i>
-                        <div>
-                            <strong class="text-mewa-900">تقرير المفتش (${a.inspector_name}):</strong> ${a.inspection_notes}
-                            <div class="text-[10px] text-slate-400 mt-0.5">المختبر: ${a.lab_name} • فحص وتوثيق رقمي رسمي معتمد</div>
-                        </div>
+                    <div class="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
+                        <span class="font-bold text-slate-700">${Number(lot.quantity).toLocaleString()} ${lot.unit}</span>
+                        <span class="text-emerald-700 font-bold flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> رسوم الفحص مسددة
+                        </span>
                     </div>
-                </div>
-                `;
+                    ${isScheduled && lot.assigned_inspector ? `
+                    <div class="text-[10.5px] bg-sky-50 text-sky-900 px-2.5 py-1.5 rounded-lg border border-sky-100 flex items-center justify-between">
+                        <span>الفاحص: <strong>${lot.assigned_inspector}</strong></span>
+                        <span class="font-mono">${(lot.scheduled_inspection_at || '').replace('T', ' ')}</span>
+                    </div>` : ''}
+                </div>`;
             }).join('');
             initIcons();
+        }
+
+        function selectLotForInspection(lotId) {
+            selectedLotId = lotId;
+            const lot = allLots.find(l => l.lot_id === lotId);
+            if (!lot) return;
+
+            document.getElementById('a_lot_id').value = lot.lot_id;
+            document.getElementById('selected-request-banner').classList.remove('hidden');
+            document.getElementById('sel-lot-id').innerText = lot.lot_id;
+            document.getElementById('sel-commodity').innerText = lot.commodity;
+            document.getElementById('sel-farmer').innerText = lot.farmer_name;
+            document.getElementById('sel-location').innerText = lot.farm_location || 'المملكة';
+            document.getElementById('sel-qty').innerText = `${Number(lot.quantity).toLocaleString()} ${lot.unit}`;
+            document.getElementById('sel-market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'مفتوح لجميع الأسواق';
+            document.getElementById('sched_phone').value = lot.farmer_phone || '0551122334';
+
+            // Update schedule section UI
+            const smsBox = document.getElementById('sms-confirmation-box');
+            const smsTextEl = document.getElementById('sms-preview-text');
+            const schedPill = document.getElementById('schedule-status-pill');
+
+            if (lot.status === 'scheduled' || lot.sms_notified) {
+                if (lot.scheduled_inspection_at) document.getElementById('sched_datetime').value = lot.scheduled_inspection_at.replace(' ', 'T');
+                if (lot.assigned_inspector) {
+                    document.getElementById('sched_inspector').value = lot.assigned_inspector;
+                    syncInspectorName(lot.assigned_inspector);
+                }
+                schedPill.className = 'text-[11px] font-black px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200';
+                schedPill.innerText = 'مجدول • تم إشعار مقدم الطلب';
+                smsBox.classList.remove('hidden');
+                smsTextEl.innerText = lot.sms_message || `عزيزي ${lot.farmer_name}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${lot.lot_id} بتاريخ ${lot.scheduled_inspection_at} عبر الفني المختص ${lot.assigned_inspector}. المنصة الوطنية للتسويق.`;
+            } else {
+                setDefaultScheduleTime();
+                schedPill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+                schedPill.innerText = 'بانتظار تحديد الموعد';
+                smsBox.classList.add('hidden');
+            }
+
+            // Fill inspection defaults
+            if (lot.reference_price && Number(lot.reference_price) > 0) {
+                document.getElementById('a_ref_price').value = Number(lot.reference_price).toFixed(2);
+            } else if ((lot.commodity || '').includes('بطاطس')) {
+                document.getElementById('a_ref_price').value = '32.00';
+            } else if ((lot.commodity || '').includes('تمر')) {
+                document.getElementById('a_ref_price').value = '85.00';
+            } else {
+                document.getElementById('a_ref_price').value = '28.50';
+            }
+
+            renderIncomingRequests();
+            initIcons();
+        }
+
+        async function submitInspectionSchedule(e) {
+            e.preventDefault();
+            if (!selectedLotId) {
+                showToast('يرجى اختيار طلب فحص أولاً من القائمة', true);
+                return;
+            }
+            const dt = document.getElementById('sched_datetime').value.replace('T', ' ');
+            const inspector = document.getElementById('sched_inspector').value;
+            const phone = document.getElementById('sched_phone').value.trim();
+            const lot = allLots.find(l => l.lot_id === selectedLotId);
+
+            const smsMsg = `عزيزي ${lot ? lot.farmer_name : 'المستفيد'}، تم تحديد موعد الفحص الميداني لطلبكم رقم ${selectedLotId} بتاريخ ${dt} عبر الفني المختص ${inspector}. المنصة الوطنية للتسويق.`;
+
+            let doneViaApi = false;
+            try {
+                if (window.location.protocol !== 'file:') {
+                    const res = await fetch(`/api/future/lots/${encodeURIComponent(selectedLotId)}/schedule-inspection`, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({
+                            assigned_inspector: inspector,
+                            scheduled_inspection_at: dt,
+                            sms_message: smsMsg
+                        })
+                    });
+                    if (res.ok) doneViaApi = true;
+                }
+            } catch (err) {
+                console.log('Using static store fallback for schedule');
+            }
+
+            if (!doneViaApi && window.FutureStaticStore) {
+                window.FutureStaticStore.scheduleInspection(selectedLotId, {
+                    assigned_inspector: inspector,
+                    scheduled_inspection_at: dt,
+                    sms_message: smsMsg
+                });
+            }
+
+            showToast(`تم اعتماد الموعد وإرسال رسالة SMS إلى الجوال ${phone}`);
+            loadAssayingLots();
         }
 
         async function submitAssaying(e) {
             e.preventDefault();
             const lotId = document.getElementById('a_lot_id').value;
             if (!lotId) {
-                alert('الرجاء اختيار الدفعة');
+                showToast('يرجى اختيار طلب فحص أولاً', true);
                 return;
             }
 
@@ -661,8 +689,8 @@
                 lot_id: lotId,
                 inspector_name: document.getElementById('a_inspector').value,
                 lab_name: document.getElementById('a_lab').value,
-                moisture_pct: parseFloat(document.getElementById('a_moisture').value),
                 purity_pct: parseFloat(document.getElementById('a_purity').value),
+                moisture_pct: parseFloat(document.getElementById('a_moisture').value),
                 defect_pct: parseFloat(document.getElementById('a_defect').value),
                 sugar_brix: parseFloat(document.getElementById('a_brix').value || 0),
                 quality_grade: document.getElementById('a_grade').value,
@@ -679,7 +707,8 @@
                     });
                     if (res.ok) {
                         const data = await res.json();
-                        alert(data.message);
+                        showToast(data.message);
+                        selectedLotId = null;
                         loadAssayingLots();
                         return;
                     }
@@ -690,16 +719,62 @@
 
             if (window.FutureStaticStore) {
                 const cert = window.FutureStaticStore.addAssaying(payload);
-                alert(`تم بنجاح اعتماد الفحص الميداني وإصدار شهادة الجودة (${cert.certificate_no}) للدفعة ${payload.lot_id}. يمكن للبائع الآن عرض المنتج في المزاد.`);
+                showToast(`تم اعتماد المنتجات وإصدار شهادة الفحص (${cert.certificate_no}). يمكن للبائع الآن عرضها في المزاد.`);
+                selectedLotId = null;
                 loadAssayingLots();
             }
         }
 
+        function renderCertificates(lots) {
+            const gradedLots = lots.filter(l => l.assaying);
+            const container = document.getElementById('certificates-list');
+
+            if (gradedLots.length === 0) {
+                container.innerHTML = '<div class="text-center py-8 text-slate-400 col-span-full text-xs">لا توجد شهادات معتمدة صادرة حالياً</div>';
+                return;
+            }
+
+            container.innerHTML = gradedLots.map(lot => {
+                const a = lot.assaying;
+                const isInAuction = lot.status === 'auction_active' || lot.auction;
+                const gradeBadge = a.quality_grade.includes('ممتاز') || a.quality_grade.includes('فاخر')
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">' + a.quality_grade + '</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-blue-100 text-blue-800 border border-blue-200">' + a.quality_grade + '</span>';
+
+                return `
+                <div class="bg-slate-50/70 rounded-2xl p-5 border border-slate-200 hover:border-mewa-600 transition space-y-3 naama-card border-t-4 border-t-mewa-600">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-200/80 pb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-black text-mewa-800 bg-white px-2.5 py-1 rounded-lg border border-mewa-200">${a.certificate_no}</span>
+                            <span class="text-xs sm:text-sm font-black text-slate-900">${lot.commodity}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${gradeBadge}
+                            ${isInAuction
+                                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">مدرج بالمزاد</span>'
+                                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">معتمد وجاهز للمزاد</span>'}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-center text-xs bg-white p-2.5 rounded-xl border border-slate-100">
+                        <div><span class="text-[10px] text-slate-400 block">النقاوة</span><strong class="text-emerald-700">${a.purity_pct}%</strong></div>
+                        <div><span class="text-[10px] text-slate-400 block">الرطوبة</span><strong class="text-slate-700">${a.moisture_pct}%</strong></div>
+                        <div><span class="text-[10px] text-slate-400 block">العيوب</span><strong class="text-amber-700">${a.defect_pct}%</strong></div>
+                        <div><span class="text-[10px] text-slate-400 block">الاسترشادي</span><strong class="text-mewa-800">${a.reference_price} ر.س</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-500">
+                        <span>الفاحص: <strong class="text-slate-800">${a.inspector_name}</strong></span>
+                        <a href="future_farmer_certificates.html?lot_id=${lot.lot_id}" class="text-mewa-700 font-bold hover:underline">عرض الشهادة ←</a>
+                    </div>
+                </div>`;
+            }).join('');
+            initIcons();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            setDefaultScheduleTime();
             initIcons();
             loadAssayingLots();
         });
-        loadAssayingLots();
     </script>
 </body>
 </html>

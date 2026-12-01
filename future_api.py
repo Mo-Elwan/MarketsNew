@@ -38,6 +38,11 @@ class CreateLotRequest(BaseModel):
     payment_status: Optional[str] = "paid"
     payment_ref: Optional[str] = ""
 
+class ScheduleInspectionRequest(BaseModel):
+    assigned_inspector: str
+    scheduled_inspection_at: str
+    sms_message: Optional[str] = ""
+
 class SubmitAssayingRequest(BaseModel):
     lot_id: str
     inspector_name: str
@@ -167,7 +172,11 @@ def ensure_future_lots_columns(cursor):
         ("inspection_fee", "REAL DEFAULT 150.0"),
         ("payment_method", "TEXT DEFAULT 'مدى (Mada)'"),
         ("payment_status", "TEXT DEFAULT 'paid'"),
-        ("payment_ref", "TEXT DEFAULT ''")
+        ("payment_ref", "TEXT DEFAULT ''"),
+        ("assigned_inspector", "TEXT DEFAULT ''"),
+        ("scheduled_inspection_at", "TEXT DEFAULT ''"),
+        ("sms_notified", "INTEGER DEFAULT 0"),
+        ("sms_message", "TEXT DEFAULT ''")
     ]:
         if col not in existing_cols:
             cursor.execute(f"ALTER TABLE future_lots ADD COLUMN {col} {col_type}")
@@ -208,6 +217,38 @@ def create_future_lot(data: CreateLotRequest):
         "status": "success",
         "lot_id": lot_id,
         "message": f"تم سداد رسوم الفحص وتقديم طلب الفحص في الموقع ({lot_id}) بنجاح"
+    }
+
+@future_router.post("/api/future/lots/{lot_id}/schedule-inspection")
+def schedule_lot_inspection(lot_id: str, data: ScheduleInspectionRequest):
+    conn = get_connection()
+    cursor = conn.cursor()
+    ensure_future_lots_columns(cursor)
+
+    lot = cursor.execute("SELECT * FROM future_lots WHERE lot_id = ?", (lot_id,)).fetchone()
+    if not lot:
+        conn.close()
+        raise HTTPException(status_code=404, detail="الطلب غير موجود")
+
+    sms_text = data.sms_message or (
+        f"عزيزي {lot['farmer_name']}، تم تحديد موعد الفحص الميداني لطلبكم رقم {lot_id} "
+        f"بتاريخ {data.scheduled_inspection_at} عبر الفني المختص {data.assigned_inspector}. المنصة الوطنية للتسويق."
+    )
+
+    cursor.execute("""
+    UPDATE future_lots
+    SET assigned_inspector = ?, scheduled_inspection_at = ?, sms_notified = 1, sms_message = ?,
+        status = CASE WHEN status = 'registered' THEN 'scheduled' ELSE status END
+    WHERE lot_id = ?
+    """, (data.assigned_inspector, data.scheduled_inspection_at, sms_text, lot_id))
+
+    conn.commit()
+    conn.close()
+    return {
+        "status": "success",
+        "lot_id": lot_id,
+        "sms_message": sms_text,
+        "message": f"تم تحديد موعد الفحص وإشعار مقدم الطلب برسالة نصية (SMS) بنجاح"
     }
 
 @future_router.post("/api/future/assaying")
