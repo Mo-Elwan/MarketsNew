@@ -640,7 +640,7 @@
                             </div>
                             <div class="text-left bg-white/95 px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs">
                                 <span class="text-[9.5px] text-slate-400 font-bold block">سوق الوصول:</span>
-                                <span class="text-xs font-black text-slate-800">${lot.target_market ? lot.target_market.split('-')[0].trim() : 'سوق العزيزية'}</span>
+                                <span class="text-xs font-black text-slate-800">${lot.target_market && lot.target_market.trim() ? lot.target_market.split('-')[0].trim() : 'مفتوح لجميع الأسواق'}</span>
                             </div>
                         </div>
 

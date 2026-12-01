@@ -682,7 +682,7 @@
                                 </div>
                                 <div class="text-left bg-white px-2.5 py-1 rounded-xl border border-slate-200">
                                     <span class="text-[9.5px] text-slate-400 font-bold block">الوجهة المستهدفة:</span>
-                                    <span class="text-xs font-black text-slate-800">${ord.target_market ? ord.target_market.split('-')[0].trim() : 'سوق العزيزية'}</span>
+                                    <span class="text-xs font-black text-slate-800">${ord.target_market && ord.target_market.trim() ? ord.target_market.split('-')[0].trim() : 'مفتوح لجميع الأسواق'}</span>
                                 </div>
                             </div>
 

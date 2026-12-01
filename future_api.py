@@ -22,9 +22,17 @@ class CreateLotRequest(BaseModel):
     spoilage_tier: str
     quantity: float
     unit: str
-    target_market: str
+    target_market: Optional[str] = ""
     scheduled_arrival: str
-    image_url: Optional[str] = "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600&auto=format&fit=crop&q=80"
+    image_url: Optional[str] = "static/images/products/tomatoes.jpg"
+    applicant_type: Optional[str] = "farm"
+    doc_number: Optional[str] = ""
+    region: Optional[str] = ""
+    governorate: Optional[str] = ""
+    fulfillment_mode: Optional[str] = "direct"
+    broker_name: Optional[str] = None
+    reference_price: Optional[float] = 0.0
+    description: Optional[str] = ""
 
 class SubmitAssayingRequest(BaseModel):
     lot_id: str
@@ -140,25 +148,47 @@ def get_future_lot_detail(lot_id: str):
     conn.close()
     return d
 
+def ensure_future_lots_columns(cursor):
+    cursor.execute("PRAGMA table_info(future_lots)")
+    existing_cols = [c["name"] for c in cursor.fetchall()]
+    for col, col_type in [
+        ("applicant_type", "TEXT DEFAULT 'farm'"),
+        ("doc_number", "TEXT DEFAULT ''"),
+        ("region", "TEXT DEFAULT ''"),
+        ("governorate", "TEXT DEFAULT ''"),
+        ("fulfillment_mode", "TEXT DEFAULT 'direct'"),
+        ("broker_name", "TEXT"),
+        ("reference_price", "REAL DEFAULT 0.0"),
+        ("description", "TEXT DEFAULT ''")
+    ]:
+        if col not in existing_cols:
+            cursor.execute(f"ALTER TABLE future_lots ADD COLUMN {col} {col_type}")
+
 @future_router.post("/api/future/lots")
 def create_future_lot(data: CreateLotRequest):
     conn = get_connection()
     cursor = conn.cursor()
+    ensure_future_lots_columns(cursor)
 
     # توليد كود دفعة جديد
     count = cursor.execute("SELECT COUNT(*) as c FROM future_lots").fetchone()["c"] + 1
     lot_id = f"SA-2026-{count:04d}"
+    target_market_val = (data.target_market or "").strip()
 
     cursor.execute("""
     INSERT INTO future_lots (
         lot_id, farmer_name, farmer_phone, farm_name, farm_location, saudi_gap_cert,
         commodity, category, spoilage_tier, quantity, unit, target_market, scheduled_arrival,
-        status, image_url
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'registered', ?)
+        status, image_url, applicant_type, doc_number, region, governorate,
+        fulfillment_mode, broker_name, reference_price, description
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'registered', ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         lot_id, data.farmer_name, data.farmer_phone, data.farm_name, data.farm_location,
         data.saudi_gap_cert, data.commodity, data.category, data.spoilage_tier,
-        data.quantity, data.unit, data.target_market, data.scheduled_arrival, data.image_url
+        data.quantity, data.unit, target_market_val, data.scheduled_arrival, data.image_url,
+        data.applicant_type or "farm", data.doc_number or "", data.region or "",
+        data.governorate or "", data.fulfillment_mode or "direct",
+        data.broker_name, data.reference_price or 0.0, data.description or ""
     ))
 
     conn.commit()
@@ -166,7 +196,7 @@ def create_future_lot(data: CreateLotRequest):
     return {
         "status": "success",
         "lot_id": lot_id,
-        "message": f"تم تسجيل الدفعة وإصدار الهوية الرقمية الموحدة {lot_id} بنجاح وحجز موعد الوصول"
+        "message": f"تم تسجيل الدفعة وإصدار الهوية الرقمية الموحدة {lot_id} بنجاح"
     }
 
 @future_router.post("/api/future/assaying")

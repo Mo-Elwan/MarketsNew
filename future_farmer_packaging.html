@@ -920,7 +920,7 @@
                                 <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100 inline-block mt-1">
                                     ${grade}
                                 </span>
-                                <span class="text-[10px] text-slate-400 block mt-0.5">${lot.target_market}</span>
+                                <span class="text-[10px] text-slate-400 block mt-0.5">${lot.target_market && lot.target_market.trim() ? lot.target_market : 'مفتوح لجميع الأسواق'}</span>
                             </div>
                         </div>
 
@@ -1023,7 +1023,7 @@
             document.getElementById('lbl-gap').innerText = lot.saudi_gap_cert && lot.saudi_gap_cert !== 'غير حاصل على شهادة' ? lot.saudi_gap_cert : 'توريد زراعي قياسي';
             document.getElementById('lbl-farm').innerText = `${lot.farmer_name} (${lot.farm_location})`;
             document.getElementById('lbl-pack-date').innerText = p.packed_at || new Date().toISOString().slice(0, 16).replace('T', ' ');
-            document.getElementById('lbl-market').innerText = lot.target_market;
+            document.getElementById('lbl-market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'غير محدد (مفتوح لجميع الأسواق)';
             document.getElementById('lbl-buyer').innerText = (lot.auction && (lot.auction.highest_bidder_org || lot.auction.highest_bidder_name)) || 'شركة التميمي للأسواق';
 
             // توليد الـ QR code للملصق
@@ -1055,7 +1055,7 @@
             document.getElementById('man_grade').innerText = a.quality_grade || 'الدرجة الممتازة (فاخر)';
             document.getElementById('man_packages').innerText = `${p.total_packages || lot.quantity} عبوة (${p.package_type || 'صناديق مهواة'})`;
             document.getElementById('man_pallets').innerText = `${p.pallets_count || 12} بالتة قياسية (120×100 سم)`;
-            document.getElementById('man_market').innerText = lot.target_market;
+            document.getElementById('man_market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'غير محدد (مفتوح لجميع الأسواق)';
 
             document.getElementById('man_chamber_temp').innerText = `${p.precooling_temp || 8.5}°C`;
             document.getElementById('man_pulp_temp').innerText = `${p.pulp_temp || 9.0}°C`;

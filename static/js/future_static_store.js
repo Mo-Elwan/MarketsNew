@@ -666,8 +666,11 @@
             const newLot = Object.assign({
                 lot_id: lotId,
                 status: 'registered',
+                target_market: '',
+                applicant_type: 'farm',
+                fulfillment_mode: 'direct',
                 created_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
-                image_url: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600'
+                image_url: 'static/images/products/tomatoes.jpg'
             }, lot);
             this.data.lots.unshift(newLot);
             this.save();
@@ -738,6 +741,10 @@
                             farm_location: l.farm_location,
                             quantity: l.quantity,
                             unit: l.unit,
+                            target_market: l.target_market || '',
+                            applicant_type: l.applicant_type || 'farm',
+                            fulfillment_mode: l.fulfillment_mode || 'direct',
+                            broker_name: l.broker_name || null,
                             image_url: l.image_url
                         },
                         assaying: l.assaying

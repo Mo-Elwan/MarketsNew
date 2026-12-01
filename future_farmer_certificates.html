@@ -732,7 +732,7 @@
                                 <span>•</span>
                                 <span>وقت الفحص: <strong class="text-slate-700 font-mono">${a.tested_at || 'معتمد'}</strong></span>
                                 <span>•</span>
-                                <span>السوق المستهدف: <strong class="text-slate-700">${lot.target_market}</strong></span>
+                                <span>السوق المستهدف: <strong class="text-slate-700">${lot.target_market && lot.target_market.trim() ? lot.target_market : 'غير محدد (مفتوح لجميع الأسواق)'}</strong></span>
                             </div>
                         </div>
                     </div>
@@ -777,7 +777,7 @@
             document.getElementById('m_commodity').innerText = lot.commodity;
             document.getElementById('m_farmer').innerText = `${lot.farmer_name} (${lot.farm_location})`;
             document.getElementById('m_quantity').innerText = `${Number(lot.quantity).toLocaleString()} ${lot.unit}`;
-            document.getElementById('m_market').innerText = lot.target_market;
+            document.getElementById('m_market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'غير محدد (مفتوح لجميع الأسواق)';
             document.getElementById('m_gap').innerText = lot.saudi_gap_cert && lot.saudi_gap_cert !== 'غير حاصل على شهادة' ? `معتمد (${lot.saudi_gap_cert})` : 'توريد زراعي قياسي';
 
             document.getElementById('m_grade').innerText = a.quality_grade;
