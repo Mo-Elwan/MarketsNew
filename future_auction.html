@@ -251,6 +251,73 @@
                 </div>
             </div>
 
+            <!-- شريط فلاتر البحث والتصفية للمزادات -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">بحث سريع</label>
+                        <input type="text" id="filter-search" oninput="applyAuctionFilters()" placeholder="اسم المحصول، المزرعة، الكود..." class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none font-medium">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">نوع المحصول</label>
+                        <select id="filter-commodity" onchange="applyAuctionFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <option value="all">جميع المحاصيل</option>
+                            <option value="طماطم">طماطم</option>
+                            <option value="بطاطس">بطاطس</option>
+                            <option value="خيار">خيار</option>
+                            <option value="بصل">بصل</option>
+                            <option value="تمر">تمور</option>
+                            <option value="حبحب">بطيخ / حبحب</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">درجة الجودة</label>
+                        <select id="filter-grade" onchange="applyAuctionFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <option value="all">جميع الدرجات</option>
+                            <option value="ممتاز">الدرجة الممتازة (فاخر)</option>
+                            <option value="أولى">الدرجة الأولى</option>
+                            <option value="ثانية">الدرجة الثانية</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">منطقة الانطلاق</label>
+                        <select id="filter-region" onchange="applyAuctionFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <option value="all">جميع المناطق</option>
+                            <option value="الرياض">منطقة الرياض / الخرج</option>
+                            <option value="القصيم">منطقة القصيم / بريدة</option>
+                            <option value="حائل">منطقة حائل</option>
+                            <option value="الشرقية">المنطقة الشرقية / الأحساء</option>
+                            <option value="مكة">منطقة مكة / جدة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">سرعة الوصول / المسافة</label>
+                        <select id="filter-eta" onchange="applyAuctionFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <option value="all">جميع المسافات</option>
+                            <option value="fast">توصيل سريع (≤ 3 ساعات)</option>
+                            <option value="near">قريب جغرافياً (≤ 150 كم)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">ترتيب العرض</label>
+                        <select id="filter-sort" onchange="applyAuctionFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                            <option value="default">الافتراضي</option>
+                            <option value="nearest">الأقرب مسافة (الأسرع وصولاً)</option>
+                            <option value="price_asc">الأقل سعراً للوحدة</option>
+                            <option value="price_desc">الأعلى سعراً للوحدة</option>
+                            <option value="bids_desc">الأكثر مزايدات</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
+                    <span class="text-slate-500 font-bold" id="auctions-filter-count">عرض جميع المزادات النشطة</span>
+                    <button type="button" onclick="resetAuctionFilters()" class="text-mewa-700 hover:text-mewa-800 font-bold flex items-center gap-1 hover:underline">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                        <span>إعادة ضبط الفلاتر</span>
+                    </button>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="auctions-container">
                 <div class="text-center py-12 text-slate-400 col-span-full">جاري جلب المزادات النشطة...</div>
             </div>
@@ -451,14 +518,14 @@
                 if (hintText) hintText.innerText = 'منظور المشتري والتاجر: يظهر زر تقديم مزايدة للمنافسة، ولا تظهر خيارات الترسية المخصصة للمزارع.';
             }
 
-            renderAuctions(activeAuctions);
+            applyAuctionFilters();
             if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
 
         function loadAuctions() {
             if (window.location.protocol === 'file:' && window.FutureStaticStore) {
                 activeAuctions = window.FutureStaticStore.getAuctions();
-                renderAuctions(activeAuctions);
+                applyAuctionFilters();
                 return;
             }
 
@@ -466,12 +533,12 @@
                 .then(res => res.ok ? res.json() : Promise.reject())
                 .then(auctions => {
                     activeAuctions = auctions;
-                    renderAuctions(activeAuctions);
+                    applyAuctionFilters();
                 })
                 .catch(() => {
                     if (window.FutureStaticStore) {
                         activeAuctions = window.FutureStaticStore.getAuctions();
-                        renderAuctions(activeAuctions);
+                        applyAuctionFilters();
                     }
                 });
         }
@@ -579,9 +646,68 @@
         }
 
         function onBuyerGeoCityChange() {
-            if (auctionsData && auctionsData.length > 0) {
-                renderAuctions(auctionsData);
+            applyAuctionFilters();
+        }
+
+        function resetAuctionFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-commodity').value = 'all';
+            document.getElementById('filter-grade').value = 'all';
+            document.getElementById('filter-region').value = 'all';
+            document.getElementById('filter-eta').value = 'all';
+            document.getElementById('filter-sort').value = 'default';
+            applyAuctionFilters();
+        }
+
+        function applyAuctionFilters() {
+            const q = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+            const comm = document.getElementById('filter-commodity')?.value || 'all';
+            const grade = document.getElementById('filter-grade')?.value || 'all';
+            const reg = document.getElementById('filter-region')?.value || 'all';
+            const etaFilter = document.getElementById('filter-eta')?.value || 'all';
+            const sortBy = document.getElementById('filter-sort')?.value || 'default';
+
+            let list = (activeAuctions || []).filter(auc => {
+                const lot = auc.lot || {};
+                const assay = auc.assaying || {};
+                const geo = computeGeoAndEta(lot);
+
+                if (q) {
+                    const txt = `${auc.auction_id} ${auc.lot_id} ${lot.commodity} ${lot.farmer_name} ${lot.farm_location}`.toLowerCase();
+                    if (!txt.includes(q)) return false;
+                }
+                if (comm !== 'all' && !(lot.commodity || '').includes(comm)) return false;
+                if (grade !== 'all' && !(assay.quality_grade || '').includes(grade)) return false;
+                if (reg !== 'all') {
+                    const loc = `${lot.farm_location || ''} ${lot.target_market || ''}`;
+                    if (reg === 'الرياض' && !loc.includes('الرياض') && !loc.includes('الخرج')) return false;
+                    else if (reg === 'القصيم' && !loc.includes('القصيم') && !loc.includes('بريدة') && !loc.includes('عنيزة')) return false;
+                    else if (reg === 'الشرقية' && !loc.includes('الشرقية') && !loc.includes('الأحساء') && !loc.includes('الدمام')) return false;
+                    else if (reg === 'مكة' && !loc.includes('مكة') && !loc.includes('جدة') && !loc.includes('الطائف')) return false;
+                    else if (reg === 'حائل' && !loc.includes('حائل') && !loc.includes('بقعاء')) return false;
+                }
+                if (etaFilter === 'fast' && !geo.fast) return false;
+                if (etaFilter === 'near' && geo.distanceKm > 150) return false;
+
+                return true;
+            });
+
+            if (sortBy === 'nearest') {
+                list = list.slice().sort((a, b) => computeGeoAndEta(a.lot || {}).distanceKm - computeGeoAndEta(b.lot || {}).distanceKm);
+            } else if (sortBy === 'price_asc') {
+                list = list.slice().sort((a, b) => Number(a.current_bid || 0) - Number(b.current_bid || 0));
+            } else if (sortBy === 'price_desc') {
+                list = list.slice().sort((a, b) => Number(b.current_bid || 0) - Number(a.current_bid || 0));
+            } else if (sortBy === 'bids_desc') {
+                list = list.slice().sort((a, b) => Number(b.bid_count || 0) - Number(a.bid_count || 0));
             }
+
+            const countEl = document.getElementById('auctions-filter-count');
+            if (countEl) {
+                countEl.innerText = `عرض ${list.length} من أصل ${(activeAuctions || []).length} مزاد نشط`;
+            }
+
+            renderAuctions(list);
         }
 
         function openAuctionMapModal(farmLocation, farmerName, distanceKm, etaText) {
