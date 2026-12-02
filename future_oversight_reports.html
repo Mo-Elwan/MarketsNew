@@ -39,8 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="static/js/saudi_map_bi.js"></script>
     <script src="static/js/qrcode.min.js"></script>
     <script src="static/js/future_static_store.js"></script>
     <style>
@@ -359,27 +358,31 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 no-print">
-                    <button onclick="drillOutToKingdom()" id="map-back-btn" class="hidden px-3 py-1.5 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                    <button onclick="SaudiMapBI.toggleFlows()" id="map-flow-toggle" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                        <i data-lucide="route" class="w-3.5 h-3.5"></i>
+                        <span>تدفقات النقل المبرد</span>
+                    </button>
+                    <button onclick="SaudiMapBI.drillOut()" id="map-back-btn" class="hidden px-3 py-1.5 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         <span>العودة لخريطة المملكة</span>
                     </button>
                     <div id="map-layer-filters" class="hidden flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                        <button onclick="setMapEntityFilter('all')" id="mef-all" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-white text-mewa-800 shadow-xs transition">الكل</button>
-                        <button onclick="setMapEntityFilter('market')" id="mef-market" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">أسواق النفع العام</button>
-                        <button onclick="setMapEntityFilter('farm')" id="mef-farm" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">المزارع المعتمدة</button>
+                        <button onclick="SaudiMapBI.setEntityFilter('all')" id="mef-all" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-white text-mewa-800 shadow-xs transition">الكل</button>
+                        <button onclick="SaudiMapBI.setEntityFilter('market')" id="mef-market" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">أسواق النفع العام</button>
+                        <button onclick="SaudiMapBI.setEntityFilter('farm')" id="mef-farm" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">المزارع المعتمدة</button>
                     </div>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <!-- الخريطة التفاعلية Leaflet (8 أعمدة) -->
-                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[380px] sm:min-h-[430px]">
-                    <div id="saudi-oversight-map" class="w-full h-[380px] sm:h-[430px] z-10"></div>
+                <!-- الخريطة التفاعلية Geo-Vector (8 أعمدة) -->
+                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 min-h-[380px] sm:min-h-[430px]">
+                    <div id="saudi-vector-map" class="w-full h-[380px] sm:h-[430px]"></div>
                     <!-- وسيلة الإيضاح العائمة -->
-                    <div class="absolute bottom-3 right-3 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-2 shadow-md flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-700">
+                    <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-2 shadow-md flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-700">
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mewa-700 inline-block"></span> منطقة / حجم تداول</span>
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> سوق نفع عام</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> مزرعة معتمدة</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> مزرعة / تدفق مبرد</span>
                     </div>
                 </div>
 
@@ -392,6 +395,23 @@
                     <div id="map-side-list" class="space-y-2.5 overflow-y-auto pr-0.5 flex-1"></div>
                 </div>
             </div>
+        </div>
+
+        <!-- ==================== المقترح 1: مؤشر الإنذار المبكر للفجوة التموينية (48 ساعة) ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-amber-500 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="siren" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">مؤشر الإنذار المبكر للفجوة التموينية (أفق 48 ساعة)</h3>
+                        <p class="text-[11px] text-slate-500">رصد استباقي لاقتراب المخزون من خط الأمان الاستراتيجي مع توصيات إعادة التوجيه اللوجستي</p>
+                    </div>
+                </div>
+                <span class="text-[10.5px] font-black text-amber-900 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 self-start sm:self-center">رصد ذكي مستمر</span>
+            </div>
+            <div id="early-warning-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- ==================== مؤشرات الواردات اليومية وتوزيع التوريد (مطابقة للوحة المرجعية) ==================== -->
@@ -1253,10 +1273,12 @@
             renderEscrowGovernance(state);
 
             // 4) تحديث جميع الرسوم البيانية والخريطة التفاعلية
-            renderInteractiveSaudiMap(state);
-            renderDailySupplyChart(state);
-            renderRegionalSupplyDonut(state);
-            renderStrategicPriceChart(state);
+            if (window.SaudiMapBI) {
+                SaudiMapBI.state.mult = state.tfObj.mult * state.secObj.mult;
+                SaudiMapBI.state.selectedRegion = state.reg || 'all';
+                SaudiMapBI.renderMap();
+                SaudiMapBI.renderImageCharts((state.marketMatch ? (state.marketMatch.share / 100) : 1.0) * state.secObj.mult, state.stabilityPct);
+            }
             renderTrendChart(state);
             renderSectorChart(state);
             renderLossChart(state);
@@ -1908,6 +1930,17 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             setupChartDefaults();
+            if (window.SaudiMapBI) {
+                SaudiMapBI.init({
+                    onRegionChange: (regId) => {
+                        const sel = document.getElementById('region-filter');
+                        if (sel && sel.value !== regId) {
+                            sel.value = regId;
+                            applyFilters();
+                        }
+                    }
+                });
+            }
             applyFilters();
             initIcons();
         });
