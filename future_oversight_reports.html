@@ -39,6 +39,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="static/js/saudi_map_bi.js"></script>
     <script src="static/js/qrcode.min.js"></script>
     <script src="static/js/future_static_store.js"></script>
@@ -337,63 +339,74 @@
 
         </div>
 
-        <!-- ==================== الخريطة التفاعلية الوطنية: التداول حسب المنطقة ← المزارع وأسواق النفع العام ==================== -->
+        <!-- ==================== الخريطة التفاعلية الوطنية لتدفق الأسواق وسلاسل التوريد المعتمدة ==================== -->
         <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
+                    <div class="w-11 h-11 rounded-2xl bg-mewa-700 text-white flex items-center justify-center shrink-0 shadow-xs">
                         <i data-lucide="map" class="w-6 h-6"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h3 class="text-base sm:text-lg font-black text-slate-900">الخريطة التفاعلية لحجم التداول والمناطق</h3>
+                            <h3 class="text-base sm:text-lg font-black text-slate-900">الخريطة التفاعلية الوطنية لتدفق الأسواق وسلاسل التوريد المعتمدة</h3>
                             <span id="map-level-badge" class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                                مستوى المملكة (6 مناطق رئيسية)
+                                مستوى المملكة (11 موقعاً معتمداً)
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 mt-0.5" id="map-subtitle">
-                            انقر على أي منطقة على الخريطة لاستعراض حجم التداول ثم التعمق في المزارع المعتمدة وأسواق النفع العام داخلها
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            انقر على أي سوق أو منطقة في الخريطة أو القائمة الجانبية لعرض إحصائياته ومزارعه وأسواق النفع العام مباشرة
                         </p>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 no-print">
-                    <button onclick="SaudiMapBI.toggleFlows()" id="map-flow-toggle" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                <div class="flex flex-wrap items-center gap-1.5 no-print">
+                    <span class="text-xs font-bold text-slate-500 ml-1">انتقال سريع:</span>
+                    <button onclick="SaudiMapBI.selectRegion('riyadh')" id="qreg-riyadh" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">الرياض</button>
+                    <button onclick="SaudiMapBI.selectRegion('makkah')" id="qreg-makkah" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">الغربية</button>
+                    <button onclick="SaudiMapBI.selectRegion('qassim')" id="qreg-qassim" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">القصيم</button>
+                    <button onclick="SaudiMapBI.selectRegion('eastern')" id="qreg-eastern" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">الشرقية</button>
+                    <button onclick="SaudiMapBI.selectRegion('hail')" id="qreg-hail" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">حائل</button>
+                    <button onclick="SaudiMapBI.selectRegion('asir')" id="qreg-asir" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">عسير</button>
+                    <button onclick="SaudiMapBI.drillOut()" id="qreg-all" class="px-3 py-1.5 rounded-xl bg-mewa-700 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                        <span>كامل المملكة</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="SaudiMapBI.toggleFlows()" id="map-flow-toggle" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-mewa-800 border border-emerald-200 font-black text-xs transition flex items-center gap-1.5">
                         <i data-lucide="route" class="w-3.5 h-3.5"></i>
-                        <span>تدفقات النقل المبرد</span>
+                        <span>مسار أسطول الشحن المبرد الحي</span>
                     </button>
                     <button onclick="SaudiMapBI.drillOut()" id="map-back-btn" class="hidden px-3 py-1.5 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
                         <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        <span>العودة لخريطة المملكة</span>
+                        <span>العودة لكامل المملكة</span>
                     </button>
-                    <div id="map-layer-filters" class="hidden flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-                        <button onclick="SaudiMapBI.setEntityFilter('all')" id="mef-all" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-white text-mewa-800 shadow-xs transition">الكل</button>
-                        <button onclick="SaudiMapBI.setEntityFilter('market')" id="mef-market" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">أسواق النفع العام</button>
-                        <button onclick="SaudiMapBI.setEntityFilter('farm')" id="mef-farm" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">المزارع المعتمدة</button>
-                    </div>
+                </div>
+                <div id="map-layer-filters" class="hidden flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="SaudiMapBI.setEntityFilter('all')" id="mef-all" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-white text-mewa-800 shadow-xs transition">الكل</button>
+                    <button onclick="SaudiMapBI.setEntityFilter('market')" id="mef-market" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">أسواق النفع العام</button>
+                    <button onclick="SaudiMapBI.setEntityFilter('farm')" id="mef-farm" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">المزارع المعتمدة</button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <!-- الخريطة التفاعلية Geo-Vector (8 أعمدة) -->
-                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 min-h-[380px] sm:min-h-[430px]">
-                    <div id="saudi-vector-map" class="w-full h-[380px] sm:h-[430px]"></div>
-                    <!-- وسيلة الإيضاح العائمة -->
-                    <div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-2 shadow-md flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-700">
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mewa-700 inline-block"></span> منطقة / حجم تداول</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> سوق نفع عام</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> مزرعة / تدفق مبرد</span>
+                <!-- الخريطة التفاعلية Leaflet OpenStreetMap (8 أعمدة على اليمين) -->
+                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[400px] sm:min-h-[450px]">
+                    <div id="saudi-vector-map" class="w-full h-[400px] sm:h-[450px] z-10"></div>
+                    <!-- وسيلة إيضاح الخريطة -->
+                    <div class="absolute bottom-3 left-3 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-md space-y-1.5 text-[11px] font-bold text-slate-700">
+                        <div class="text-[11px] font-black text-slate-900 border-b border-slate-100 pb-1">وسيلة إيضاح الخريطة</div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-mewa-700 inline-block"></span><span>سوق مركزي معتمد / منطقة</span></div>
+                        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span><span>مزرعة معتمدة (داخل المنطقة)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-4 border-t-2 border-dashed border-mewa-700 inline-block"></span><span>مسار أسطول الشحن المبرد الحي</span></div>
                     </div>
                 </div>
 
-                <!-- اللوحة الجانبية التفاعلية للمنطقة / المزارع والأسواق (4 أعمدة) -->
-                <div class="lg:col-span-4 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between space-y-3 max-h-[430px]">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                        <h4 id="map-side-title" class="text-xs sm:text-sm font-black text-slate-900">حجم التداول على مستوى المناطق</h4>
-                        <span id="map-side-count" class="text-[10px] font-black text-mewa-800 bg-mewa-100 px-2 py-0.5 rounded-full">6 مناطق</span>
-                    </div>
-                    <div id="map-side-list" class="space-y-2.5 overflow-y-auto pr-0.5 flex-1"></div>
-                </div>
+                <!-- اللوحة الجانبية للأسواق والمزارع (4 أعمدة على اليسار) -->
+                <div class="lg:col-span-4 space-y-2.5 overflow-y-auto max-h-[450px] pr-0.5" id="map-side-list"></div>
             </div>
         </div>
 
