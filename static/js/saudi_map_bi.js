@@ -528,7 +528,7 @@
                 const minV = Math.round(target * 0.96);
                 const maxV = Math.max(...vals, target) * 1.03;
 
-                const W = 720, H = 250, padL = 58, padR = 24, padT = 34, padB = 34;
+                const W = 720, H = 225, padL = 58, padR = 24, padT = 18, padB = 30;
                 const plotW = W - padL - padR, plotH = H - padT - padB;
                 const xAt = i => padL + (i / (vals.length - 1)) * plotW;
                 const yAt = v => padT + plotH - ((v - minV) / (maxV - minV)) * plotH;
@@ -554,23 +554,22 @@
                     <g>
                         <circle cx="${p.x}" cy="${p.y}" r="5" fill="#006a38" stroke="#ffffff" stroke-width="2"/>
                         <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="#0f172a" font-family="Tajawal" font-size="10" font-weight="800">${p.v.toLocaleString()}</text>
-                        <text x="${p.x}" y="${H - 10}" text-anchor="middle" fill="#334155" font-family="Tajawal" font-size="11" font-weight="800">${p.label}</text>
+                        <text x="${p.x}" y="${H - 8}" text-anchor="middle" fill="#334155" font-family="Tajawal" font-size="11" font-weight="800">${p.label}</text>
                         <title>${p.label}: ${p.v.toLocaleString()} طن</title>
                     </g>`).join('');
 
                 dailyEl.parentElement.innerHTML = `
-                <svg id="dailySupplyChart" viewBox="0 0 ${W} ${H}" class="w-full h-full">
+                <div class="flex flex-wrap items-center justify-center gap-5 text-[11px] font-bold text-slate-700 pb-2">
+                    <span class="flex items-center gap-2"><span class="w-5 h-2.5 rounded-xs bg-emerald-100 border-2 border-[#006a38] inline-block"></span><span>الوارد الفعلي (طن)</span></span>
+                    <span class="flex items-center gap-2"><span class="w-5 h-2.5 rounded-xs bg-amber-100 border border-dashed border-[#c49a2c] inline-block"></span><span>خط الأمان الاستراتيجي (${target.toLocaleString()} طن)</span></span>
+                </div>
+                <svg id="dailySupplyChart" viewBox="0 0 ${W} ${H}" class="w-full h-[225px]">
                     <defs>
                         <linearGradient id="dailyAreaGrad" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#006a38" stop-opacity="0.22"/>
                             <stop offset="100%" stop-color="#006a38" stop-opacity="0.01"/>
                         </linearGradient>
                     </defs>
-                    <!-- Legend -->
-                    <rect x="${W / 2 - 170}" y="4" width="22" height="10" rx="2" fill="rgba(0,106,56,0.18)" stroke="#006a38" stroke-width="2"/>
-                    <text x="${W / 2 - 142}" y="13" fill="#0f172a" font-family="Tajawal" font-size="11" font-weight="800">الوارد الفعلي (طن)</text>
-                    <rect x="${W / 2 + 10}" y="4" width="22" height="10" rx="2" fill="rgba(196,154,44,0.15)" stroke="#c49a2c" stroke-width="1.8" stroke-dasharray="4 3"/>
-                    <text x="${W / 2 + 38}" y="13" fill="#0f172a" font-family="Tajawal" font-size="11" font-weight="800">خط الأمان الاستراتيجي (${target.toLocaleString()} طن)</text>
                     ${yGrid}
                     <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#c49a2c" stroke-width="2.2" stroke-dasharray="6 5"/>
                     <path d="${areaD}" fill="url(#dailyAreaGrad)"/>
@@ -620,7 +619,7 @@
                     { name: 'البصل المحلي', color: '#7c3aed', data: [97.4, 97.9, 98.1, 97.8, 98.3, 98.5, 98.2] },
                     { name: 'الخيار', color: '#006a38', data: [98.5, 98.1, 98.6, 98.9, 98.4, 98.7, 98.6] }
                 ];
-                const W = 900, H = 215, padL = 48, padR = 24, padT = 18, padB = 52;
+                const W = 900, H = 185, padL = 48, padR = 24, padT = 16, padB = 30;
                 const plotW = W - padL - padR, plotH = H - padT - padB;
                 const xAt = i => padL + (i / (days.length - 1)) * plotW;
                 const yAt = v => padT + plotH - ((v - 96) / 4) * plotH;
@@ -632,7 +631,7 @@
                              <text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="#64748b" font-family="Tajawal" font-size="10" font-weight="700">${gv}%</text>`;
                 });
 
-                const xLabels = days.map((d, i) => `<text x="${xAt(i)}" y="${H - 28}" text-anchor="middle" fill="#475569" font-family="Tajawal" font-size="10.5" font-weight="800">${d}</text>`).join('');
+                const xLabels = days.map((d, i) => `<text x="${xAt(i)}" y="${H - 8}" text-anchor="middle" fill="#475569" font-family="Tajawal" font-size="10.5" font-weight="800">${d}</text>`).join('');
 
                 const linesSvg = series.map(sr => {
                     const dPath = sr.data.map((v, i) => `${i === 0 ? 'M' : 'L'} ${xAt(i)} ${yAt(v)}`).join(' ');
@@ -640,18 +639,21 @@
                     return `<path d="${dPath}" fill="none" stroke="${sr.color}" stroke-width="2.5" stroke-linecap="round"/>${pts}`;
                 }).join('');
 
-                const legendSvg = series.map((sr, i) => {
-                    const lx = 170 + i * 165;
-                    return `<circle cx="${lx}" cy="${H - 10}" r="4.5" fill="${sr.color}"/><text x="${lx + 10}" y="${H - 6}" fill="#334155" font-family="Tajawal" font-size="11" font-weight="800">${sr.name}</text>`;
-                }).join('');
+                const legendHtml = series.map(sr => `
+                    <span class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full inline-block shrink-0" style="background:${sr.color};"></span>
+                        <span>${sr.name}</span>
+                    </span>`).join('');
 
                 priceEl.parentElement.innerHTML = `
-                <svg id="strategicPriceChart" viewBox="0 0 ${W} ${H}" class="w-full h-full">
+                <svg id="strategicPriceChart" viewBox="0 0 ${W} ${H}" class="w-full h-[185px]">
                     ${grid}
                     ${xLabels}
                     ${linesSvg}
-                    ${legendSvg}
-                </svg>`;
+                </svg>
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-bold text-slate-700 pt-2">
+                    ${legendHtml}
+                </div>`;
             }
         }
     };
