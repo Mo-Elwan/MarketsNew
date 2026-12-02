@@ -512,10 +512,6 @@
                         </div>
                         <p class="text-[11px] font-semibold leading-relaxed text-slate-700">💡 <strong>التوصية:</strong> ${a.recommendation}</p>
                     </div>
-                    ${(a.severity !== 'healthy' && !isRerouted) ? `
-                    <button onclick="SaudiMapBI.triggerReroute('${a.id}')" class="w-full py-2 px-3 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-[11px] transition flex items-center justify-center gap-1.5 shadow-xs">
-                        <span>اعتماد وتحويل الفائض الآن</span>
-                    </button>` : ''}
                 </div>`;
             }).join('');
         },
