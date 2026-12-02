@@ -410,23 +410,6 @@
             </div>
         </div>
 
-        <!-- ==================== المقترح 1: مؤشر الإنذار المبكر للفجوة التموينية (48 ساعة) ==================== -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-amber-500 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="siren" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-slate-900">مؤشر الإنذار المبكر للفجوة التموينية (أفق 48 ساعة)</h3>
-                        <p class="text-[11px] text-slate-500">رصد استباقي لاقتراب المخزون من خط الأمان الاستراتيجي مع توصيات إعادة التوجيه اللوجستي</p>
-                    </div>
-                </div>
-                <span class="text-[10.5px] font-black text-amber-900 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 self-start sm:self-center">رصد ذكي مستمر</span>
-            </div>
-            <div id="early-warning-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-        </div>
-
         <!-- ==================== مؤشرات الواردات اليومية وتوزيع التوريد (مطابقة للوحة المرجعية) ==================== -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
@@ -486,6 +469,23 @@
             <div class="relative h-[220px] w-full">
                 <canvas id="strategicPriceChart"></canvas>
             </div>
+        </div>
+
+        <!-- ==================== رادار الأمان التمويني وإعادة التوجيه اللوجستي (أفق 48 ساعة) ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-amber-500 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="siren" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">رادار الأمان التمويني وإعادة التوجيه (أفق 48 ساعة)</h3>
+                        <p class="text-[11px] text-slate-500">يراقب رصيد كل سوق مقابل الاستهلاك اليومي الفعلي؛ وعند اقتراب المخزون من حد الأمان، يقترح نقل الفائض من أقرب منطقة إنتاج لمنع نقص المعروض أو ارتفاع الأسعار.</p>
+                    </div>
+                </div>
+                <span class="text-[10.5px] font-black text-amber-900 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 self-start sm:self-center shrink-0">توازن العرض والطلب</span>
+            </div>
+            <div id="early-warning-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
         </div>
 
         <!-- ==================== لوحة الرسوم البيانية التفاعلية (Executive BI Charts) ==================== -->
