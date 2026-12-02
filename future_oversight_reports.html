@@ -410,6 +410,9 @@
             </div>
         </div>
 
+        <!-- ==================== داشبورد حجم التداول والمبالغ لكل منطقة ==================== -->
+        <div id="regional-trading-dashboard"></div>
+
         <!-- ==================== مؤشرات الواردات اليومية وتوزيع التوريد (مطابقة للوحة المرجعية) ==================== -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
@@ -1290,6 +1293,7 @@
                 SaudiMapBI.state.mult = state.tfObj.mult * state.secObj.mult;
                 SaudiMapBI.state.selectedRegion = state.reg || 'all';
                 SaudiMapBI.renderMap();
+                SaudiMapBI.renderRegionalDashboard();
                 SaudiMapBI.renderImageCharts((state.marketMatch ? (state.marketMatch.share / 100) : 1.0) * state.secObj.mult, state.stabilityPct);
             }
             renderTrendChart(state);

@@ -203,16 +203,19 @@
                 layerFiltersId: 'map-layer-filters',
                 flowToggleId: 'map-flow-toggle',
                 earlyWarningId: 'early-warning-container',
+                regionalDashboardId: 'regional-trading-dashboard',
                 onRegionChange: null
             }, opts || {});
 
             this.renderMap();
             this.renderEarlyWarning();
+            this.renderRegionalDashboard();
         },
 
         setMultiplier(mult) {
             this.state.mult = mult || 1.0;
             this.renderMap();
+            this.renderRegionalDashboard();
         },
 
         selectRegion(regionId) {
@@ -220,6 +223,7 @@
             this.state.activeEntityName = null;
             this.updateQuickRegionButtons();
             this.renderMap();
+            this.renderRegionalDashboard();
             if (typeof this.opts.onRegionChange === 'function') {
                 this.opts.onRegionChange(this.state.selectedRegion);
             }
@@ -514,6 +518,75 @@
                     </div>
                 </div>`;
             }).join('');
+        },
+
+        renderRegionalDashboard() {
+            const el = document.getElementById(this.opts.regionalDashboardId);
+            if (!el) return;
+
+            const m = this.state.mult || 1.0;
+            const totalGmv = REGIONS.reduce((acc, r) => acc + Math.round(r.baseGmv * m), 0);
+            const totalVol = REGIONS.reduce((acc, r) => acc + Math.round(r.baseVol * m), 0);
+            const colors = ['#006837', '#c59b27', '#0284c7', '#059669', '#7c3aed', '#0d9488'];
+
+            const barsHtml = REGIONS.map((r, idx) => {
+                const gmv = Math.round(r.baseGmv * m);
+                const vol = Math.round(r.baseVol * m);
+                const b2b = Math.round(gmv * 0.68);
+                const b2c = gmv - b2b;
+                const avgPrice = vol > 0 ? Math.round(gmv / vol) : 0;
+                const isSelected = this.state.selectedRegion === r.id;
+                const marketsCount = r.entities.filter(e => e.type === 'market').length;
+                const farmsCount = r.entities.filter(e => e.type === 'farm').length;
+                const barColor = colors[idx % colors.length];
+
+                return `
+                <div onclick="SaudiMapBI.selectRegion('${r.id}')" class="cursor-pointer p-4 rounded-2xl border transition space-y-2.5 ${isSelected ? 'bg-emerald-50/70 border-mewa-700 ring-2 ring-mewa-600/20' : 'bg-slate-50/80 border-slate-200 hover:bg-white hover:border-mewa-700'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg text-white font-black text-xs flex items-center justify-center shrink-0" style="background:${barColor};">${idx + 1}</span>
+                            <div>
+                                <div class="font-black text-xs sm:text-sm text-slate-900">${r.name}</div>
+                                <div class="text-[10.5px] text-slate-500 font-semibold">${marketsCount} أسواق نفع عام • ${farmsCount} مزارع معتمدة</div>
+                            </div>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-black text-sm text-slate-900 font-mono">${gmv.toLocaleString()} ر.س</div>
+                            <div class="text-[11px] font-black text-emerald-700">${vol.toLocaleString()} طن (${r.share}%)</div>
+                        </div>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div class="h-2.5 rounded-full transition-all duration-500" style="width:${Math.max(6, r.share * 2.2)}%;background:${barColor};"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[10.5px] font-bold pt-0.5">
+                        <div class="bg-white px-2 py-1 rounded-lg border border-slate-200 text-slate-600">مزادات B2B: <strong class="text-mewa-800">${(b2b / 1000000).toFixed(2)} م.ر</strong></div>
+                        <div class="bg-white px-2 py-1 rounded-lg border border-slate-200 text-slate-600">مباشر B2C: <strong class="text-amber-800">${(b2c / 1000000).toFixed(2)} م.ر</strong></div>
+                        <div class="bg-white px-2 py-1 rounded-lg border border-slate-200 text-slate-600">متوسط الطن: <strong class="text-slate-900">${avgPrice.toLocaleString()} ر.س</strong></div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            el.innerHTML = `
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-emerald-700 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-mewa-700 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-slate-900">داشبورد حجم التداول والمبالغ لكل منطقة</h3>
+                            <p class="text-xs text-slate-500">تفصيل المبالغ المالية (ر.س) والكميات المتداولة (طن) وتوزيع B2B / B2C على مستوى مناطق المملكة</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-mewa-800 border border-emerald-200 font-black">الإجمالي: ${totalGmv.toLocaleString()} ر.س</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 font-black">الكمية: ${totalVol.toLocaleString()} طن</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    ${barsHtml}
+                </div>
+            </div>`;
         },
 
         renderImageCharts(scale, stabilityPct) {
