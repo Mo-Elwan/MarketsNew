@@ -39,6 +39,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="static/js/qrcode.min.js"></script>
     <script src="static/js/future_static_store.js"></script>
     <style>
@@ -334,6 +336,123 @@
                 </button>
             </div>
 
+        </div>
+
+        <!-- ==================== الخريطة التفاعلية الوطنية: التداول حسب المنطقة ← المزارع وأسواق النفع العام ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="map" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-base sm:text-lg font-black text-slate-900">الخريطة التفاعلية لحجم التداول والمناطق</h3>
+                            <span id="map-level-badge" class="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                مستوى المملكة (6 مناطق رئيسية)
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5" id="map-subtitle">
+                            انقر على أي منطقة على الخريطة لاستعراض حجم التداول ثم التعمق في المزارع المعتمدة وأسواق النفع العام داخلها
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button onclick="drillOutToKingdom()" id="map-back-btn" class="hidden px-3 py-1.5 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        <span>العودة لخريطة المملكة</span>
+                    </button>
+                    <div id="map-layer-filters" class="hidden flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="setMapEntityFilter('all')" id="mef-all" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-white text-mewa-800 shadow-xs transition">الكل</button>
+                        <button onclick="setMapEntityFilter('market')" id="mef-market" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">أسواق النفع العام</button>
+                        <button onclick="setMapEntityFilter('farm')" id="mef-farm" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition">المزارع المعتمدة</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- الخريطة التفاعلية Leaflet (8 أعمدة) -->
+                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[380px] sm:min-h-[430px]">
+                    <div id="saudi-oversight-map" class="w-full h-[380px] sm:h-[430px] z-10"></div>
+                    <!-- وسيلة الإيضاح العائمة -->
+                    <div class="absolute bottom-3 right-3 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-2 shadow-md flex flex-wrap items-center gap-3 text-[11px] font-bold text-slate-700">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mewa-700 inline-block"></span> منطقة / حجم تداول</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> سوق نفع عام</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> مزرعة معتمدة</span>
+                    </div>
+                </div>
+
+                <!-- اللوحة الجانبية التفاعلية للمنطقة / المزارع والأسواق (4 أعمدة) -->
+                <div class="lg:col-span-4 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between space-y-3 max-h-[430px]">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <h4 id="map-side-title" class="text-xs sm:text-sm font-black text-slate-900">حجم التداول على مستوى المناطق</h4>
+                        <span id="map-side-count" class="text-[10px] font-black text-mewa-800 bg-mewa-100 px-2 py-0.5 rounded-full">6 مناطق</span>
+                    </div>
+                    <div id="map-side-list" class="space-y-2.5 overflow-y-auto pr-0.5 flex-1"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== مؤشرات الواردات اليومية وتوزيع التوريد (مطابقة للوحة المرجعية) ==================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- حجم الواردات اليومية للأسواق (بالطن) - آخر 7 أيام (8 أعمدة) -->
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5 text-mewa-700"></i>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">حجم الواردات اليومية للأسواق (بالطن)</h3>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">آخر 7 أيام</span>
+                </div>
+                <div class="relative h-[265px] w-full">
+                    <canvas id="dailySupplyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- توزيع التوريد حسب المناطق والمحاصيل (4 أعمدة) -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="pie-chart" class="w-5 h-5 text-naamaGold-600"></i>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">توزيع التوريد حسب المناطق</h3>
+                    </div>
+                    <span class="text-xs font-bold text-slate-400">نسب الوارد</span>
+                </div>
+                <div class="relative h-[190px] w-full">
+                    <canvas id="regionalSupplyDonut"></canvas>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold text-slate-700 pt-1" id="regional-supply-legend">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs bg-[#006a38] inline-block shrink-0"></span><span>منطقة القصيم (28%)</span></div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs bg-[#b5891b] inline-block shrink-0"></span><span>الرياض والخرج (26%)</span></div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs bg-[#0284c7] inline-block shrink-0"></span><span>المنطقة الشرقية (18%)</span></div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs bg-[#059669] inline-block shrink-0"></span><span>حائل والجوف (16%)</span></div>
+                    <div class="flex items-center gap-1.5 col-span-2 justify-center"><span class="w-3 h-2 rounded-xs bg-[#d97706] inline-block shrink-0"></span><span>مكة والجنوب (12%)</span></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== مؤشر استقرار أسعار السلع الاستراتيجية (آخر 30 يوماً) ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-mewa-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">مؤشر استقرار أسعار السلع الاستراتيجية (آخر 30 يوماً)</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-500">رصد النطاق السعري العادل وضبط التذبذب لسلع الطماطم، البطاطس، البصل، والخيار</p>
+                    </div>
+                </div>
+                <span id="strategic-stability-pill" class="self-start sm:self-center px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black shrink-0">
+                    معدل ثبات الأسعار 98.4%
+                </span>
+            </div>
+            <div class="relative h-[220px] w-full">
+                <canvas id="strategicPriceChart"></canvas>
+            </div>
         </div>
 
         <!-- ==================== لوحة الرسوم البيانية التفاعلية (Executive BI Charts) ==================== -->
@@ -819,7 +938,82 @@
             trend: null,
             sector: null,
             loss: null,
-            radar: null
+            radar: null,
+            dailySupply: null,
+            regionalDonut: null,
+            strategicPrice: null
+        };
+
+        let oversightMap = null;
+        let oversightLayerGroup = null;
+        let currentMapEntityFilter = 'all';
+
+        const REGIONAL_MAP_DATA = {
+            riyadh: {
+                name: 'منطقة الرياض',
+                center: [24.68, 46.72],
+                zoom: 8,
+                entities: [
+                    { type: 'market', name: 'سوق الرياض المركزي (العزيزية)', lat: 24.585, lng: 46.765, volume: '13,420 طن', gmv: '18,576,000 ر.س', badge: 'تبريد 99.4% • المزاد الرئيسي' },
+                    { type: 'market', name: 'سوق الخرج المركزي للخضار والتمور', lat: 24.155, lng: 47.334, volume: '4,180 طن', gmv: '5,240,000 ر.س', badge: 'تبريد 98.9% • تغذية مباشرة' },
+                    { type: 'farm', name: 'مزارع الخرج الحديثة للبيوت المحمية', lat: 24.21, lng: 47.25, volume: '1,850 طن', gmv: '2,410,000 ر.س', badge: 'سعودي جاب • طماطم وخيار' },
+                    { type: 'farm', name: 'مزرعة اليمامة للتمور والمحاصيل', lat: 24.28, lng: 47.39, volume: '940 طن', gmv: '1,680,000 ر.س', badge: 'سجل المربي/المزارع موثق' },
+                    { type: 'farm', name: 'مزارع ضرما والمزاحمية الزراعية', lat: 24.61, lng: 46.13, volume: '1,120 طن', gmv: '1,420,000 ر.س', badge: 'سعودي جاب • ورقيات وكوسا' }
+                ]
+            },
+            makkah: {
+                name: 'منطقة مكة المكرمة وجدة',
+                center: [21.52, 39.42],
+                zoom: 8,
+                entities: [
+                    { type: 'market', name: 'سوق جدة المركزي (الصفا)', lat: 21.586, lng: 39.216, volume: '8,430 طن', gmv: '11,676,500 ر.س', badge: 'تبريد 98.1% • بوابة الساحل الغربي' },
+                    { type: 'market', name: 'سوق الطائف المركزي للفواكه والخضار', lat: 21.27, lng: 40.415, volume: '2,350 طن', gmv: '3,190,000 ر.س', badge: 'تبريد 98.5% • فواكه موسمية' },
+                    { type: 'farm', name: 'مزارع الهدا والشفا للفواكه الجبلية', lat: 21.35, lng: 40.28, volume: '780 طن', gmv: '1,540,000 ر.س', badge: 'سعودي جاب • رمان وعنب وتين' },
+                    { type: 'farm', name: 'مزارع رابغ وخليص المحمية', lat: 22.15, lng: 39.32, volume: '1,240 طن', gmv: '1,690,000 ر.س', badge: 'بيوت محمية • طماطم وفلفل' }
+                ]
+            },
+            eastern: {
+                name: 'المنطقة الشرقية',
+                center: [26.05, 49.85],
+                zoom: 8,
+                entities: [
+                    { type: 'market', name: 'سوق الدمام المركزي والخضار', lat: 26.42, lng: 50.088, volume: '6,200 طن', gmv: '8,588,500 ر.س', badge: 'تبريد 99.0% • شريان الخليج' },
+                    { type: 'market', name: 'سوق الأحساء المركزي للتمور والخضار', lat: 25.38, lng: 49.585, volume: '2,890 طن', gmv: '4,120,000 ر.س', badge: 'تبريد 99.2% • مدينة التمور' },
+                    { type: 'farm', name: 'مزارع واحة الأحساء (تمر خلاص)', lat: 25.43, lng: 49.64, volume: '1,450 طن', gmv: '2,980,000 ر.س', badge: 'سعودي جاب • تمور فاخرة' },
+                    { type: 'farm', name: 'مزارع القطيف والجبيل المائية', lat: 26.55, lng: 49.98, volume: '860 طن', gmv: '1,180,000 ر.س', badge: 'زراعة مائية • خضار طازجة' }
+                ]
+            },
+            qassim: {
+                name: 'منطقة القصيم',
+                center: [26.32, 43.96],
+                zoom: 8,
+                entities: [
+                    { type: 'market', name: 'سوق مدينة التمور والخضار (بريدة)', lat: 26.326, lng: 43.975, volume: '4,280 طن', gmv: '5,934,750 ر.س', badge: 'تبريد 98.8% • جودة 92.4%' },
+                    { type: 'market', name: 'سوق عنيزة المركزي للمنتجات الزراعية', lat: 26.084, lng: 43.993, volume: '1,920 طن', gmv: '2,650,000 ر.س', badge: 'تبريد 98.6% • مزاد يومي' },
+                    { type: 'farm', name: 'مزارع البكيرية والرس العضوية', lat: 26.14, lng: 43.65, volume: '1,620 طن', gmv: '2,290,000 ر.س', badge: 'سعودي جاب • بطاطس وخضار' },
+                    { type: 'farm', name: 'بساتين نخيل القصيم النموذجية', lat: 26.41, lng: 44.04, volume: '1,340 طن', gmv: '2,750,000 ر.س', badge: 'سعودي جاب • سكري وخلاص' }
+                ]
+            },
+            hail: {
+                name: 'منطقة حائل',
+                center: [27.51, 41.72],
+                zoom: 8,
+                entities: [
+                    { type: 'market', name: 'سوق حائل المركزي للخضار والدرنات', lat: 27.511, lng: 41.72, volume: '1,430 طن', gmv: '1,980,000 ر.س', badge: 'تبريد 97.9% • مركز الدرنات' },
+                    { type: 'farm', name: 'مزارع الخطة وبقعاء للبطاطس', lat: 27.94, lng: 42.38, volume: '2,150 طن', gmv: '2,640,000 ر.س', badge: 'سعودي جاب • بطاطس سبونتا' },
+                    { type: 'farm', name: 'مزارع جبة للحمضيات والزيتون', lat: 28.01, lng: 40.94, volume: '680 طن', gmv: '1,120,000 ر.س', badge: 'سعودي جاب • حمضيات محلية' }
+                ]
+            },
+            asir: {
+                name: 'منطقة عسير والجنوب',
+                center: [18.25, 42.55],
+                zoom: 8,
+                entities: [
+                    { type: 'market', name: 'سوق عسير المركزي والفواكه (خميس مشيط)', lat: 18.309, lng: 42.733, volume: '1,080 طن', gmv: '1,494,250 ر.س', badge: 'تبريد 97.4% • محاصيل جبلية' },
+                    { type: 'farm', name: 'مزارع السودة وتنومة المدرجة', lat: 18.27, lng: 42.36, volume: '590 طن', gmv: '1,150,000 ر.س', badge: 'سعودي جاب • فواكه ومناحل' },
+                    { type: 'farm', name: 'مزارع بيشة للتمور والفواكه', lat: 19.99, lng: 42.60, volume: '820 طن', gmv: '1,340,000 ر.س', badge: 'سعودي جاب • تمر صفري' }
+                ]
+            }
         };
 
         const MARKET_DATA = [
@@ -1058,13 +1252,311 @@
             renderPriceGovernance(state);
             renderEscrowGovernance(state);
 
-            // 4) تحديث جميع الرسوم البيانية
+            // 4) تحديث جميع الرسوم البيانية والخريطة التفاعلية
+            renderInteractiveSaudiMap(state);
+            renderDailySupplyChart(state);
+            renderRegionalSupplyDonut(state);
+            renderStrategicPriceChart(state);
             renderTrendChart(state);
             renderSectorChart(state);
             renderLossChart(state);
             renderRadarChart(state);
 
             initIcons();
+        }
+
+        function drillOutToKingdom() {
+            document.getElementById('region-filter').value = 'all';
+            currentMapEntityFilter = 'all';
+            applyFilters();
+        }
+
+        function setMapEntityFilter(filterType) {
+            currentMapEntityFilter = filterType;
+            ['all', 'market', 'farm'].forEach(t => {
+                const btn = document.getElementById('mef-' + t);
+                if (!btn) return;
+                btn.className = (t === filterType)
+                    ? 'px-2.5 py-1 rounded-lg text-[11px] font-black bg-white text-mewa-800 shadow-xs transition'
+                    : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition';
+            });
+            renderInteractiveSaudiMap(computeFilteredState());
+        }
+
+        function focusMapEntity(lat, lng, title) {
+            if (!oversightMap) return;
+            oversightMap.flyTo([lat, lng], 10, { duration: 0.7 });
+            if (oversightLayerGroup) {
+                oversightLayerGroup.eachLayer(layer => {
+                    if (layer.getLatLng && Math.abs(layer.getLatLng().lat - lat) < 0.001 && Math.abs(layer.getLatLng().lng - lng) < 0.001) {
+                        layer.openPopup();
+                    }
+                });
+            }
+        }
+
+        function renderInteractiveSaudiMap(state) {
+            const mapEl = document.getElementById('saudi-oversight-map');
+            if (!mapEl || typeof L === 'undefined') return;
+
+            if (!oversightMap) {
+                oversightMap = L.map('saudi-oversight-map', { zoomControl: true }).setView([24.1, 44.8], 5);
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '&copy; OpenStreetMap &copy; CARTO',
+                    maxZoom: 18
+                }).addTo(oversightMap);
+                oversightLayerGroup = L.layerGroup().addTo(oversightMap);
+            }
+
+            oversightLayerGroup.clearLayers();
+
+            const backBtn = document.getElementById('map-back-btn');
+            const layerFilters = document.getElementById('map-layer-filters');
+            const levelBadge = document.getElementById('map-level-badge');
+            const sideTitle = document.getElementById('map-side-title');
+            const sideCount = document.getElementById('map-side-count');
+            const sideList = document.getElementById('map-side-list');
+
+            if (state.reg === 'all' || !REGIONAL_MAP_DATA[state.reg]) {
+                // المستوى الأول: خريطة المملكة بالمناطق الست وحجم التداول
+                backBtn.classList.add('hidden');
+                layerFilters.classList.add('hidden');
+                levelBadge.innerText = 'مستوى المملكة (6 مناطق رئيسية)';
+                sideTitle.innerText = 'حجم التداول على مستوى المناطق';
+                sideCount.innerText = `${MARKET_DATA.length} مناطق`;
+
+                oversightMap.flyTo([24.1, 44.8], 5, { duration: 0.7 });
+
+                sideList.innerHTML = MARKET_DATA.map(m => {
+                    const regGeo = REGIONAL_MAP_DATA[m.id];
+                    const rGmv = Math.round(48250000 * state.tfObj.mult * state.secObj.mult * (m.share / 100));
+                    const rVol = Math.round(34850 * state.tfObj.mult * state.secObj.mult * (m.share / 100));
+
+                    if (regGeo) {
+                        const radius = Math.max(14, Math.min(34, m.share * 0.85));
+                        const circle = L.circleMarker(regGeo.center, {
+                            radius,
+                            color: '#00542c',
+                            weight: 2.5,
+                            fillColor: '#008647',
+                            fillOpacity: 0.75
+                        }).addTo(oversightLayerGroup);
+
+                        circle.bindTooltip(
+                            `<div dir="rtl" style="font-family:Tajawal,sans-serif;text-align:right;">
+                                <div style="font-weight:900;font-size:12px;color:#0f172a;">${regGeo.name}</div>
+                                <div style="font-weight:800;font-size:11px;color:#006a38;">${rGmv.toLocaleString()} ر.س (${rVol.toLocaleString()} طن)</div>
+                                <div style="font-size:10px;color:#64748b;">انقر لاستعراض المزارع وأسواق النفع العام</div>
+                            </div>`,
+                            { direction: 'top', opacity: 0.96 }
+                        );
+
+                        circle.on('click', () => {
+                            document.getElementById('region-filter').value = m.id;
+                            applyFilters();
+                        });
+                    }
+
+                    const entCount = regGeo ? regGeo.entities.length : 0;
+                    return `
+                    <div onclick="document.getElementById('region-filter').value='${m.id}'; applyFilters();" class="cursor-pointer p-3 bg-white rounded-xl border border-slate-200 hover:border-mewa-700 hover:shadow-xs transition space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-xs text-slate-900">${regGeo ? regGeo.name : m.name}</span>
+                            <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${m.share}%</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                            <span>${rGmv.toLocaleString()} ر.س</span>
+                            <span class="text-slate-400">${rVol.toLocaleString()} طن</span>
+                        </div>
+                        <div class="text-[10px] text-mewa-700 font-bold flex items-center justify-between pt-0.5 border-t border-slate-100">
+                            <span>عرض ${entCount} أسواق ومزارع بالمنطقة</span>
+                            <span>←</span>
+                        </div>
+                    </div>`;
+                }).join('');
+            } else {
+                // المستوى الثاني: تفاصيل المنطقة (أسواق النفع العام والمزارع المعتمدة)
+                const regGeo = REGIONAL_MAP_DATA[state.reg];
+                backBtn.classList.remove('hidden');
+                layerFilters.classList.remove('hidden');
+                levelBadge.innerText = `${regGeo.name} • المزارع والأسواق`;
+                sideTitle.innerText = `منشآت ${regGeo.name}`;
+
+                const filteredEntities = regGeo.entities.filter(e => currentMapEntityFilter === 'all' || e.type === currentMapEntityFilter);
+                sideCount.innerText = `${filteredEntities.length} موقع`;
+
+                oversightMap.flyTo(regGeo.center, regGeo.zoom, { duration: 0.8 });
+
+                sideList.innerHTML = filteredEntities.map(ent => {
+                    const isMarket = ent.type === 'market';
+                    const marker = L.circleMarker([ent.lat, ent.lng], {
+                        radius: isMarket ? 11 : 8,
+                        color: isMarket ? '#b45309' : '#1d4ed8',
+                        weight: 2.5,
+                        fillColor: isMarket ? '#f59e0b' : '#2563eb',
+                        fillOpacity: 0.9
+                    }).addTo(oversightLayerGroup);
+
+                    marker.bindPopup(
+                        `<div dir="rtl" style="font-family:Tajawal,sans-serif;min-width:190px;text-align:right;">
+                            <div style="font-size:10px;font-weight:800;color:${isMarket ? '#b45309' : '#1d4ed8'};margin-bottom:2px;">
+                                ${isMarket ? '🏛️ سوق نفع عام معتمد' : '🌱 مزرعة معتمدة'}
+                            </div>
+                            <div style="font-size:13px;font-weight:900;color:#0f172a;margin-bottom:4px;">${ent.name}</div>
+                            <div style="font-size:11px;font-weight:700;color:#006a38;">التداول: ${ent.gmv} (${ent.volume})</div>
+                            <div style="font-size:10px;color:#475569;margin-top:3px;">${ent.badge}</div>
+                        </div>`
+                    );
+
+                    return `
+                    <div onclick="focusMapEntity(${ent.lat}, ${ent.lng}, '${ent.name}')" class="cursor-pointer p-3 bg-white rounded-xl border border-slate-200 hover:border-mewa-700 transition space-y-1">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isMarket ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-blue-50 text-blue-800 border border-blue-200'}">
+                                ${isMarket ? '🏛️ سوق نفع عام' : '🌱 مزرعة معتمدة'}
+                            </span>
+                            <span class="text-[10.5px] font-black text-emerald-700">${ent.volume}</span>
+                        </div>
+                        <div class="font-black text-xs text-slate-900">${ent.name}</div>
+                        <div class="text-[10.5px] text-slate-500 font-semibold">${ent.badge}</div>
+                        <div class="text-[11px] font-mono font-black text-slate-800 pt-0.5">${ent.gmv}</div>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        function renderDailySupplyChart(state) {
+            const ctx = document.getElementById('dailySupplyChart');
+            if (!ctx || typeof Chart === 'undefined') return;
+            if (chartInstances.dailySupply) chartInstances.dailySupply.destroy();
+
+            const regFactor = state.marketMatch ? (state.marketMatch.share / 100) : 1.0;
+            const secFactor = state.secObj.mult;
+            const scale = regFactor * secFactor;
+
+            const baseDaily = [13200, 14100, 13800, 14600, 15100, 15800, 15450].map(v => Math.round(v * scale));
+            const safetyTarget = Math.round(13000 * scale);
+            const targetLine = new Array(7).fill(safetyTarget);
+
+            const grad = ctx.getContext('2d').createLinearGradient(0, 0, 0, 240);
+            grad.addColorStop(0, 'rgba(0, 106, 56, 0.22)');
+            grad.addColorStop(1, 'rgba(0, 106, 56, 0.01)');
+
+            chartInstances.dailySupply = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة (اليوم)'],
+                    datasets: [
+                        {
+                            label: 'الوارد الفعلي (طن)',
+                            data: baseDaily,
+                            borderColor: '#006a38',
+                            backgroundColor: grad,
+                            borderWidth: 2.8,
+                            fill: true,
+                            tension: 0.38,
+                            pointRadius: 4.5,
+                            pointBackgroundColor: '#006a38',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 1.5
+                        },
+                        {
+                            label: 'خط الأمان الاستراتيجي المستهدف',
+                            data: targetLine,
+                            borderColor: '#c49a2c',
+                            backgroundColor: 'rgba(196, 154, 44, 0.12)',
+                            borderWidth: 2,
+                            borderDash: [6, 5],
+                            pointRadius: 0,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { usePointStyle: false, boxWidth: 28, font: { size: 11, weight: 'bold' } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            position: 'left',
+                            suggestedMin: Math.round(safetyTarget * 0.96),
+                            grid: { color: '#f1f5f9' },
+                            ticks: { font: { size: 10.5 } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11, weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderRegionalSupplyDonut(state) {
+            const ctx = document.getElementById('regionalSupplyDonut');
+            if (!ctx || typeof Chart === 'undefined') return;
+            if (chartInstances.regionalDonut) chartInstances.regionalDonut.destroy();
+
+            chartInstances.regionalDonut = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['منطقة القصيم', 'الرياض والخرج', 'المنطقة الشرقية', 'حائل والجوف', 'مكة والجنوب'],
+                    datasets: [{
+                        data: [28, 26, 18, 16, 12],
+                        backgroundColor: ['#006a38', '#b5891b', '#0284c7', '#059669', '#d97706'],
+                        borderWidth: 2.5,
+                        borderColor: '#ffffff',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '62%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function renderStrategicPriceChart(state) {
+            const ctx = document.getElementById('strategicPriceChart');
+            if (!ctx || typeof Chart === 'undefined') return;
+            if (chartInstances.strategicPrice) chartInstances.strategicPrice.destroy();
+
+            document.getElementById('strategic-stability-pill').innerText = `معدل ثبات الأسعار ${state.stabilityPct}%`;
+
+            const days = ['يوم 1', 'يوم 5', 'يوم 10', 'يوم 15', 'يوم 20', 'يوم 25', 'اليوم 30'];
+            chartInstances.strategicPrice = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [
+                        { label: 'الطماطم المحمية (مؤشر السعر)', data: [98.2, 98.8, 99.1, 98.4, 98.9, 99.3, 98.7], borderColor: '#dc2626', borderWidth: 2, tension: 0.35, pointRadius: 3 },
+                        { label: 'البطاطس (سبونتا)', data: [99.0, 98.7, 98.9, 99.2, 99.1, 98.8, 99.0], borderColor: '#d97706', borderWidth: 2, tension: 0.35, pointRadius: 3 },
+                        { label: 'البصل المحلي', data: [97.4, 97.9, 98.1, 97.8, 98.3, 98.5, 98.2], borderColor: '#7c3aed', borderWidth: 2, tension: 0.35, pointRadius: 3 },
+                        { label: 'الخيار', data: [98.5, 98.1, 98.6, 98.9, 98.4, 98.7, 98.6], borderColor: '#006a38', borderWidth: 2.5, tension: 0.35, pointRadius: 3 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, font: { size: 11, weight: 'bold' } } }
+                    },
+                    scales: {
+                        y: { min: 95, max: 100, position: 'right', grid: { color: '#f1f5f9' }, ticks: { callback: v => v + '%', font: { size: 10 } } },
+                        x: { grid: { display: false }, ticks: { font: { size: 10.5, weight: 'bold' } } }
+                    }
+                }
+            });
         }
 
         function renderMarketsList(state) {
