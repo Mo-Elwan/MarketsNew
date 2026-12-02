@@ -287,22 +287,10 @@
                     scrollWheelZoom: true
                 }).setView([24.2, 44.6], 5);
 
-                const primaryTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                    subdomains: 'abcd',
-                    attribution: '&copy; OpenStreetMap &copy; CARTO',
-                    maxZoom: 19
+                L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+                    attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
+                    maxZoom: 18
                 }).addTo(this.map);
-
-                let switchedFallback = false;
-                primaryTiles.on('tileerror', () => {
-                    if (switchedFallback) return;
-                    switchedFallback = true;
-                    this.map.removeLayer(primaryTiles);
-                    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-                        attribution: '&copy; Esri',
-                        maxZoom: 18
-                    }).addTo(this.map);
-                });
 
                 this.layerGroup = L.layerGroup().addTo(this.map);
 
