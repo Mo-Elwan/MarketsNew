@@ -181,10 +181,14 @@
                     <i data-lucide="user-cog" class="w-4 h-4 text-mewa-700"></i>
                     <span>منظور المستخدم الحالي:</span>
                 </span>
-                <div class="inline-flex p-1 bg-slate-100 rounded-xl gap-1 border border-slate-200">
+                <div class="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl gap-1 border border-slate-200">
                     <button onclick="setAuctionRole('farmer')" id="role-btn-farmer" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs">
                         <i data-lucide="sprout" class="w-3.5 h-3.5 text-naamaGold-300"></i>
-                        <span>المزارع (صاحب المحصول / بائع)</span>
+                        <span>المزارع (صاحب المحصول)</span>
+                    </button>
+                    <button onclick="setAuctionRole('broker')" id="role-btn-broker" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-purple-600"></i>
+                        <span>مركز الخدمة المعتمد (وسيط)</span>
                     </button>
                     <button onclick="setAuctionRole('buyer')" id="role-btn-buyer" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800">
                         <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-slate-500"></i>
@@ -541,6 +545,7 @@
         function setAuctionRole(role) {
             currentRole = role;
             const farmerBtn = document.getElementById('role-btn-farmer');
+            const brokerBtn = document.getElementById('role-btn-broker');
             const buyerBtn = document.getElementById('role-btn-buyer');
             const tabFarmerBtn = document.getElementById('tab-farmer-btn');
             const tabBuyerBtn = document.getElementById('tab-buyer-btn');
@@ -548,26 +553,32 @@
             const buyerSubNav = document.getElementById('buyer-sub-nav');
             const hintText = document.getElementById('role-hint-text');
 
-            if (role === 'farmer') {
-                if (farmerBtn) farmerBtn.className = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs';
-                if (buyerBtn) buyerBtn.className = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800';
-                
+            const activeCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs';
+            const brokerActiveCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-purple-700 text-white shadow-xs';
+            const idleCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800';
+
+            if (farmerBtn) farmerBtn.className = role === 'farmer' ? activeCls : idleCls;
+            if (brokerBtn) brokerBtn.className = role === 'broker' ? brokerActiveCls : idleCls;
+            if (buyerBtn) buyerBtn.className = role === 'buyer' ? activeCls : idleCls;
+
+            if (role === 'farmer' || role === 'broker') {
                 if (tabFarmerBtn) tabFarmerBtn.className = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
                 if (tabBuyerBtn) tabBuyerBtn.className = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent';
                 if (farmerSubNav) farmerSubNav.classList.remove('hidden');
                 if (buyerSubNav) buyerSubNav.classList.add('hidden');
 
-                if (hintText) hintText.innerText = 'منظور المزارع: لا يظهر زر تقديم مزايدة، بل تظهر قائمة المزايدين مرتبة بالأسعار لاختيار العرض الأنسب والترسية عليه.';
+                if (hintText) {
+                    hintText.innerText = role === 'broker'
+                        ? 'منظور مركز الخدمة المعتمد: تظهر الدفعات المفوضة لك لإدارة المزاد وترسية أفضل عرض نيابة عن المزارع.'
+                        : 'منظور المزارع: الدفعات المباشرة تتيح لك الترسية، أما الدفعات المفوضة لمركز خدمة فتعرض للمتابعة الشفافة فقط.';
+                }
             } else {
-                if (buyerBtn) buyerBtn.className = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs';
-                if (farmerBtn) farmerBtn.className = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800';
-
                 if (tabBuyerBtn) tabBuyerBtn.className = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
                 if (tabFarmerBtn) tabFarmerBtn.className = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent';
                 if (farmerSubNav) farmerSubNav.classList.add('hidden');
                 if (buyerSubNav) buyerSubNav.classList.remove('hidden');
 
-                if (hintText) hintText.innerText = 'منظور المشتري والتاجر: يظهر زر تقديم مزايدة للمنافسة، ولا تظهر خيارات الترسية المخصصة للمزارع.';
+                if (hintText) hintText.innerText = 'منظور المشتري والتاجر: يظهر زر تقديم مزايدة للمنافسة، ولا تظهر خيارات الترسية المخصصة للمزارع أو مركز الخدمة.';
             }
 
             applyAuctionFilters();
@@ -979,10 +990,19 @@
 
                 let actionsHtml = '';
 
-                if (currentRole === 'farmer') {
-                    // ==================== منظور المزارع: قائمة المزايدين مرتبة بالأسعار + زر الترسية (دون زر تقديم مزايدة) ====================
+                if (currentRole === 'farmer' || currentRole === 'broker') {
+                    const isBrokerDelegated = lot.fulfillment_mode === 'broker';
+                    const canAward = (currentRole === 'farmer' && !isBrokerDelegated) || (currentRole === 'broker' && isBrokerDelegated);
+                    const brokerBanner = isBrokerDelegated ? `
+                        <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-between gap-2 text-[11px]">
+                            <span class="font-black text-purple-900">🤝 يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز خدمة معتمد'}</span>
+                            <span class="font-bold text-purple-700 shrink-0">${currentRole === 'farmer' ? 'متابعة شفافة فقط (صافي المزارع 85%)' : 'صلاحية الترسية والشحن نشطة'}</span>
+                        </div>` : '';
+
+                    // ==================== منظور المزارع / مركز الخدمة: قائمة المزايدين + الترسية حسب الصلاحية ====================
                     actionsHtml = `
                     <div class="space-y-3 pt-3 border-t border-slate-100">
+                        ${brokerBanner}
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-black text-slate-900 flex items-center gap-1.5">
                                 <i data-lucide="list-ordered" class="w-4 h-4 text-naamaGold-600"></i>
@@ -1021,12 +1041,14 @@
                                             <div class="text-[9.5px] text-slate-400 font-bold">${Number(totalDeal).toLocaleString()} ر.س</div>
                                         </div>
 
-                                        ${!isClosed ? `
+                                        ${!isClosed ? (canAward ? `
                                         <button onclick="awardSpecificBid('${auc.auction_id}', '${b.bidder_name}', '${b.bidder_org || b.bidder_name}', ${b.bid_amount}, ${lot.quantity || 1}, '${lot.commodity || 'المحصول'}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-black transition flex items-center gap-1 shadow-xs ${isHighest ? 'bg-mewa-700 hover:bg-mewa-800 text-white' : 'bg-white hover:bg-mewa-700 hover:text-white text-mewa-800 border border-mewa-300'}" title="قبول هذا العرض وترسية الصفقة عليه">
                                             <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                                            <span>ترسية</span>
+                                            <span>${currentRole === 'broker' ? 'ترسية بالوكالة' : 'ترسية'}</span>
                                         </button>
                                         ` : `
+                                        <span class="text-[10px] font-bold text-purple-700 bg-purple-100 px-2 py-0.5 rounded">بيد المركز</span>
+                                        `) : `
                                         <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">مغلق</span>
                                         `}
                                     </div>

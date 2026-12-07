@@ -159,6 +159,8 @@
                 target_market: "سوق الخضار والفواكه المركزي - بريدة",
                 scheduled_arrival: "2026-11-04 07:45",
                 status: "auction_active",
+                fulfillment_mode: "broker",
+                assigned_broker: "مركز خدمة حائل اللوجستي المعتمد (شركة إمداد)",
                 created_at: "2026-11-04 04:30",
                 image_url: "static/images/products/potatoes.jpg",
                 assaying: {
@@ -299,6 +301,8 @@
                 target_market: "سوق التمور والخضار المركزي - الأحساء",
                 scheduled_arrival: "2026-11-04 08:00",
                 status: "auction_active",
+                fulfillment_mode: "broker",
+                assigned_broker: "مركز خدمة الأحساء والشرقية اللوجستي",
                 created_at: "2026-11-04 06:00",
                 image_url: "static/images/products/dates_sukari.jpg",
                 assaying: {
@@ -857,7 +861,8 @@
                             target_market: l.target_market || '',
                             applicant_type: l.applicant_type || 'farm',
                             fulfillment_mode: l.fulfillment_mode || 'direct',
-                            broker_name: l.broker_name || null,
+                            assigned_broker: l.assigned_broker || l.broker_name || null,
+                            broker_name: l.broker_name || l.assigned_broker || null,
                             image_url: l.image_url
                         },
                         assaying: l.assaying
@@ -908,9 +913,11 @@
 
             const total = +(winningAmount * lot.quantity).toFixed(2);
             const fee = +(total * 0.05).toFixed(2);
+            const isBroker = lot.fulfillment_mode === 'broker';
+            const brokerFee = isBroker ? +(total * 0.10).toFixed(2) : 0;
             const vat = +(fee * 0.15).toFixed(2);
             const totalInvoice = +(total + fee + vat).toFixed(2);
-            const net = +(total - fee).toFixed(2);
+            const net = +(total - fee - brokerFee).toFixed(2);
             const escrowNo = `ESC-2026-${Math.floor(8800 + Math.random() * 900)}`;
             const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
@@ -921,8 +928,11 @@
                 quantity: lot.quantity,
                 buyer_name: winningBuyer,
                 seller_name: lot.farmer_name,
+                fulfillment_mode: lot.fulfillment_mode || 'direct',
+                assigned_broker: lot.assigned_broker || lot.broker_name || null,
                 total_amount: total,
                 platform_fee: fee,
+                broker_fee: brokerFee,
                 seller_net: net,
                 escrow_status: "awaiting_payment",
                 created_at: nowStr
