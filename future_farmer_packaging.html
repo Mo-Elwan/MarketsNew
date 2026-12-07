@@ -757,7 +757,7 @@
             if (bBtn) bBtn.className = currentPackagingRole === 'broker'
                 ? 'px-3 py-1 rounded-lg text-xs font-black bg-purple-700 text-white shadow-xs transition'
                 : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-mewa-800 transition';
-            renderPackagingLots(filteredPackagingLots);
+            applyPackagingFilters();
         }
 
         // تحميل دفعات التجهيز والتعبئة
@@ -837,6 +837,7 @@
 
             filteredPackagingLots = allPackagingLots.filter(lot => {
                 const p = lot.packaging || {};
+                if (currentPackagingRole === 'broker' && lot.fulfillment_mode !== 'broker') return false;
 
                 // 1. بحث نصي
                 if (query) {
