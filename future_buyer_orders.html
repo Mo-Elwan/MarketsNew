@@ -466,11 +466,22 @@
 
         function loadBuyerOrders() {
             if (window.FutureStaticStore) {
+                if (typeof window.FutureStaticStore.reload === 'function') {
+                    window.FutureStaticStore.reload();
+                } else {
+                    window.FutureStaticStore.data = window.FutureStaticStore.load();
+                }
                 allOrders = window.FutureStaticStore.getBuyerOrders();
                 updateStats();
                 applyFilters();
             }
         }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'SA_FUTURE_MARKETS_STORE_V4') {
+                loadBuyerOrders();
+            }
+        });
 
         function updateStats() {
             const total = allOrders.length;

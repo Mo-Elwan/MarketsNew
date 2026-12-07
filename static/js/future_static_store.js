@@ -895,15 +895,23 @@
             if (!lot) throw new Error('المزاد غير موجود');
             
             lot.auction.auction_status = 'closed';
-            lot.status = 'in_transit';
+            lot.status = 'awaiting_payment';
 
-            const winningAmount = selectedBid ? selectedBid.bid_amount : lot.auction.current_bid;
-            const winningBuyer = selectedBid ? `${selectedBid.bidder_name} (${selectedBid.bidder_org || selectedBid.bidder_city})` : lot.auction.highest_bidder_name;
+            const winningAmount = selectedBid && selectedBid.bid_amount ? Number(selectedBid.bid_amount) : lot.auction.current_bid;
+            const winningBuyer = selectedBid && selectedBid.bidder_name
+                ? `${selectedBid.bidder_name}${selectedBid.bidder_org ? ` (${selectedBid.bidder_org})` : ''}`
+                : lot.auction.highest_bidder_name;
 
-            const total = winningAmount * lot.quantity;
-            const fee = total * 0.05;
-            const net = total - fee;
+            lot.auction.current_bid = winningAmount;
+            lot.auction.highest_bidder_name = winningBuyer;
+
+            const total = +(winningAmount * lot.quantity).toFixed(2);
+            const fee = +(total * 0.05).toFixed(2);
+            const vat = +(fee * 0.15).toFixed(2);
+            const totalInvoice = +(total + fee + vat).toFixed(2);
+            const net = +(total - fee).toFixed(2);
             const escrowNo = `ESC-2026-${Math.floor(8800 + Math.random() * 900)}`;
+            const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
             const escrowRecord = {
                 escrow_no: escrowNo,
@@ -915,13 +923,59 @@
                 total_amount: total,
                 platform_fee: fee,
                 seller_net: net,
-                escrow_status: "held_in_escrow",
-                created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
+                escrow_status: "awaiting_payment",
+                created_at: nowStr
             };
 
             this.data.escrow.unshift(escrowRecord);
+
+            // إنشاء أو تحديث فاتورة وطلب المشتري لتظهر مباشرة في صفحة الدفع (future_buyer_orders.html)
+            if (!this.data.buyerOrders) {
+                this.data.buyerOrders = JSON.parse(JSON.stringify(DEFAULT_SEED_DATA.buyerOrders));
+            }
+            let buyerOrder = this.data.buyerOrders.find(o => o.auction_id === auctionId || o.lot_id === lot.lot_id);
+            const orderPayload = {
+                order_id: buyerOrder ? buyerOrder.order_id : `ORD-2026-${Math.floor(710 + Math.random() * 280)}`,
+                lot_id: lot.lot_id,
+                auction_id: auctionId,
+                commodity: lot.commodity,
+                farmer_name: lot.farmer_name,
+                farm_location: lot.region || 'المملكة العربية السعودية',
+                quantity: lot.quantity,
+                unit: lot.unit || 'وحدة',
+                unit_price: winningAmount,
+                total_product: total,
+                fee: fee,
+                vat: vat,
+                total_invoice: totalInvoice,
+                status: 'awaiting_payment',
+                escrow_no: escrowNo,
+                invoice_no: buyerOrder && buyerOrder.invoice_no ? buyerOrder.invoice_no : `INV-SA-2026-${Math.floor(9100 + Math.random() * 890)}`,
+                created_at: nowStr,
+                image_url: lot.image_url || 'static/images/products/tomatoes.jpg',
+                quality_grade: lot.quality_grade || 'الدرجة الممتازة (فاخر)',
+                saudi_gap: lot.saudi_gap || 'معتمد (Saudi G.A.P.)',
+                target_market: lot.target_market || 'سوق النفع العام المعتمد',
+                buyer_name: winningBuyer,
+                tracking: {
+                    step: 1,
+                    step_title: 'تمت الترسية وبانتظار سداد الفاتورة',
+                    current_temp: null,
+                    truck_plate: null,
+                    driver_name: null,
+                    driver_phone: null,
+                    eta: 'بانتظار السداد لبدء التحميل والتبريد'
+                }
+            };
+
+            if (buyerOrder) {
+                Object.assign(buyerOrder, orderPayload);
+            } else {
+                this.data.buyerOrders.unshift(orderPayload);
+            }
+
             this.save();
-            return { lot, escrow: escrowRecord };
+            return { lot, escrow: escrowRecord, buyerOrder: orderPayload };
         }
 
         // --- عمليات سلاسل التبريد (Cold Chain) ---
@@ -1030,6 +1084,9 @@
                 escrowRec.escrow_status = "held_in_escrow";
             }
 
+            const lot = this.data.lots.find(l => l.lot_id === order.lot_id);
+            if (lot) lot.status = 'in_transit';
+
             this.save();
             return order;
         }
@@ -1052,6 +1109,9 @@
                     console.log('Escrow release note:', e);
                 }
             }
+
+            const lot = this.data.lots.find(l => l.lot_id === order.lot_id);
+            if (lot) lot.status = 'in_transit';
 
             this.save();
             return order;
