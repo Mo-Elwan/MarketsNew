@@ -1249,8 +1249,7 @@
             }
 
             if (window.FutureStaticStore) {
-                const res = window.FutureStaticStore.closeAndEscrow(aucId, selectedBid);
-                alert(`تهانينا! تم بنجاح قبول العرض وترسية المزاد (${aucId}) على [${orgDisplay}].\n\n• رقم الفاتورة الصادرة للمشتري: ${res.buyerOrder.invoice_no}\n• رقم أمر الضمان (Escrow): ${res.escrow.escrow_no}\n• صافي مستحقك بعد رسوم المنصة: ${Number(res.escrow.seller_net).toLocaleString()} ر.س\n\nظهرت الفاتورة الآن تلقائياً في صفحة فواتير وسداد المشتري (future_buyer_orders.html) لإتمام الدفع.`);
+                window.FutureStaticStore.closeAndEscrow(aucId, selectedBid);
                 loadAuctions();
             }
         }
