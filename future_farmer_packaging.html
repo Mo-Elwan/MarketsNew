@@ -1027,19 +1027,11 @@
                                 <span>طباعة ملصقات الباركود والـ QR</span>
                             </button>
 
-                            <!-- زر بيان التحميل وإذن التفويج الذكي -->
-                            <button onclick="openManifestModal('${lot.lot_id}')" class="flex-1 sm:flex-none px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs">
-                                <i data-lucide="file-check" class="w-4 h-4 text-emerald-700"></i>
-                                <span>إذن التحميل وتفويج الشاحنة</span>
+                            <!-- زر التحديث الموحد للحالة وإذن التحميل وتفويج الشاحنة -->
+                            <button onclick="advanceLotStatus('${lot.lot_id}')" class="flex-1 sm:flex-none px-4 py-2 ${p.status === 'ready_for_dispatch' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : (p.status === 'dispatched' || lot.status === 'in_transit' ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-amber-500 hover:bg-amber-600 text-slate-950')} font-black rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs" title="تحديث المرحلة وإذن التفويج">
+                                <i data-lucide="${p.status === 'ready_for_dispatch' || p.status === 'dispatched' || lot.status === 'in_transit' ? 'file-check' : 'refresh-cw'}" class="w-4 h-4"></i>
+                                <span>${p.status === 'ready_for_dispatch' ? 'إذن التحميل وتفويج الشاحنة 🚚' : (p.status === 'dispatched' || lot.status === 'in_transit' ? 'عرض إذن التفويج المعتمد 📄' : (p.status === 'in_progress' ? 'اعتماد الجاهزية للتحميل ❄️' : 'بدء الفرز والتعبئة 📦'))}</span>
                             </button>
-
-                            <!-- زر التحديث السريع للحالة -->
-                            <div class="relative inline-block text-left">
-                                <button onclick="advanceLotStatus('${lot.lot_id}')" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black rounded-xl transition flex items-center gap-1 shadow-xs" title="تحديث حالة الشحنة">
-                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                    <span>${p.status === 'ready_for_dispatch' ? 'تفويج وانطلاق الشاحنة 🚚' : (p.status === 'in_progress' ? 'اعتماد الجاهزية للتحميل ❄️' : 'تحديث الحالة')}</span>
-                                </button>
-                            </div>
 
                         </div>
                     </div>
@@ -1264,6 +1256,13 @@
             const lot = allPackagingLots.find(l => l.lot_id === lotId);
             if (!lot) return;
             const currentStatus = (lot.packaging && lot.packaging.status) || 'pending';
+
+            // عند الوصول لمرحلة إذن التحميل أو التفويج: تفتح نافذة الإذن واختيار السائق والشاحنة تلقائياً
+            if (currentStatus === 'ready_for_dispatch' || currentStatus === 'dispatched' || lot.status === 'in_transit') {
+                openManifestModal(lotId);
+                return;
+            }
+
             let nextStatus = 'ready_for_dispatch';
             let msg = '';
 
@@ -1273,12 +1272,6 @@
             } else if (currentStatus === 'in_progress') {
                 nextStatus = 'ready_for_dispatch';
                 msg = `هل تم إتمام التعبئة والتبريد المسبق للشحنة ${lotId} واعتماد الجاهزية للتحميل؟`;
-            } else if (currentStatus === 'ready_for_dispatch') {
-                nextStatus = 'dispatched';
-                msg = `هل تم تحميل الشاحنة المبردة بالكامل وتفويجها وانطلاقها لسوق النفع العام؟`;
-            } else {
-                alert('هذه الشحنة تم تفويجها وانطلقت بالفعل.');
-                return;
             }
 
             if (!confirm(msg)) return;
@@ -1288,6 +1281,11 @@
             }
 
             loadPackagingData();
+
+            // إذا انتقلت الآن إلى الجاهزية للتحميل، افتح نافذة إذن التحميل وتفويج الشاحنة تلقائياً
+            if (nextStatus === 'ready_for_dispatch') {
+                openManifestModal(lotId);
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
