@@ -405,7 +405,7 @@
                         </div>
 
                         <div class="text-center pl-2">
-                            <canvas id="lbl-qr-canvas" class="w-20 h-20 rounded border border-slate-300"></canvas>
+                            <div id="lbl-qr-canvas" class="w-20 h-20 rounded border border-slate-300 bg-white p-1 flex items-center justify-center overflow-hidden mx-auto"></div>
                             <span class="text-[9px] text-slate-500 block mt-1">امسح للتحقق الرقمي</span>
                         </div>
                     </div>
@@ -513,10 +513,13 @@
                 </div>
 
                 <!-- بيانات الشاحنة والناقل المعتمد -->
-                <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
-                    <div class="font-black text-slate-900 flex items-center gap-1.5 text-xs">
-                        <i data-lucide="truck" class="w-4 h-4 text-emerald-700"></i>
-                        <span>بيانات الناقل والشاحنة المبردة المرخصة</span>
+                <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-black text-slate-900 flex items-center gap-1.5 text-xs">
+                            <i data-lucide="truck" class="w-4 h-4 text-emerald-700"></i>
+                            <span>بيانات الناقل والشاحنة المبردة المرخصة</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 no-print">يمكنك اختيار أو تعديل السائق والشاحنة أدناه</span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                         <div>
@@ -536,6 +539,40 @@
                             <strong class="font-mono text-emerald-800 font-black" id="man_sensor_id">---</strong>
                         </div>
                     </div>
+
+                    <!-- اختيار وتعديل السائق والشاحنة مباشرة -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2.5 no-print">
+                        <input type="hidden" id="man_lot_id_hidden">
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                            <div class="sm:col-span-4">
+                                <label class="block text-[11px] font-bold text-slate-600 mb-1">اختر سائق وشاحنة مبردة من القائمة المعتمدة:</label>
+                                <select id="man_carrier_preset" onchange="onDriverPresetChange()" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-slate-50 font-bold text-slate-800 text-xs">
+                                    <option value="">-- اختر ناقلاً معتمداً أو عدّل يدوياً --</option>
+                                    <option value="أ ب د 1234|سعد الشمري|0559988771">سعد الشمري — شاحنة مبردة (أ ب د 1234)</option>
+                                    <option value="ح ل ق 9876|خالد المطيري|0556677889">خالد المطيري — شاحنة مبردة (ح ل ق 9876)</option>
+                                    <option value="ص ع ط 5511|سلمان الحربي|0501144778">سلمان الحربي — شاحنة مبردة (ص ع ط 5511)</option>
+                                    <option value="س ن م 7720|فهد الدوسري|0543322110">فهد الدوسري — شاحنة مبردة (س ن م 7720)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-bold text-slate-500 mb-1">لوحة الشاحنة</label>
+                                <input type="text" id="man_edit_plate" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg font-mono text-xs bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-bold text-slate-500 mb-1">اسم السائق</label>
+                                <input type="text" id="man_edit_driver" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-slate-50">
+                            </div>
+                            <div>
+                                <label class="block text-[10.5px] font-bold text-slate-500 mb-1">جوال السائق</label>
+                                <input type="text" id="man_edit_phone" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg font-mono text-xs bg-slate-50">
+                            </div>
+                            <div class="flex items-end">
+                                <button type="button" onclick="saveManifestCarrier(false)" class="w-full py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-black text-xs transition">
+                                    حفظ البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- الختم الرقمي والتوقيع -->
@@ -544,14 +581,18 @@
                         <div class="font-bold text-slate-800">اعتماد مدير خط التعبئة بالمزرعة</div>
                         <div class="text-[11px] text-slate-500">تم التحقق من سلامة الأختام والعبوات ورص البالتات</div>
                     </div>
-                    <canvas id="man-qr-canvas" class="w-16 h-16 rounded border border-slate-200"></canvas>
+                    <div id="man-qr-canvas" class="w-16 h-16 rounded border border-slate-200 bg-white p-1 flex items-center justify-center overflow-hidden"></div>
                 </div>
 
             </div>
 
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3 no-print">
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5 no-print">
                 <button onclick="closeManifestModal()" class="px-4 py-2 border border-slate-300 rounded-xl font-bold text-slate-700 hover:bg-slate-100 transition text-xs">
                     إغلاق
+                </button>
+                <button onclick="saveManifestCarrier(true)" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl font-black transition text-xs flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="truck" class="w-4 h-4"></i>
+                    <span>اعتماد وتفويج الشاحنة الآن</span>
                 </button>
                 <button onclick="window.print()" class="px-5 py-2 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl font-black transition text-xs flex items-center gap-2 shadow-sm">
                     <i data-lucide="printer" class="w-4 h-4 text-naamaGold-400"></i>
@@ -1027,13 +1068,23 @@
             document.getElementById('lbl-market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'غير محدد (مفتوح لجميع الأسواق)';
             document.getElementById('lbl-buyer').innerText = (lot.auction && (lot.auction.highest_bidder_org || lot.auction.highest_bidder_name)) || 'شركة التميمي للأسواق';
 
-            // توليد الـ QR code للملصق
-            const qrCanvas = document.getElementById('lbl-qr-canvas');
-            if (qrCanvas && window.QRCode) {
-                const qrData = `https://naama.mewa.gov.sa/verify/pkg?lot=${lot.lot_id}&cert=${a.certificate_no || 'NA'}&grade=${encodeURIComponent(a.quality_grade || 'ممتازة')}`;
-                QRCode.toCanvas(qrCanvas, qrData, { width: 80, margin: 1 }, function (error) {
-                    if (error) console.error(error);
-                });
+            // توليد الـ QR code للملصق بأمان
+            const qrEl = document.getElementById('lbl-qr-canvas');
+            if (qrEl && window.QRCode) {
+                try {
+                    qrEl.innerHTML = '';
+                    const qrData = `https://naama.mewa.gov.sa/verify/pkg?lot=${lot.lot_id}&cert=${a.certificate_no || 'NA'}&grade=${encodeURIComponent(a.quality_grade || 'ممتازة')}`;
+                    new QRCode(qrEl, {
+                        text: qrData,
+                        width: 72,
+                        height: 72,
+                        colorDark: "#00542c",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } catch (err) {
+                    console.warn('Label QR render warning:', err);
+                }
             }
 
             document.getElementById('label-modal').classList.remove('hidden');
@@ -1050,6 +1101,11 @@
             const p = lot.packaging || {};
             const a = lot.assaying || {};
 
+            const plate = p.truck_plate && p.truck_plate !== '---' ? p.truck_plate : 'أ ب د 1234';
+            const driver = p.driver_name && p.driver_name !== '---' ? p.driver_name : 'سعد الشمري';
+            const phone = p.driver_phone && p.driver_phone !== '---' ? p.driver_phone : '0559988771';
+
+            document.getElementById('man_lot_id_hidden').value = lot.lot_id;
             document.getElementById('man_pass_no').innerText = `DSP-2026-${lot.lot_id.slice(-4)}`;
             document.getElementById('man_lot_id').innerText = lot.lot_id;
             document.getElementById('man_commodity').innerText = lot.commodity;
@@ -1060,21 +1116,90 @@
 
             document.getElementById('man_chamber_temp').innerText = `${p.precooling_temp || 8.5}°C`;
             document.getElementById('man_pulp_temp').innerText = `${p.pulp_temp || 9.0}°C`;
-            document.getElementById('man_truck_plate').innerText = p.truck_plate || 'أ ب د 1234';
-            document.getElementById('man_driver_name').innerText = p.driver_name || 'سعد الشمري';
-            document.getElementById('man_driver_phone').innerText = p.driver_phone || '0559988771';
+            document.getElementById('man_truck_plate').innerText = plate;
+            document.getElementById('man_driver_name').innerText = driver;
+            document.getElementById('man_driver_phone').innerText = phone;
             document.getElementById('man_sensor_id').innerText = p.iot_sensor_id || 'IOT-COLD-991';
 
-            // توليد الـ QR code للإذن
-            const qrCanvas = document.getElementById('man-qr-canvas');
-            if (qrCanvas && window.QRCode) {
-                const qrData = `https://naama.mewa.gov.sa/verify/dispatch?pass=DSP-2026-${lot.lot_id.slice(-4)}&lot=${lot.lot_id}&truck=${encodeURIComponent(p.truck_plate || '1234')}`;
-                QRCode.toCanvas(qrCanvas, qrData, { width: 64, margin: 1 }, function (error) {
-                    if (error) console.error(error);
-                });
+            document.getElementById('man_edit_plate').value = plate;
+            document.getElementById('man_edit_driver').value = driver;
+            document.getElementById('man_edit_phone').value = phone;
+            document.getElementById('man_carrier_preset').value = '';
+
+            // توليد الـ QR code للإذن بأمان
+            const qrEl = document.getElementById('man-qr-canvas');
+            if (qrEl && window.QRCode) {
+                try {
+                    qrEl.innerHTML = '';
+                    const qrData = `https://naama.mewa.gov.sa/verify/dispatch?pass=DSP-2026-${lot.lot_id.slice(-4)}&lot=${lot.lot_id}&truck=${encodeURIComponent(plate)}`;
+                    new QRCode(qrEl, {
+                        text: qrData,
+                        width: 56,
+                        height: 56,
+                        colorDark: "#00542c",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.M
+                    });
+                } catch (err) {
+                    console.warn('Manifest QR render warning:', err);
+                }
             }
 
             document.getElementById('manifest-modal').classList.remove('hidden');
+            initIcons();
+        }
+
+        function onDriverPresetChange() {
+            const val = document.getElementById('man_carrier_preset').value;
+            if (!val) return;
+            const [plate, driver, phone] = val.split('|');
+            document.getElementById('man_edit_plate').value = plate || '';
+            document.getElementById('man_edit_driver').value = driver || '';
+            document.getElementById('man_edit_phone').value = phone || '';
+        }
+
+        function saveManifestCarrier(dispatchNow) {
+            const lotId = document.getElementById('man_lot_id_hidden').value;
+            const plate = document.getElementById('man_edit_plate').value.trim();
+            const driver = document.getElementById('man_edit_driver').value.trim();
+            const phone = document.getElementById('man_edit_phone').value.trim();
+
+            if (!plate || !driver) {
+                alert('يرجى إدخال رقم لوحة الشاحنة واسم السائق.');
+                return;
+            }
+
+            if (window.FutureStaticStore) {
+                const lot = window.FutureStaticStore.data.lots.find(l => l.lot_id === lotId);
+                if (lot) {
+                    lot.packaging = lot.packaging || {};
+                    lot.packaging.truck_plate = plate;
+                    lot.packaging.driver_name = driver;
+                    lot.packaging.driver_phone = phone;
+                    if (dispatchNow) {
+                        lot.packaging.status = 'dispatched';
+                        lot.status = 'in_transit';
+                    }
+                    if (lot.coldchain) {
+                        lot.coldchain.truck_plate = plate;
+                        lot.coldchain.driver_name = driver;
+                        lot.coldchain.driver_phone = phone;
+                    }
+                    window.FutureStaticStore.save();
+                }
+            }
+
+            document.getElementById('man_truck_plate').innerText = plate;
+            document.getElementById('man_driver_name').innerText = driver;
+            document.getElementById('man_driver_phone').innerText = phone;
+
+            loadPackagingLots();
+            if (dispatchNow) {
+                alert(`تم حفظ بيانات السائق (${driver} - ${plate}) وتفويج وانطلاق الشاحنة بنجاح!`);
+                closeManifestModal();
+            } else {
+                alert(`تم تحديث بيانات السائق (${driver}) والشاحنة (${plate}) على إذن التحميل.`);
+            }
         }
 
         function closeManifestModal() {
