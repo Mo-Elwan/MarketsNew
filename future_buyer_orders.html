@@ -466,10 +466,8 @@
 
         function loadBuyerOrders() {
             if (window.FutureStaticStore) {
-                if (typeof window.FutureStaticStore.reload === 'function') {
-                    window.FutureStaticStore.reload();
-                } else {
-                    window.FutureStaticStore.data = window.FutureStaticStore.load();
+                if (typeof window.FutureStaticStore.load === 'function') {
+                    window.FutureStaticStore.load();
                 }
                 allOrders = window.FutureStaticStore.getBuyerOrders();
                 updateStats();

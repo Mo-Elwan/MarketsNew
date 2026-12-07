@@ -697,6 +697,7 @@
             } catch (e) {
                 this.data = JSON.parse(JSON.stringify(DEFAULT_SEED_DATA));
             }
+            return this.data;
         }
 
         save() {
