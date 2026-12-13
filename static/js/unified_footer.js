@@ -112,23 +112,9 @@
                         </div>
                     </div>
 
-                    <!-- اليسار: شعار نماء + شعار عام الذكاء الاصطناعي -->
-                    <div class="flex items-center justify-center gap-4 shrink-0">
+                    <!-- اليسار: شعار نماء -->
+                    <div class="flex items-center justify-center shrink-0">
                         <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-11 sm:h-12 w-auto object-contain">
-                        <div class="h-9 w-px bg-slate-200"></div>
-                        <svg class="h-11 sm:h-12 w-auto" viewBox="0 0 185 52" aria-label="عام الذكاء الاصطناعي">
-                            <!-- Palm / AI icon -->
-                            <g transform="translate(142, 4)">
-                                <path d="M18 14 L18 32" stroke="#10b981" stroke-width="2.6" stroke-linecap="round"/>
-                                <path d="M18 14 C12 8, 6 10, 4 14 M18 14 C24 8, 30 10, 32 14 M18 14 C13 4, 18 2, 18 2 C18 2, 23 4, 18 14" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
-                                <text x="18" y="43" text-anchor="middle" fill="#0f766e" font-family="sans-serif" font-weight="900" font-size="11">Ai</text>
-                            </g>
-                            <!-- Arabic calligraphy text -->
-                            <text x="134" y="20" text-anchor="end" fill="#0f2942" font-family="Tajawal, sans-serif" font-weight="900" font-size="15">عـــام</text>
-                            <text x="134" y="34" text-anchor="end" fill="#0f2942" font-family="Tajawal, sans-serif" font-weight="900" font-size="12">الـذكـــــاء</text>
-                            <text x="134" y="46" text-anchor="end" fill="#0f2942" font-family="Tajawal, sans-serif" font-weight="900" font-size="11">الاصطناعي</text>
-                            <text x="8" y="47" fill="#0f766e" font-family="sans-serif" font-weight="800" font-size="5.2" letter-spacing="0.4">THE YEAR OF ARTIFICIAL INTELLIGENCE 2026</text>
-                        </svg>
                     </div>
 
                 </div>
