@@ -59,19 +59,20 @@ html, body {
 .naama-main-nav {
     background-color: var(--naama-surface);
     border-bottom: 1px solid var(--naama-border-light);
-    min-height: 74px;
+    min-height: 68px;
+    box-shadow: 0 1px 6px rgba(16, 24, 40, 0.04);
 }
 
 .naama-nav-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 70px;
-    padding: 0 13px;
+    height: 68px;
+    padding: 0 14px;
     font-size: 13.5px;
-    font-weight: 600;
-    color: var(--naama-text);
-    transition: all 0.2s ease;
+    font-weight: 500;
+    color: #384250;
+    transition: color 0.18s ease, background-color 0.18s ease;
     position: relative;
     white-space: nowrap;
 }
@@ -81,13 +82,24 @@ html, body {
 
 .naama-nav-link:hover {
     color: var(--naama-primary);
-    background-color: var(--naama-mint);
+    background-color: #f6fdf8;
 }
 
 .naama-nav-link.is-active {
-    background-color: var(--naama-primary) !important;
-    color: #ffffff !important;
+    color: var(--naama-primary) !important;
+    background-color: #f3fcf6 !important;
     font-weight: 700;
+}
+
+.naama-nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--naama-primary);
+    border-radius: 3px 3px 0 0;
 }
 
 /* Official Naama Mint Page Header (.page-header) */

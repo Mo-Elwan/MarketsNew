@@ -233,14 +233,38 @@
         function renderHeaderWalletPill() {
             const path = (window.location.pathname || '').toLowerCase();
             if (path.includes('future_wallet')) return;
-            const header = document.querySelector('header');
-            if (!header) return;
-            const headerContainer = header.querySelector('div');
-            if (!headerContainer) return;
 
             const role = detectWalletRoleForPage();
             const w = window.WalletStore.getWallet(role);
             const formattedBal = w.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            // If official Naama NDS shell wallet pill is present, sync it directly instead of injecting a duplicate pill
+            const naamaPill = document.getElementById('naama-shell-wallet-pill');
+            if (naamaPill) {
+                const legacyDup = document.getElementById('global-header-wallet-pill');
+                if (legacyDup) legacyDup.remove();
+                naamaPill.href = `future_wallet.html?role=${role}`;
+                naamaPill.title = w.is_low_balance
+                    ? 'تنبيه: رصيد المحفظة أقل من 1,000 ريال — انقر للشحن الآن'
+                    : 'عرض محفظة العميل وشحن الرصيد';
+                const balEl = document.getElementById('naama-shell-wallet-bal');
+                if (balEl) balEl.textContent = `${formattedBal} ر.س`;
+                if (w.is_low_balance) {
+                    naamaPill.style.backgroundColor = '#fff1f2';
+                    naamaPill.style.borderColor = '#fda4af';
+                    naamaPill.style.color = '#9f1239';
+                } else {
+                    naamaPill.style.backgroundColor = '#f3fcf6';
+                    naamaPill.style.borderColor = '#b8eacb';
+                    naamaPill.style.color = '#0d5937';
+                }
+                return;
+            }
+
+            const header = document.querySelector('header');
+            if (!header) return;
+            const headerContainer = header.querySelector('div');
+            if (!headerContainer) return;
 
             let pill = document.getElementById('global-header-wallet-pill');
             if (!pill) {
