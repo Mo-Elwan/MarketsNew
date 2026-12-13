@@ -117,92 +117,16 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
 
-        <!-- تابات التنقل الموحدة بين المستفيدين الثلاثة -->
-        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth no-print">
-            <button onclick="setAuctionRole('farmer')" id="tab-farmer-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
-                <i data-lucide="sprout" class="w-4 h-4 text-naamaGold-300"></i>
-                <span>المزارع والمنتج الزراعي</span>
-            </button>
-                        <!-- تاب مركز الخدمة المعتمد (الوسيط اللوجستي) -->
-            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-mewa-50/70 border border-transparent">
-                <i data-lucide="building-2" class="w-4 h-4 text-mewa-700"></i>
-                <span>مركز الخدمة المعتمد</span>
-            </a>
-
-<button onclick="setAuctionRole('buyer')" id="tab-buyer-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
-                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-600"></i>
-                <span>المشتري والتاجر</span>
-            </button>
-            <a href="future_oversight.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
-                <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
-                <span>إدارة السوق والرقابة</span>
-            </a>
-            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 border border-transparent mr-auto">
-                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                <span>لوحة المنظومة الشاملة</span>
-            </a>
-        </div>
-
-        <!-- أزرار التنقل الفرعية للمزارع (تظهر عند منظور المزارع) -->
-        <div id="farmer-sub-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
-            <a href="future_farmer_lots.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="package-plus" class="w-4 h-4 text-slate-400"></i>
-                <span>1. طلب فحص في الموقع وسداد الرسوم</span>
-            </a>
-            <a href="future_farmer_certificates.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="microscope" class="w-4 h-4 text-slate-400"></i>
-                <span>2. شهادة الفحص والجودة</span>
-            </a>
-            <div class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 font-black flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-amber-500"></i>
-                <span>3. عروض المزايدين والترسية (نشطة للمزارع)</span>
-                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <!-- ==================== عنوان الصفحة الرئيسي ==================== -->
+        <div class="pb-4 border-b border-[#e5e7eb] flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div class="space-y-1">
+                <h1 id="auction-page-title" class="text-2xl sm:text-3xl font-black text-[#161616] tracking-tight">قاعة المزاد الوطني الموحد</h1>
+                <p id="auction-page-subtitle" class="text-xs sm:text-sm text-[#4b5563] font-medium">متابعة جلسات المزاد المباشرة، استعراض عروض المزايدين، وإتمام الترسية عبر حساب الضمان البنكي (Escrow).</p>
             </div>
-            <a href="future_farmer_packaging.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="boxes" class="w-4 h-4 text-emerald-600"></i>
-                <span>4. تجهيز وتعبئة الشحنات</span>
+            <a href="future_portal.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[6px] bg-white hover:bg-slate-50 border border-[#d2d6db] text-[#384250] hover:text-[#1b8354] font-semibold text-xs transition shrink-0 self-start sm:self-auto">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>العودة</span>
             </a>
-            <a href="future_farmer_reports.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-mewa-700"></i>
-                <span>5. التقارير والإحصائيات</span>
-            </a>
-        </div>
-
-        <!-- أزرار التنقل الفرعية للمشتري (تظهر عند منظور المشتري) -->
-        <div id="buyer-sub-nav" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
-            <div class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 font-black flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="gavel" class="w-4 h-4 text-emerald-700"></i>
-                <span>1. قاعة المزاد الوطني الموحد (النشطة)</span>
-                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-            </div>
-            <a href="future_buyer_orders.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="receipt" class="w-4 h-4 text-amber-500"></i>
-                <span>2. مزايداتي وفواتيري وتتبع الطلبات</span>
-            </a>
-        </div>
-
-        <!-- شريط محوّل منظور المستفيد (المزارع مقابل المشتري) -->
-        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 naama-card no-print">
-            <div class="flex items-center gap-2.5 flex-wrap">
-                <span class="text-xs font-black text-slate-700 flex items-center gap-1.5">
-                    <i data-lucide="user-cog" class="w-4 h-4 text-mewa-700"></i>
-                    <span>منظور المستخدم الحالي:</span>
-                </span>
-                <div class="inline-flex flex-wrap p-1 bg-slate-100 rounded-xl gap-1 border border-slate-200">
-                    <button onclick="setAuctionRole('farmer')" id="role-btn-farmer" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs">
-                        <i data-lucide="sprout" class="w-3.5 h-3.5 text-naamaGold-300"></i>
-                        <span>المزارع (صاحب المحصول)</span>
-                    </button>
-                    <button onclick="setAuctionRole('buyer')" id="role-btn-buyer" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800">
-                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-slate-500"></i>
-                        <span>المشتري والتاجر (مقدم المزايدة)</span>
-                    </button>
-                </div>
-            </div>
-            <div id="role-hint-badge" class="text-xs font-bold px-3 py-1.5 rounded-xl border flex items-center gap-1.5 bg-emerald-50 text-emerald-900 border-emerald-200">
-                <i data-lucide="info" class="w-3.5 h-3.5 text-emerald-700"></i>
-                <span id="role-hint-text">منظور المزارع: لا يظهر زر تقديم مزايدة، بل تظهر قائمة المزايدين مرتبة بالأسعار لاختيار العرض والترسية.</span>
-            </div>
         </div>
 
         <!-- بطاقة حماية حساب الضمان بهوية نما -->
@@ -587,6 +511,21 @@
                 if (buyerSubNav) buyerSubNav.classList.remove('hidden');
 
                 if (hintText) hintText.innerText = 'منظور المشتري والتاجر: يظهر زر تقديم مزايدة للمنافسة، ولا تظهر خيارات الترسية المخصصة للمزارع أو مركز الخدمة.';
+            }
+
+            const pageTitleEl = document.getElementById('auction-page-title');
+            const pageSubEl = document.getElementById('auction-page-subtitle');
+            if (pageTitleEl && pageSubEl) {
+                if (role === 'broker') {
+                    pageTitleEl.innerText = 'إدارة العروض والترسية (بالوكالة — مركز الخدمة)';
+                    pageSubEl.innerText = 'متابعة المزايدات على الدفعات المفوضة لمركز الخدمة وترسية أفضل عرض سعري نيابة عن المزارع.';
+                } else if (role === 'farmer') {
+                    pageTitleEl.innerText = 'عروض المزايدين والترسية';
+                    pageSubEl.innerText = 'استعراض عروض التجار المرتبة بالأسعار على دفعاتك المباشرة، مع متابعة شفافة للدفعات المفوضة لمراكز الخدمة.';
+                } else {
+                    pageTitleEl.innerText = 'قاعة المزاد الوطني الموحد';
+                    pageSubEl.innerText = 'تصفح الدفعات المفحوصة مخبرياً وتقديم المزايدات الفورية مع ضمان السداد عبر حساب الضمان (Escrow).';
+                }
             }
 
             applyAuctionFilters();
