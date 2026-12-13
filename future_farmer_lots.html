@@ -129,55 +129,7 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
 
-        <!-- تابات التنقل الموحدة بين المستفيدين الثلاثة -->
-        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth">
-            <a href="future_farmer_lots.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
-                <i data-lucide="sprout" class="w-4 h-4 text-naamaGold-300"></i>
-                <span>المزارع والمنتج الزراعي (نشط)</span>
-            </a>
-                        <!-- تاب مركز الخدمة المعتمد (الوسيط اللوجستي) -->
-            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-mewa-50/70 border border-transparent">
-                <i data-lucide="building-2" class="w-4 h-4 text-mewa-700"></i>
-                <span>مركز الخدمة المعتمد</span>
-            </a>
-
-<a href="future_auction.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
-                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-600"></i>
-                <span>المشتري والتاجر</span>
-            </a>
-            <a href="future_oversight.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
-                <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
-                <span>إدارة السوق والرقابة</span>
-            </a>
-            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 border border-transparent mr-auto">
-                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                <span>لوحة المنظومة الشاملة</span>
-            </a>
-        </div>
-
-        <!-- أزرار التنقل الفرعية للمزارع -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
-            <div class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 font-black flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="package-plus" class="w-4 h-4 text-emerald-700"></i>
-                <span>1. طلب فحص في الموقع وسداد الرسوم (النشطة)</span>
-            </div>
-            <a href="future_farmer_certificates.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="microscope" class="w-4 h-4 text-slate-400"></i>
-                <span>2. شهادة الفحص والجودة (عرض فقط)</span>
-            </a>
-            <a href="future_auction.html?role=farmer" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-amber-500"></i>
-                <span>3. عروض المزايدين والترسية</span>
-            </a>
-            <a href="future_farmer_packaging.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="boxes" class="w-4 h-4 text-emerald-600"></i>
-                <span>4. تجهيز وتعبئة الشحنات</span>
-            </a>
-            <a href="future_farmer_reports.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-mewa-700"></i>
-                <span>5. التقارير والإحصائيات</span>
-            </a>
-        </div>
+        <!-- ==================== نموذج طلب الفحص في الموقع ==================== -->
 
 
         <form id="submission-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
@@ -525,29 +477,18 @@
                     </label>
                 </div>
 
-                <!-- زر تنفيذ السداد وحالة الإيصال -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <div id="payment-status-box" class="flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-xl">
-                        <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                        <span>لم يتم سداد رسوم الفحص بعد — يرجى إتمام السداد قبل إرسال طلب الفحص</span>
-                    </div>
-                    <button type="button" id="pay-fee-btn" onclick="payInspectionFee()" class="bg-naamaGold-500 hover:bg-naamaGold-600 text-mewa-900 font-black py-2.5 px-5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-xs shrink-0">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                        <span>سداد رسوم الفحص (150 ر.س)</span>
+                <!-- شريط الإجراءات الموحد: العودة + سداد رسوم الفحص وإرسال الطلب في زر واحد -->
+                <div class="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                    <a href="future_portal.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 hover:text-mewa-800 font-bold text-xs transition w-full sm:w-auto">
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span>العودة</span>
+                    </a>
+
+                    <button type="submit" id="submit-inspection-btn" class="bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-3 px-7 rounded-xl shadow-md flex items-center justify-center gap-2 transition text-xs w-full sm:w-auto">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-300"></i>
+                        <span>سداد رسوم الفحص (150 ر.س) وإرسال الطلب</span>
                     </button>
                 </div>
-            </div>
-
-            <!-- زر طلب فحص في الموقع -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-5 bg-white rounded-2xl border border-slate-200">
-                <div class="text-xs text-slate-500 space-y-0.5">
-                    <p class="font-bold text-slate-800">جاهز لتقديم طلب الفحص الميداني؟</p>
-                    <p>بعد سداد الرسوم، يقوم الموظف المختص بزيارة الموقع واختبار العينات وإصدار الشهادة، وبعد صدور الشهادة يمكنك عرض المنتجات في المزاد.</p>
-                </div>
-                <button type="submit" id="submit-inspection-btn" class="bg-mewa-600 hover:bg-mewa-700 text-white font-bold py-3.5 px-8 rounded-xl shadow-md flex items-center justify-center gap-2 transition text-xs shrink-0 w-full sm:w-auto">
-                    <i data-lucide="clipboard-check" class="w-4 h-4 text-naamaGold-400"></i>
-                    <span>طلب فحص في الموقع</span>
-                </button>
             </div>
 
         </form>
@@ -1313,12 +1254,7 @@
         async function handleFormSubmit(e) {
             e.preventDefault();
 
-            if (!inspectionFeePaid) {
-                showToast("يرجى سداد رسوم الفحص الميداني (150 ر.س) أولاً قبل إرسال طلب الفحص في الموقع", true);
-                document.getElementById('inspection-payment-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return;
-            }
-
+            const submitBtn = document.getElementById('submit-inspection-btn');
             const applicantType = document.querySelector('input[name="applicant_type"]:checked').value;
             const docNumber = document.getElementById('doc-number-input').value.trim();
             const region = document.getElementById('region-select').value;
@@ -1394,6 +1330,32 @@
             if (items.length === 0) {
                 showToast("يرجى اختيار وتحديد صنف واحد على الأقل", true);
                 return;
+            }
+
+            // سداد رسوم الفحص (150 ر.س) تلقائياً ضمن خطوة إرسال الطلب
+            if (!inspectionFeePaid) {
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span><span>جاري سداد الرسوم وإرسال الطلب...</span>`;
+                }
+                if (paymentMethod === 'محفظة العميل' && window.WalletStore) {
+                    try {
+                        const res = window.WalletStore.debit('seller', 150.0, 'سداد رسوم الفحص الميداني في الموقع');
+                        inspectionPaymentRef = res.transaction.tx_id;
+                        refreshSellerWalletUI();
+                    } catch (err) {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-300"></i><span>سداد رسوم الفحص (150 ر.س) وإرسال الطلب</span>`;
+                            if (window.lucide) lucide.createIcons();
+                        }
+                        showToast(err.message, true);
+                        return;
+                    }
+                } else {
+                    inspectionPaymentRef = 'PAY-2026-' + Math.floor(1000 + Math.random() * 9000);
+                }
+                inspectionFeePaid = true;
             }
 
             const now = new Date();
