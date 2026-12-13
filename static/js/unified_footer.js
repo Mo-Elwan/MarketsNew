@@ -34,77 +34,40 @@
 
     function buildFooterHTML() {
         return `
-        <footer id="naama-unified-footer" class="mt-12 no-print text-[#384250]" dir="rtl" style="font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; background-color: #f3f4f6;">
-            <!-- شريط تقييم الصفحة المعتمد في منصة نما (Pre-Footer Feedback Bar) -->
-            <div class="naama-pre-footer bg-white border-y border-[#b8eacb]">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="text-sm font-semibold text-[#161616]">هل كانت الصفحة مفيدة؟</span>
-                        <button type="button" onclick="UnifiedFooter.voteHelpful(true)" class="px-4 py-1.5 rounded-[4px] bg-[#1b8354] hover:bg-[#176f47] text-white text-xs font-semibold transition">نعم</button>
-                        <button type="button" onclick="UnifiedFooter.voteHelpful(false)" class="px-4 py-1.5 rounded-[4px] bg-[#1b8354] hover:bg-[#176f47] text-white text-xs font-semibold transition">لا</button>
-                    </div>
-                    <span id="naama-feedback-msg" class="text-xs font-medium text-[#6c737f]">98% من المستخدمين وجدوا هذه الصفحة مفيدة</span>
-                </div>
-            </div>
+        <footer id="naama-unified-footer" class="mt-12 no-print text-[#384250] border-t border-[#d2d6db]" dir="rtl" style="font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; background-color: #f3f4f6;">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-6 space-y-7">
-                
-                <!-- شبكة الروابط الرباعية المعتمدة في منصة نما (4 Columns) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pb-6 border-b border-[#d2d6db]">
-                    <!-- عمود 1: روابط تهمك -->
-                    <div class="space-y-3">
-                        <h4 class="text-sm font-bold text-[#161616] pb-2 border-b border-[#d2d6db]">روابط تهمك</h4>
-                        <ul class="space-y-2 text-xs font-medium text-[#384250]">
-                            <li><a href="future_portal.html" class="hover:text-[#1b8354] transition">دليل خدمات السوق الزراعي الرقمي</a></li>
-                            <li><a href="future_oversight_reports.html" class="hover:text-[#1b8354] transition">المؤشرات الوطنية والتقارير</a></li>
-                            <li><a href="future_wallet.html" class="hover:text-[#1b8354] transition">المحفظة وحساب الضمان (Escrow)</a></li>
-                            <li><a href="future_infographic.html" class="hover:text-[#1b8354] transition">الإنفوجرافيك التنفيذي</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- عمود 2: أبرز خدمات المزارعين -->
-                    <div class="space-y-3">
-                        <h4 class="text-sm font-bold text-[#161616] pb-2 border-b border-[#d2d6db]">أبرز خدمات المزارعين والمراكز</h4>
-                        <ul class="space-y-2 text-xs font-medium text-[#384250]">
-                            <li><a href="future_farmer_lots.html" class="hover:text-[#1b8354] transition">طلب فحص ميداني وسداد الرسوم</a></li>
-                            <li><a href="future_farmer_certificates.html" class="hover:text-[#1b8354] transition">شهادات الفحص وجودة سعودي جاب</a></li>
-                            <li><a href="future_farmer_packaging.html" class="hover:text-[#1b8354] transition">التعبئة وملصقات QR والتفويج</a></li>
-                            <li><a href="future_broker_reports.html" class="hover:text-[#1b8354] transition">لوحة الأداء وإدارة النزاعات للمركز</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- عمود 3: أبرز خدمات الأعمال والتجار -->
-                    <div class="space-y-3">
-                        <h4 class="text-sm font-bold text-[#161616] pb-2 border-b border-[#d2d6db]">أبرز خدمات الأعمال والتجار</h4>
-                        <ul class="space-y-2 text-xs font-medium text-[#384250]">
-                            <li><a href="future_auction.html?role=buyer" class="hover:text-[#1b8354] transition">قاعة المزاد الوطني الموحد (B2B)</a></li>
-                            <li><a href="future_buyer_orders.html" class="hover:text-[#1b8354] transition">مزايداتي وفواتيري وتتبع التبريد</a></li>
-                            <li><a href="future_buyer_reports.html" class="hover:text-[#1b8354] transition">المعاملات المالية والنزاعات للتاجر</a></li>
-                            <li><a href="store.html" class="hover:text-[#1b8354] transition">مسار الشراء المباشر (B2C)</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- عمود 4: تطبيق نظام المزادات الوطنية ومتاجر التطبيقات -->
-                    <div class="space-y-3">
-                        <h4 class="text-sm font-bold text-[#161616] pb-2 border-b border-[#d2d6db]">تطبيق نظام المزادات الوطنية</h4>
-                        <p class="text-[11.5px] text-[#384250] leading-relaxed">
-                            متابعة المزادات الحية، تصفح خريطة المزارع والمسافات، تقديم المزايدات الفورية، والسداد عبر المحفظة الإلكترونية من جوالك.
-                        </p>
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <a href="future_mobile_app.html" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#f3fcf6] border border-[#d2d6db] hover:border-[#1b8354] rounded-[4px] px-2.5 py-1.5 transition text-[11px] font-bold text-[#161616]">
-                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1.1z"/><path fill="#34A853" d="M15.7 15.1l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/><path fill="#FBBC05" d="M15.8 15l-3.1-3.1-9.1 9.1c.3.4.9.4 1.6 0l10.6-6z"/><path fill="#EA4335" d="M15.8 9L5.2 3c-.7-.4-1.3-.4-1.6 0l9.1 9.1L15.8 9z"/></svg>
-                                <span>Google Play</span>
-                            </a>
-                            <a href="future_mobile_app.html" class="inline-flex items-center gap-1.5 bg-white hover:bg-[#f3fcf6] border border-[#d2d6db] hover:border-[#1b8354] rounded-[4px] px-2.5 py-1.5 transition text-[11px] font-bold text-[#161616]">
-                                <svg class="w-3.5 h-3.5 shrink-0 text-[#161616]" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-                                <span>App Store</span>
-                            </a>
+                <!-- قسم تطبيق الجوال الموحد (بتصميم أنيق ومتوازن على كامل العرض) -->
+                <div class="bg-white border border-[#d3f0d6] rounded-2xl px-5 sm:px-7 py-5 flex flex-col md:flex-row items-center justify-between gap-5 shadow-[0_2px_10px_rgba(27,131,84,0.05)]">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-right">
+                        <div class="w-12 h-12 rounded-xl bg-[#f3fcf6] border border-[#b8eacb] text-[#1b8354] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
                         </div>
+                        <div class="space-y-1">
+                            <h4 class="text-sm sm:text-base font-bold text-[#161616]">تطبيق نظام المزادات الوطنية</h4>
+                            <p class="text-xs sm:text-[13px] text-[#384250] leading-relaxed max-w-2xl">
+                                متابعة المزادات الحية، تصفح خريطة المزارع والمسافات، تقديم المزايدات الفورية، والسداد عبر المحفظة الإلكترونية من جوالك.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                        <a href="future_mobile_app.html" class="inline-flex items-center gap-2 bg-[#f9fafb] hover:bg-[#f3fcf6] border border-[#d2d6db] hover:border-[#1b8354] rounded-lg px-4 py-2.5 transition text-xs font-bold text-[#161616] shadow-2xs">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1.1z"/><path fill="#34A853" d="M15.7 15.1l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/><path fill="#FBBC05" d="M15.8 15l-3.1-3.1-9.1 9.1c.3.4.9.4 1.6 0l10.6-6z"/><path fill="#EA4335" d="M15.8 9L5.2 3c-.7-.4-1.3-.4-1.6 0l9.1 9.1L15.8 9z"/></svg>
+                            <span>Google Play</span>
+                        </a>
+                        <a href="future_mobile_app.html" class="inline-flex items-center gap-2 bg-[#f9fafb] hover:bg-[#f3fcf6] border border-[#d2d6db] hover:border-[#1b8354] rounded-lg px-4 py-2.5 transition text-xs font-bold text-[#161616] shadow-2xs">
+                            <svg class="w-4 h-4 shrink-0 text-[#161616]" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+                            <span>App Store</span>
+                        </a>
                     </div>
                 </div>
 
                 <!-- الصف الرئيسي السفلي: الروابط وحقوق النشر (يمين) + الجوائز (وسط) + الشعارات (يسار) -->
-                <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6 pt-1">
                     
                     <!-- اليمين: الروابط الرسمية وحقوق النشر -->
                     <div class="space-y-2.5 text-center lg:text-right">
