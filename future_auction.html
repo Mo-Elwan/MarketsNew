@@ -122,7 +122,13 @@
                 <i data-lucide="sprout" class="w-4 h-4 text-naamaGold-300"></i>
                 <span>المزارع والمنتج الزراعي</span>
             </button>
-            <button onclick="setAuctionRole('buyer')" id="tab-buyer-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                        <!-- تاب مركز الخدمة المعتمد (الوسيط اللوجستي) -->
+            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-purple-800 hover:bg-purple-50/70 border border-transparent">
+                <i data-lucide="building-2" class="w-4 h-4 text-purple-600"></i>
+                <span>مركز الخدمة المعتمد</span>
+            </a>
+
+<button onclick="setAuctionRole('buyer')" id="tab-buyer-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
                 <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-600"></i>
                 <span>المشتري والتاجر والتموين</span>
             </button>
@@ -185,10 +191,6 @@
                     <button onclick="setAuctionRole('farmer')" id="role-btn-farmer" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs">
                         <i data-lucide="sprout" class="w-3.5 h-3.5 text-naamaGold-300"></i>
                         <span>المزارع (صاحب المحصول)</span>
-                    </button>
-                    <button onclick="setAuctionRole('broker')" id="role-btn-broker" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800">
-                        <i data-lucide="building-2" class="w-3.5 h-3.5 text-purple-600"></i>
-                        <span>مركز الخدمة المعتمد (وسيط)</span>
                     </button>
                     <button onclick="setAuctionRole('buyer')" id="role-btn-buyer" class="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800">
                         <i data-lucide="shopping-cart" class="w-3.5 h-3.5 text-slate-500"></i>
@@ -548,22 +550,27 @@
             const brokerBtn = document.getElementById('role-btn-broker');
             const buyerBtn = document.getElementById('role-btn-buyer');
             const tabFarmerBtn = document.getElementById('tab-farmer-btn');
+            const tabBrokerBtn = document.getElementById('tab-broker-btn');
             const tabBuyerBtn = document.getElementById('tab-buyer-btn');
             const farmerSubNav = document.getElementById('farmer-sub-nav');
             const buyerSubNav = document.getElementById('buyer-sub-nav');
             const hintText = document.getElementById('role-hint-text');
 
             const activeCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-mewa-700 text-white shadow-xs';
-            const brokerActiveCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-black transition flex items-center gap-1.5 bg-purple-700 text-white shadow-xs';
             const idleCls = 'px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 hover:text-mewa-800';
 
             if (farmerBtn) farmerBtn.className = role === 'farmer' ? activeCls : idleCls;
-            if (brokerBtn) brokerBtn.className = role === 'broker' ? brokerActiveCls : idleCls;
             if (buyerBtn) buyerBtn.className = role === 'buyer' ? activeCls : idleCls;
 
+            const topIdle = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent';
+            const topActive = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
+            const topBrokerActive = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-purple-700 text-white shadow-sm border border-purple-800';
+
+            if (tabFarmerBtn) tabFarmerBtn.className = role === 'farmer' ? topActive : topIdle;
+            if (tabBrokerBtn) tabBrokerBtn.className = role === 'broker' ? topBrokerActive : topIdle;
+            if (tabBuyerBtn) tabBuyerBtn.className = role === 'buyer' ? topActive : topIdle;
+
             if (role === 'farmer' || role === 'broker') {
-                if (tabFarmerBtn) tabFarmerBtn.className = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
-                if (tabBuyerBtn) tabBuyerBtn.className = 'shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent';
                 if (farmerSubNav) farmerSubNav.classList.remove('hidden');
                 if (buyerSubNav) buyerSubNav.classList.add('hidden');
 

@@ -167,25 +167,32 @@
                     <span class="role-count bg-white/20 text-white text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-black border border-white/20">5 وظائف</span>
                 </button>
 
-                <!-- تاب 2: المشتري والتاجر والتموين -->
+                <!-- تاب 2: مركز الخدمة المعتمد (الوسيط اللوجستي) -->
+                <button onclick="switchRole('broker')" id="role-tab-broker" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                    <i data-lucide="building-2" class="w-4 h-4 text-purple-600"></i>
+                    <span>مركز الخدمة المعتمد</span>
+                    <span class="role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">4 وظائف</span>
+                </button>
+
+                <!-- تاب 3: المشتري والتاجر والتموين -->
                 <button onclick="switchRole('buyer')" id="role-tab-buyer" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
                     <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-600"></i>
                     <span>المشتري والتاجر والتموين</span>
                     <span class="role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">وظيفتان</span>
                 </button>
 
-                <!-- تاب 3: إدارة السوق والرقابة والوزارة -->
+                <!-- تاب 4: إدارة السوق والرقابة والوزارة -->
                 <button onclick="switchRole('oversight')" id="role-tab-oversight" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
                     <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
                     <span>إدارة السوق والرقابة والوزارة</span>
                     <span class="role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">5 وظائف</span>
                 </button>
 
-                <!-- تاب 4: عرض المنظومة الكاملة -->
+                <!-- تاب 5: عرض المنظومة الكاملة -->
                 <button onclick="switchRole('all')" id="role-tab-all" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 border border-transparent mr-auto">
                     <i data-lucide="layout-grid" class="w-4 h-4 text-slate-500"></i>
                     <span>عرض الكل</span>
-                    <span class="role-count bg-slate-100 text-slate-600 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">12 وظيفة</span>
+                    <span class="role-count bg-slate-100 text-slate-600 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">16 وظيفة</span>
                 </button>
             </div>
 
@@ -492,6 +499,96 @@
                     </div>
                 </div>
 
+                <!-- ==================== وظائف مركز الخدمة المعتمد (الوسيط اللوجستي) ==================== -->
+                
+                <!-- وظيفة مركز خدمة 1: الشهادات وإدراج الدفعات المفوضة في المزاد -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-purple-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-purple-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-purple-800 bg-purple-50 px-2.5 py-1 rounded-lg inline-block border border-purple-200">مهمة المركز 1: الفحص والإدراج</span>
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-100">
+                                <i data-lucide="microscope" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">1. استلام الشهادات وإدراج الدفعات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            استعراض شهادات الفحص المخبري للدفعات المفوضة لمركز الخدمة فقط وإدراجها في المزاد الوطني بالوكالة عن المزارع.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_farmer_certificates.html?role=broker" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>إدارة الشهادات والإدراج</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-purple-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مركز خدمة 2: إدارة المزاد والترسية بالوكالة -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-purple-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-purple-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-purple-800 bg-purple-50 px-2.5 py-1 rounded-lg inline-block border border-purple-200">مهمة المركز 2: المزاد والترسية</span>
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-100">
+                                <i data-lucide="gavel" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">2. إدارة العروض والترسية بالوكالة</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة مزايدات التجار على الدفعات المسندة للمركز وترسية أفضل عرض سعري وإصدار الفاتورة وأمر الضمان تلقائياً.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_auction.html?role=broker" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>دخول قاعة المزاد (بالوكالة)</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-purple-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مركز خدمة 3: التعبئة وملصقات QR وتفويج الشاحنات -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-purple-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-purple-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-purple-800 bg-purple-50 px-2.5 py-1 rounded-lg inline-block border border-purple-200">مهمة المركز 3: اللوجستيات والتفويج</span>
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-100">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">3. التعبئة وملصقات QR والتفويج</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            الفرز والتعبئة المعيارية، طباعة ملصقات الـ QR، تعيين السائق والشاحنة المبردة، وإصدار إذن التحميل والتفويج الرسمي.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_farmer_packaging.html?role=broker" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>تجهيز وتفويج الشحنات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-purple-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مركز خدمة 4: التسويات المالية وأتعاب المركز -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-purple-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-purple-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-purple-800 bg-purple-50 px-2.5 py-1 rounded-lg inline-block border border-purple-200">مهمة المركز 4: التسويات والضمان</span>
+                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center border border-purple-100">
+                                <i data-lucide="wallet" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">4. التسويات المالية وأتعاب المركز</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة حجز وإفراج مبالغ الصفقات عبر حساب الضمان (Escrow)، وتوزيع أتعاب مركز الخدمة (10%) وصافي المزارع (85%).
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_wallet.html" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>المحفظة والتسويات المالية</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-purple-200"></i>
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -520,6 +617,7 @@
         function switchRole(role) {
             const tabsConfig = [
                 { id: 'farmer', iconDefault: 'text-emerald-600' },
+                { id: 'broker', iconDefault: 'text-purple-600' },
                 { id: 'buyer', iconDefault: 'text-amber-600' },
                 { id: 'oversight', iconDefault: 'text-naamaGold-600' },
                 { id: 'all', iconDefault: 'text-slate-500' }
@@ -532,9 +630,11 @@
                     const badge = btn.querySelector('.role-count');
                     
                     if (t.id === role) {
-                        btn.className = 'role-tab-btn active shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
+                        btn.className = t.id === 'broker'
+                            ? 'role-tab-btn active shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-purple-700 text-white shadow-sm border border-purple-800'
+                            : 'role-tab-btn active shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
                         if (icon) {
-                            icon.classList.remove('text-emerald-600', 'text-amber-600', 'text-naamaGold-600', 'text-slate-500');
+                            icon.classList.remove('text-emerald-600', 'text-purple-600', 'text-amber-600', 'text-naamaGold-600', 'text-slate-500');
                             icon.classList.add('text-naamaGold-300');
                         }
                         if (badge) {
@@ -570,6 +670,9 @@
                 if (role === 'buyer') {
                     // للمشتري (وظيفتان): بطاقتان متوازنتان بعرض فسيح وجميل في المنتصف
                     grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto';
+                } else if (role === 'broker') {
+                    // لمركز الخدمة المعتمد (4 وظائف): 4 أعمدة متساوية
+                    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
                 } else if (role === 'oversight') {
                     // للرقابة (5 وظائف): 5 أعمدة متساوية للشاشات الكبيرة و 3 للمتوسطة
                     grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5';
@@ -577,7 +680,7 @@
                     // للمزارع (5 وظائف): 5 أعمدة للشاشات الكبيرة و 3 للمتوسطة
                     grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5';
                 } else {
-                    // عرض الكل (11 وظيفة): 3 إلى 4 أعمدة
+                    // عرض الكل (16 وظيفة): 3 إلى 4 أعمدة
                     grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
                 }
             }
@@ -588,7 +691,7 @@
         // قراءة باراميتر role من الـ URL إن وجد
         const urlParams = new URLSearchParams(window.location.search);
         const initialRole = urlParams.get('role');
-        if (initialRole && ['farmer', 'buyer', 'oversight', 'all'].includes(initialRole)) {
+        if (initialRole && ['farmer', 'broker', 'buyer', 'oversight', 'all'].includes(initialRole)) {
             switchRole(initialRole);
         }
 
