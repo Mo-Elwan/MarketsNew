@@ -185,6 +185,104 @@
             </div>
         </div>
 
+        <!-- ==================== صف 5: معالجة النزاعات والرد بالوكالة عن المزارعين ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">معالجة النزاعات والاعتراضات بالوكالة عن المزارعين</h3>
+                        <p class="text-[11px] text-slate-500">تقديم الرد الفني وتقارير حساسات التبريد IoT نيابة عن المزارع للجنة فض النزاعات</p>
+                    </div>
+                </div>
+                <span class="text-[10.5px] font-black text-mewa-900 bg-mewa-50 px-3 py-1 rounded-full border border-emerald-200">تغطية تشغيلية كاملة</span>
+            </div>
+            <div id="broker-disputes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- ==================== صف 2 (مطابق للتصميم المرجعي): حالة السيولة وتسويات حساب الضمان المالي (Escrow Cashflow) ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">حالة السيولة وتسويات حساب الضمان المالي (Escrow Cashflow)</h3>
+                        <p class="text-[11px] text-slate-500">التوزيع البنكي التلقائي لأتعاب مركز الخدمة (10%) ومستحقات المزارعين المفوضين (85%) ورسوم المنصة (5%)</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-black text-mewa-800 bg-mewa-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-center">
+                    متوسط سرعة الصرف: أقل من ساعتين بعد الفحص
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-2xl bg-mewa-50/70 border border-emerald-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">أتعاب مركز الخدمة المحولة (10%):</span>
+                    <div class="text-xl font-black text-mewa-800 font-mono" id="cf-broker-fee">0 ر.س</div>
+                    <span class="text-[10.5px] text-emerald-700 font-bold block">تحويل فوري لحساب المركز المعتمد</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">مستحقات المزارعين المصروفة (85%):</span>
+                    <div class="text-xl font-black text-emerald-800 font-mono" id="cf-farmer-net">0 ر.س</div>
+                    <span class="text-[10.5px] text-emerald-700 font-bold block">تحويل مباشر لآيبان المزارعين دون مماطلة</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">مبالغ محجوزة بحساب الضمان (قيد الشحن):</span>
+                    <div class="text-xl font-black text-blue-900 font-mono" id="cf-escrow-held">0 ر.س</div>
+                    <span class="text-[10.5px] text-blue-700 font-bold block">مؤمّنة بنكياً لحين تأكيد الاستلام بالسوق</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">رسوم المنصة التشغيلية (5%):</span>
+                    <div class="text-xl font-black text-slate-900 font-mono" id="cf-platform-fee">0 ر.س</div>
+                    <span class="text-[10.5px] text-slate-500 font-bold block">تغطي فحص الجودة، الضمان، وحساسات IoT</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== صف 4 (مطابق للتصميم المرجعي): سجل عمليات الترسية والمبيعات التفصيلي بالوكالة ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-sm sm:text-base font-black text-slate-900">سجل عمليات الترسية والمبيعات التفصيلي (بالوكالة)</h3>
+                    <p class="text-[11px] text-slate-500">كافة الصفقات المفوضة لمركز الخدمة عبر المزاد الوطني الموحد مع حالة التحويل البنكي وأتعاب المركز</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button onclick="exportBrokerCSV()" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>تصدير البيانات (CSV)</span>
+                    </button>
+                    <button onclick="openBrokerStatementModal()" class="px-4 py-2 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                        <i data-lucide="printer" class="w-3.5 h-3.5 text-naamaGold-300"></i>
+                        <span>طباعة كشف الحساب</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 border-y border-slate-200">
+                            <th class="p-3 font-black">كود التتبع</th>
+                            <th class="p-3 font-black">المحصول والمزارع</th>
+                            <th class="p-3 font-black">درجة الجودة</th>
+                            <th class="p-3 font-black">الكمية</th>
+                            <th class="p-3 font-black">المشتري الفائز</th>
+                            <th class="p-3 font-black">سعر الوحدة</th>
+                            <th class="p-3 font-black">إجمالي القيمة</th>
+                            <th class="p-3 font-black">أتعاب المركز (10%)</th>
+                            <th class="p-3 font-black">صافي المزارع (85%)</th>
+                            <th class="p-3 font-black">حالة الصرف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="broker-lots-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
         <!-- ==================== صف 1 (مطابق للتصميم المرجعي): أداء المبيعات المدارة بالوكالة + الجودة وكبار المشترين ==================== -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
@@ -352,47 +450,6 @@
 
         </div>
 
-        <!-- ==================== صف 2 (مطابق للتصميم المرجعي): حالة السيولة وتسويات حساب الضمان المالي (Escrow Cashflow) ==================== -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-slate-900">حالة السيولة وتسويات حساب الضمان المالي (Escrow Cashflow)</h3>
-                        <p class="text-[11px] text-slate-500">التوزيع البنكي التلقائي لأتعاب مركز الخدمة (10%) ومستحقات المزارعين المفوضين (85%) ورسوم المنصة (5%)</p>
-                    </div>
-                </div>
-                <span class="text-[11px] font-black text-mewa-800 bg-mewa-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-center">
-                    متوسط سرعة الصرف: أقل من ساعتين بعد الفحص
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="p-4 rounded-2xl bg-mewa-50/70 border border-emerald-200 space-y-1">
-                    <span class="text-[11px] font-bold text-slate-600 block">أتعاب مركز الخدمة المحولة (10%):</span>
-                    <div class="text-xl font-black text-mewa-800 font-mono" id="cf-broker-fee">0 ر.س</div>
-                    <span class="text-[10.5px] text-emerald-700 font-bold block">تحويل فوري لحساب المركز المعتمد</span>
-                </div>
-                <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-1">
-                    <span class="text-[11px] font-bold text-slate-600 block">مستحقات المزارعين المصروفة (85%):</span>
-                    <div class="text-xl font-black text-emerald-800 font-mono" id="cf-farmer-net">0 ر.س</div>
-                    <span class="text-[10.5px] text-emerald-700 font-bold block">تحويل مباشر لآيبان المزارعين دون مماطلة</span>
-                </div>
-                <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1">
-                    <span class="text-[11px] font-bold text-slate-600 block">مبالغ محجوزة بحساب الضمان (قيد الشحن):</span>
-                    <div class="text-xl font-black text-blue-900 font-mono" id="cf-escrow-held">0 ر.س</div>
-                    <span class="text-[10.5px] text-blue-700 font-bold block">مؤمّنة بنكياً لحين تأكيد الاستلام بالسوق</span>
-                </div>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <span class="text-[11px] font-bold text-slate-600 block">رسوم المنصة التشغيلية (5%):</span>
-                    <div class="text-xl font-black text-slate-900 font-mono" id="cf-platform-fee">0 ر.س</div>
-                    <span class="text-[10.5px] text-slate-500 font-bold block">تغطي فحص الجودة، الضمان، وحساسات IoT</span>
-                </div>
-            </div>
-        </div>
-
         <!-- ==================== صف 3: تطور التداولات والأتعاب + هيكل التوزيع الثلاثي ==================== -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
@@ -413,63 +470,6 @@
                 </div>
                 <div id="broker-split-svg" class="w-full"></div>
             </div>
-        </div>
-
-        <!-- ==================== صف 4 (مطابق للتصميم المرجعي): سجل عمليات الترسية والمبيعات التفصيلي بالوكالة ==================== -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                <div>
-                    <h3 class="text-sm sm:text-base font-black text-slate-900">سجل عمليات الترسية والمبيعات التفصيلي (بالوكالة)</h3>
-                    <p class="text-[11px] text-slate-500">كافة الصفقات المفوضة لمركز الخدمة عبر المزاد الوطني الموحد مع حالة التحويل البنكي وأتعاب المركز</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 no-print">
-                    <button onclick="exportBrokerCSV()" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs transition flex items-center gap-1.5">
-                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                        <span>تصدير البيانات (CSV)</span>
-                    </button>
-                    <button onclick="openBrokerStatementModal()" class="px-4 py-2 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
-                        <i data-lucide="printer" class="w-3.5 h-3.5 text-naamaGold-300"></i>
-                        <span>طباعة كشف الحساب</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-right text-xs">
-                    <thead>
-                        <tr class="bg-slate-50 text-slate-500 border-y border-slate-200">
-                            <th class="p-3 font-black">كود التتبع</th>
-                            <th class="p-3 font-black">المحصول والمزارع</th>
-                            <th class="p-3 font-black">درجة الجودة</th>
-                            <th class="p-3 font-black">الكمية</th>
-                            <th class="p-3 font-black">المشتري الفائز</th>
-                            <th class="p-3 font-black">سعر الوحدة</th>
-                            <th class="p-3 font-black">إجمالي القيمة</th>
-                            <th class="p-3 font-black">أتعاب المركز (10%)</th>
-                            <th class="p-3 font-black">صافي المزارع (85%)</th>
-                            <th class="p-3 font-black">حالة الصرف</th>
-                        </tr>
-                    </thead>
-                    <tbody id="broker-lots-tbody" class="divide-y divide-slate-100"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- ==================== صف 5: معالجة النزاعات والرد بالوكالة عن المزارعين ==================== -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-black text-slate-900">معالجة النزاعات والاعتراضات بالوكالة عن المزارعين</h3>
-                        <p class="text-[11px] text-slate-500">تقديم الرد الفني وتقارير حساسات التبريد IoT نيابة عن المزارع للجنة فض النزاعات</p>
-                    </div>
-                </div>
-                <span class="text-[10.5px] font-black text-mewa-900 bg-mewa-50 px-3 py-1 rounded-full border border-emerald-200">تغطية تشغيلية كاملة</span>
-            </div>
-            <div id="broker-disputes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
     </main>
