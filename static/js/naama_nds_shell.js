@@ -94,6 +94,37 @@
         </div>`;
     }
 
+    function hideLegacyInnerNavBars() {
+        const file = currentFile();
+        // لا نلمس الصفحة الرئيسية أو بوابة المنظومة الرئيسية أو الإنفوجرافيك
+        if (file === 'index.html' || file === 'future_portal.html' || file === 'future_infographic.html') return;
+
+        const main = document.querySelector('main');
+        if (!main) return;
+
+        const topChildren = Array.from(main.children).slice(0, 5);
+        topChildren.forEach(el => {
+            if (el.id === 'beneficiary-tabs-bar') return;
+            const txt = (el.innerText || '').trim();
+            const isRoleBar = txt.includes('لوحة المنظومة الشاملة');
+            const isSubNavBar =
+                (el.classList.contains('overflow-x-auto') || el.querySelectorAll('a').length >= 2) &&
+                (
+                    txt.includes('1. طلب فحص في الموقع') ||
+                    txt.includes('2. شهادة الفحص والجودة') ||
+                    txt.includes('3. عروض المزايدين والترسية') ||
+                    txt.includes('4. تجهيز وتعبئة الشحنات') ||
+                    txt.includes('1. قاعة المزاد الوطني') ||
+                    txt.includes('2. مزايداتي وفواتيري') ||
+                    txt.includes('1. فحص الجودة والرتب') ||
+                    txt.includes('5. المؤشرات الوطنية والتقارير')
+                );
+            if (isRoleBar || isSubNavBar) {
+                el.style.display = 'none';
+            }
+        });
+    }
+
     function mountNaamaShell() {
         if (document.getElementById('naama-nds-shell-wrapper')) return;
         const oldHeader = document.querySelector('header');
@@ -119,6 +150,8 @@
 
         const dupPill = document.getElementById('global-header-wallet-pill');
         if (dupPill) dupPill.remove();
+
+        hideLegacyInnerNavBars();
 
         // Sync live wallet updates
         window.addEventListener('wallet:updated', () => {
