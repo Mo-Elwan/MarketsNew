@@ -1015,6 +1015,20 @@
             return this.data.disputes;
         }
 
+        replyToDispute(disputeId, senderName, senderRole, replyText) {
+            const d = this.data.disputes.find(x => x.dispute_id === disputeId);
+            if (!d) throw new Error('النزاع غير موجود');
+            if (!d.replies) d.replies = [];
+            d.replies.push({
+                sender_name: senderName || 'طرف الصفقة',
+                sender_role: senderRole || 'user',
+                text: replyText,
+                created_at: new Date().toISOString().slice(0, 16).replace('T', ' ')
+            });
+            this.save();
+            return d;
+        }
+
         resolveDispute(disputeId, decision, text) {
             const d = this.data.disputes.find(x => x.dispute_id === disputeId);
             if (!d) throw new Error('النزاع غير موجود');

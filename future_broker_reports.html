@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة أداء وأتعاب ونزاعات مركز الخدمة المعتمد | السوق الزراعي الرقمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: { 50: '#f0f9f4', 100: '#dbf0e4', 600: '#006837', 700: '#00542c', 800: '#034424', 900: '#02381e', 950: '#012413' },
+                        naamaGold: { 100: '#fcf8ec', 300: '#edd88b', 400: '#e3b84c', 500: '#c59b27', 600: '#a7801a' }
+                    },
+                    fontFamily: { tajawal: ['Tajawal', 'Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/future_static_store.js"></script>
+    <script src="static/js/wallet_store.js"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .naama-card { background: #ffffff; border: 1px solid #e9ecef; box-shadow: 0 4px 20px -2px rgba(88, 28, 135, 0.05); transition: all 0.25s ease; }
+        .naama-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -4px rgba(88, 28, 135, 0.1); border-color: #9333ea; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <div class="h-1.5 gold-line w-full no-print"></div>
+
+    <!-- الهيدر الرسمي -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-24 gap-2 sm:gap-4">
+            <div class="flex items-center gap-3">
+                <a href="future_portal.html?role=broker" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-50 text-purple-800 hover:bg-purple-700 hover:text-white border border-purple-200 flex items-center justify-center transition shadow-xs" title="العودة لبوابة مركز الخدمة">
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="future_portal.html" class="flex items-center gap-2 sm:gap-4 min-w-0">
+                    <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-10 sm:h-16 w-auto object-contain flex-shrink-0">
+                    <div class="border-r-2 border-slate-200 pr-2.5 sm:pr-4 flex flex-col justify-center min-w-0">
+                        <h1 class="text-sm sm:text-xl font-black text-mewa-900 leading-tight truncate">لوحة أداء وأتعاب مركز الخدمة المعتمد</h1>
+                        <p class="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5 truncate">متابعة الدفعات المفوضة، النسبة التشغيلية (10%)، كفاءة التفويج، ومعالجة النزاعات بالوكالة</p>
+                    </div>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 flex-shrink-0">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
+
+        <!-- تابات التنقل الموحدة بين الأدوار -->
+        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar no-print">
+            <a href="future_farmer_lots.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="sprout" class="w-4 h-4 text-emerald-600"></i>
+                <span>المزارع والمنتج الزراعي</span>
+            </a>
+            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap bg-purple-700 text-white shadow-sm border border-purple-800">
+                <i data-lucide="building-2" class="w-4 h-4 text-naamaGold-300"></i>
+                <span>مركز الخدمة المعتمد (نشط)</span>
+            </a>
+            <a href="future_auction.html?role=buyer" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-600"></i>
+                <span>المشتري والتاجر</span>
+            </a>
+            <a href="future_oversight.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
+                <span>إدارة السوق والرقابة</span>
+            </a>
+            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 mr-auto">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>لوحة المنظومة الشاملة</span>
+            </a>
+        </div>
+
+        <!-- شريط تنقل مركز الخدمة الفرعي -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
+            <a href="future_farmer_certificates.html?role=broker" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-purple-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="microscope" class="w-4 h-4 text-purple-600"></i>
+                <span>1. الشهادات والإدراج بالمزاد</span>
+            </a>
+            <a href="future_auction.html?role=broker" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-purple-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="gavel" class="w-4 h-4 text-amber-500"></i>
+                <span>2. إدارة المزاد والترسية بالوكالة</span>
+            </a>
+            <a href="future_farmer_packaging.html?role=broker" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-purple-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="truck" class="w-4 h-4 text-emerald-600"></i>
+                <span>3. التعبئة وملصقات QR والتفويج</span>
+            </a>
+            <div class="px-3.5 py-2 rounded-xl bg-purple-50 text-purple-900 border border-purple-300 font-black flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-purple-700"></i>
+                <span>4. لوحة الأداء والأتعاب والنزاعات (الشاشة الحالية)</span>
+                <span class="w-2 h-2 rounded-full bg-purple-600 animate-pulse"></span>
+            </div>
+        </div>
+
+        <!-- بنر مركز الخدمة -->
+        <div class="bg-gradient-to-l from-purple-950 via-purple-900 to-mewa-900 rounded-3xl p-6 text-white shadow-md border-b-4 border-naamaGold-500 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-xs font-bold text-purple-200">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i> مركز الخدمة اللوجستي المعتمد • شركة إمداد للفرز والتدريج والتبريد
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black">لوحة إدارة الدفعات المفوضة والتسويات والنزاعات بالوكالة</h2>
+                <p class="text-xs sm:text-sm text-purple-100 leading-relaxed">
+                    متابعة فورية لقيمة التداولات المدارة نيابة عن المزارعين، صافي الأتعاب التشغيلية (10%)، التزام سلاسل التبريد، ومعالجة الشكاوى والنزاعات لحماية حقوق المزارع والمشتري.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 no-print shrink-0">
+                <button onclick="exportBrokerCSV()" class="px-4 py-2.5 bg-naamaGold-500 hover:bg-naamaGold-600 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-2 shadow-md">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>تصدير كشف الأتعاب والدفعات (CSV)</span>
+                </button>
+                <button onclick="window.print()" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold rounded-xl text-xs transition flex items-center gap-2 border border-white/20">
+                    <i data-lucide="printer" class="w-4 h-4 text-purple-200"></i>
+                    <span>طباعة التقرير</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 5 بطاقات KPI لمركز الخدمة -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-purple-700 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>التداولات المدارة بالوكالة</span>
+                    <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-slate-900" id="br-kpi-gmv">0 ر.س</div>
+                <div class="text-[11px] text-purple-700 font-bold" id="br-kpi-lots">0 دفعات مفوضة</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-naamaGold-500 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>أتعاب مركز الخدمة (10%)</span>
+                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-naamaGold-600 flex items-center justify-center"><i data-lucide="coins" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-amber-800" id="br-kpi-fee">0 ر.س</div>
+                <div class="text-[11px] text-slate-500 font-bold">شاملة الفرز والتعبئة والنقل المبرد</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-emerald-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>صافي محول للمزارعين (85%)</span>
+                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="sprout" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-emerald-800" id="br-kpi-farmer-net">0 ر.س</div>
+                <div class="text-[11px] text-emerald-700 font-bold">عبر حساب الضمان (Escrow)</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-blue-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>التزام التبريد والتفويج</span>
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center"><i data-lucide="thermometer-snowflake" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-blue-900">99.3%</div>
+                <div class="text-[11px] text-slate-500 font-bold">متوسط زمن التجهيز: 2.4 ساعة</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-rose-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>نزاعات بالوكالة عن المزارع</span>
+                    <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center"><i data-lucide="scale" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-rose-800" id="br-kpi-disputes">0 مفتوحة</div>
+                <div class="text-[11px] text-slate-500 font-bold">الرد والتوثيق مسؤولية المركز</div>
+            </div>
+        </div>
+
+        <!-- توزيع التسويات الثلاثية SVG + جدول الدفعات المفوضة -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="text-sm sm:text-base font-black text-slate-900">هيكل التوزيع المالي الثلاثي (Escrow)</h3>
+                    <p class="text-[11px] text-slate-500">توزيع قيمة كل صفقة مفوضة لمركز الخدمة المعتمد</p>
+                </div>
+                <div id="broker-split-svg" class="w-full"></div>
+            </div>
+
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">سجل الدفعات والطلبات المفوضة لمركز الخدمة</h3>
+                        <p class="text-[11px] text-slate-500">الدفعات التي اختار أصحابها «البيع عبر مركز خدمة معتمد»</p>
+                    </div>
+                    <a href="future_auction.html?role=broker" class="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-black transition no-print">إدارة المزادات ←</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-500 border-y border-slate-200">
+                                <th class="p-3 font-black">كود الدفعة</th>
+                                <th class="p-3 font-black">المحصول والمزارع</th>
+                                <th class="p-3 font-black">المركز المسند</th>
+                                <th class="p-3 font-black">القيمة التقديرية</th>
+                                <th class="p-3 font-black">أتعاب المركز (10%)</th>
+                                <th class="p-3 font-black no-print">إجراء سريع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="broker-lots-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- معالجة النزاعات والرد بالوكالة عن المزارعين -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-purple-700 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">معالجة النزاعات والاعتراضات بالوكالة عن المزارعين</h3>
+                        <p class="text-[11px] text-slate-500">تقديم الرد الفني وتقارير حساسات التبريد IoT نيابة عن المزارع للجنة فض النزاعات</p>
+                    </div>
+                </div>
+                <span class="text-[10.5px] font-black text-purple-900 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">تغطية تشغيلية كاملة</span>
+            </div>
+            <div id="broker-disputes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+    </main>
+
+    <footer></footer>
+
+    <script>
+        function initIcons() { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); }
+
+        function renderBrokerDashboard() {
+            if (!window.FutureStaticStore) return;
+            window.FutureStaticStore.load();
+            const lots = (window.FutureStaticStore.getLots() || []).filter(l => l.fulfillment_mode === 'broker');
+            const disputes = window.FutureStaticStore.getDisputes() || [];
+
+            let totalGmv = 0;
+            const tbody = document.getElementById('broker-lots-tbody');
+            tbody.innerHTML = lots.map(l => {
+                const unitPrice = (l.auction && l.auction.current_bid) || (l.assaying && l.assaying.reference_price) || 15;
+                const val = Math.round(unitPrice * (l.quantity || 0));
+                const fee = Math.round(val * 0.10);
+                totalGmv += val;
+
+                return `
+                <tr class="hover:bg-purple-50/40 transition">
+                    <td class="p-3 font-mono font-black text-purple-900">${l.lot_id}</td>
+                    <td class="p-3">
+                        <div class="font-black text-slate-900">${l.commodity}</div>
+                        <div class="text-[10.5px] text-slate-500">${l.farmer_name} • ${Number(l.quantity || 0).toLocaleString()} ${l.unit || ''}</div>
+                    </td>
+                    <td class="p-3 text-[11px] font-bold text-purple-800">${l.assigned_broker || l.broker_name || 'مركز خدمة معتمد'}</td>
+                    <td class="p-3 font-mono font-black text-slate-900">${val.toLocaleString()} ر.س</td>
+                    <td class="p-3 font-mono font-black text-amber-800">${fee.toLocaleString()} ر.س</td>
+                    <td class="p-3 no-print">
+                        <div class="flex items-center gap-1.5">
+                            <a href="future_auction.html?role=broker" class="px-2.5 py-1 rounded-lg bg-purple-700 text-white font-bold text-[10.5px]">المزاد</a>
+                            <a href="future_farmer_packaging.html?role=broker" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10.5px]">التفويج</a>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400 font-bold">لا توجد دفعات مفوضة حالياً</td></tr>`;
+
+            const brokerFee = Math.round(totalGmv * 0.10);
+            const farmerNet = Math.round(totalGmv * 0.85);
+            const openDisputes = disputes.filter(d => d.dispute_status !== 'resolved').length;
+
+            document.getElementById('br-kpi-gmv').innerText = totalGmv.toLocaleString() + ' ر.س';
+            document.getElementById('br-kpi-lots').innerText = `${lots.length} دفعات مسندة للمركز`;
+            document.getElementById('br-kpi-fee').innerText = brokerFee.toLocaleString() + ' ر.س';
+            document.getElementById('br-kpi-farmer-net').innerText = farmerNet.toLocaleString() + ' ر.س';
+            document.getElementById('br-kpi-disputes').innerText = `${openDisputes} مفتوحة`;
+
+            // Render 3-party split Donut SVG
+            const slices = [
+                { label: 'صافي المزارعين (85%)', pct: 85, color: '#006837' },
+                { label: 'أتعاب مركز الخدمة (10%)', pct: 10, color: '#7e22ce' },
+                { label: 'رسوم المنصة (5%)', pct: 5, color: '#c59b27' }
+            ];
+            const r = 64, circ = 2 * Math.PI * r;
+            let off = 0;
+            const arcs = slices.map(s => {
+                const d = (s.pct / 100) * circ;
+                const a = `<circle cx="100" cy="90" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${d} ${circ - d}" stroke-dashoffset="${-off}" transform="rotate(-90 100 90)"><title>${s.label}</title></circle>`;
+                off += d;
+                return a;
+            }).join('');
+            document.getElementById('broker-split-svg').innerHTML = `
+                <svg viewBox="0 0 200 180" class="w-full h-[180px] mx-auto">
+                    ${arcs}
+                    <circle cx="100" cy="90" r="44" fill="#ffffff"/>
+                    <text x="100" y="88" text-anchor="middle" fill="#581c87" font-family="Tajawal" font-size="14" font-weight="900">10%</text>
+                    <text x="100" y="103" text-anchor="middle" fill="#64748b" font-family="Tajawal" font-size="9.5" font-weight="700">حصة المركز</text>
+                </svg>
+                <div class="space-y-1.5 text-[11px] font-bold text-slate-700 pt-2">
+                    ${slices.map(s => `<div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs inline-block" style="background:${s.color};"></span><span>${s.label}</span></span></div>`).join('')}
+                </div>`;
+
+            // Render Disputes for Broker response
+            const dList = document.getElementById('broker-disputes-list');
+            dList.innerHTML = disputes.map(d => {
+                const isResolved = d.dispute_status === 'resolved';
+                const replies = (d.replies || []).map(r => `
+                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-[11px] space-y-0.5">
+                        <div class="flex items-center justify-between font-black ${r.sender_role === 'broker' ? 'text-purple-800' : 'text-mewa-800'}">
+                            <span>${r.sender_name}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">${r.created_at}</span>
+                        </div>
+                        <p class="text-slate-700 font-medium">${r.text}</p>
+                    </div>`).join('');
+
+                return `
+                <div class="p-4 rounded-2xl border ${isResolved ? 'bg-emerald-50/40 border-emerald-200' : 'bg-purple-50/40 border-purple-200'} space-y-3 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-black text-slate-900">${d.dispute_id} • ${d.lot_id || ''}</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isResolved ? 'bg-emerald-100 text-emerald-800' : 'bg-purple-100 text-purple-900'}">
+                                ${isResolved ? '✓ تم الحسم' : 'يتطلب رد المركز'}
+                            </span>
+                        </div>
+                        <div class="text-xs font-black text-slate-900">${d.commodity || 'شحنة زراعية'} — <span class="text-slate-500 font-bold">المشتري: ${d.buyer_name || 'تاجر معتمد'}</span></div>
+                        <p class="text-[11px] text-slate-700 bg-white/85 p-2.5 rounded-xl border border-slate-200/70"><strong>سبب الاعتراض:</strong> ${d.reason || d.dispute_reason || 'مراجعة تبريد وجودة'}</p>
+                        ${replies ? `<div class="space-y-1.5">${replies}</div>` : ''}
+                    </div>
+                    ${!isResolved ? `
+                    <div class="flex gap-2 pt-1 no-print">
+                        <input type="text" id="br-reply-${d.dispute_id}" placeholder="أرفق رد مركز الخدمة وتقرير حساس IoT..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-600 focus:outline-none">
+                        <button onclick="submitBrokerDisputeReply('${d.dispute_id}')" class="px-3.5 py-1.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-black transition shrink-0">رد بالوكالة</button>
+                    </div>` : ''}
+                </div>`;
+            }).join('') || `<div class="col-span-2 text-center py-6 text-xs font-bold text-slate-400">لا توجد نزاعات مسجلة حالياً.</div>`;
+
+            initIcons();
+        }
+
+        function submitBrokerDisputeReply(disputeId) {
+            const inp = document.getElementById('br-reply-' + disputeId);
+            const text = inp ? inp.value.trim() : '';
+            if (!text) return;
+            window.FutureStaticStore.replyToDispute(disputeId, 'رد مركز الخدمة المعتمد (بالوكالة)', 'broker', text);
+            renderBrokerDashboard();
+        }
+
+        function exportBrokerCSV() {
+            const lots = (window.FutureStaticStore ? window.FutureStaticStore.getLots() : []).filter(l => l.fulfillment_mode === 'broker');
+            let csv = "كود الدفعة,المحصول,المزارع,المركز المسند,الكمية,الوحدة,الحالة\n";
+            lots.forEach(l => {
+                csv += `"${l.lot_id}","${l.commodity}","${l.farmer_name}","${l.assigned_broker || ''}",${l.quantity},"${l.unit || ''}","${l.status}"\n`;
+            });
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `كشف_دفعات_مركز_الخدمة_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderBrokerDashboard);
+        renderBrokerDashboard();
+    </script>
+    <script src="static/js/unified_footer.js"></script>
+</body>
+</html>
