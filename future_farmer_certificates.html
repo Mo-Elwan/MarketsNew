@@ -109,89 +109,16 @@
 
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
 
-        <!-- تابات التنقل الموحدة بين المستفيدين الثلاثة -->
-        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth no-print">
-            
-            <!-- تاب المزارع والمنتج الزراعي (نشط) -->
-            <a href="future_farmer_lots.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
-                <i data-lucide="sprout" class="w-4 h-4 text-naamaGold-300"></i>
-                <span>المزارع والمنتج الزراعي (نشط)</span>
-            </a>
-            <!-- تاب مركز الخدمة المعتمد (الوسيط اللوجستي) -->
-            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-mewa-50/70 border border-transparent">
-                <i data-lucide="building-2" class="w-4 h-4 text-mewa-700"></i>
-                <span>مركز الخدمة المعتمد</span>
-            </a>
-
-
-
-            <!-- تاب المشتري والتاجر -->
-            <a href="future_auction.html?role=buyer" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
-                <i data-lucide="shopping-cart" class="w-4 h-4 text-emerald-600"></i>
-                <span>المشتري والتاجر</span>
-            </a>
-
-            <!-- تاب إدارة السوق والرقابة -->
-            <a href="future_oversight.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
-                <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
-                <span>إدارة السوق والرقابة</span>
-            </a>
-
-            <!-- العودة للوحة الشاملة -->
-            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 border border-transparent mr-auto">
-                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
-                <span>لوحة المنظومة الشاملة</span>
-            </a>
-        </div>
-
-        <!-- أزرار التنقل الفرعية للمزارع -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
-            <a href="future_farmer_lots.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="package-plus" class="w-4 h-4 text-slate-400"></i>
-                <span>1. طلب فحص في الموقع وسداد الرسوم</span>
-            </a>
-            <div class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 font-black flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="microscope" class="w-4 h-4 text-emerald-700"></i>
-                <span>2. شهادات الفحص والجودة (شاشة العرض الحالية)</span>
-                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+        <!-- ==================== عنوان الصفحة الرئيسي ==================== -->
+        <div class="pb-4 border-b border-[#e5e7eb] flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div class="space-y-1">
+                <h1 class="text-2xl sm:text-3xl font-black text-[#161616] tracking-tight">شهادات الفحص المخبري وجودة المحاصيل</h1>
+                <p class="text-xs sm:text-sm text-[#4b5563] font-medium">استعراض نتائج الفحص المخبري ودرجات الجودة والسعر الاسترشادي المرجعي وإدراج الدفعات في المزاد.</p>
             </div>
-            <a href="future_auction.html?role=farmer" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-amber-500"></i>
-                <span>3. عروض المزايدين والترسية</span>
+            <a href="future_portal.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 hover:text-mewa-800 font-bold text-xs transition shrink-0 self-start sm:self-auto">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>العودة</span>
             </a>
-            <a href="future_farmer_packaging.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="boxes" class="w-4 h-4 text-emerald-600"></i>
-                <span>4. تجهيز وتعبئة الشحنات</span>
-            </a>
-            <a href="future_farmer_reports.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-mewa-700"></i>
-                <span>5. التقارير والإحصائيات</span>
-            </a>
-        </div>
-
-        <!-- بنر تعريفي توعوي بهوية نما -->
-        <div class="relative bg-gradient-to-r from-mewa-900 via-mewa-800 to-mewa-700 rounded-2xl p-6 text-white shadow-md border-b-4 border-naamaGold-500 flex flex-col md:flex-row items-center justify-between gap-6 no-print">
-            <div class="space-y-2 max-w-2xl">
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> فحص رسمي معتمد عند بوابة السوق • نتائج موثوقة وغير قابلة للتلاعب
-                </div>
-                <h2 class="text-xl sm:text-2xl font-black">سجل شهادات الفحص المخبري وجودة المحاصيل</h2>
-                <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed font-normal">
-                    تعرض هذه الشاشة نتائج الفحص الفوري الصادرة من مختبر جودة سوق النفع العام المعتمد. تحدد كل شهادة نسبة النقاوة، الرطوبة، العيوب، ودرجة جودة المحصول (الدرجة الممتازة فاخر، الدرجة الأولى، الدرجة الثانية) مع السعر الاسترشادي المرجعي المعتمد الذي تبدأ به المزايدة الرقمية المباشرة.
-                </p>
-            </div>
-            
-            <!-- إحصائيات سريعة للشهادات -->
-            <div class="grid grid-cols-2 gap-3 flex-shrink-0 text-center">
-                <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-xl border border-white/20 min-w-[120px]">
-                    <div class="text-xl font-black text-naamaGold-400" id="stat-total-certs">4 شهادات</div>
-                    <div class="text-[11px] text-emerald-100 font-bold">دفعات مفحوصة</div>
-                </div>
-                <div class="bg-white/10 backdrop-blur-md p-3.5 rounded-xl border border-white/20 min-w-[120px]">
-                    <div class="text-xl font-black text-emerald-300" id="stat-grade-a">75%</div>
-                    <div class="text-[11px] text-emerald-100 font-bold">الدرجة الممتازة (فاخر)</div>
-                </div>
-            </div>
         </div>
 
         <!-- ==================== صندوق البحث والتصفية المتقدم متعدد الخيارات ==================== -->
@@ -519,7 +446,9 @@
         }
 
         function updateBannerStats(lots) {
-            document.getElementById('stat-total-certs').innerText = lots.length + ' شهادات';
+            const totalEl = document.getElementById('stat-total-certs');
+            const gradeEl = document.getElementById('stat-grade-a');
+            if (totalEl) totalEl.innerText = lots.length + ' شهادات';
             
             let gradeACount = 0;
             lots.forEach(l => {
@@ -528,7 +457,7 @@
                 }
             });
             const pctA = lots.length > 0 ? Math.round((gradeACount / lots.length) * 100) : 0;
-            document.getElementById('stat-grade-a').innerText = pctA + '%';
+            if (gradeEl) gradeEl.innerText = pctA + '%';
         }
 
         // تطبيق الفلاتر والبحث متعدد الخيارات
