@@ -118,7 +118,7 @@
                     <span>2. نشرة الأسعار المرجعية</span>
                 </a>
                 <a href="future_oversight.html#disputes" class="shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-mewa-800 hover:bg-slate-100 transition flex items-center gap-1.5">
-                    <i data-lucide="scale" class="w-4 h-4 text-purple-600"></i>
+                    <i data-lucide="scale" class="w-4 h-4 text-mewa-700"></i>
                     <span>3. فض النزاعات السريعة</span>
                 </a>
                 <a href="future_coldchain.html" class="shrink-0 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-mewa-800 hover:bg-slate-100 transition flex items-center gap-1.5">
@@ -264,20 +264,20 @@
             </div>
 
             <!-- KPI 5: مؤشر استقرار الأسعار الوطنية -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-purple-600 naama-card space-y-2.5 flex flex-col justify-between">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm border-t-4 border-t-naamaGold-500 naama-card space-y-2.5 flex flex-col justify-between">
                 <div class="flex items-center justify-between text-slate-500 text-xs font-bold">
                     <span>مؤشر استقرار الأسعار</span>
-                    <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center">
+                    <div class="w-8 h-8 rounded-lg bg-mewa-50 text-mewa-700 flex items-center justify-center">
                         <i data-lucide="scale" class="w-4 h-4"></i>
                     </div>
                 </div>
                 <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight" id="kpi-nat-stability">98.6%</div>
                 <div class="space-y-1.5">
                     <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                        <div id="kpi-stab-bar" class="bg-purple-600 h-1.5 rounded-full transition-all duration-500" style="width: 98.6%"></div>
+                        <div id="kpi-stab-bar" class="bg-mewa-600 h-1.5 rounded-full transition-all duration-500" style="width: 98.6%"></div>
                     </div>
                     <div class="flex items-center justify-between text-[11px]">
-                        <span class="text-purple-800 font-black">التزام مرجعي</span>
+                        <span class="text-mewa-800 font-black">التزام مرجعي</span>
                         <span class="text-slate-400 font-bold">صفر احتكار</span>
                     </div>
                 </div>
@@ -571,10 +571,10 @@
             </div>
 
             <!-- Chart 4: رادار النضج الرقابي والتشغيلي للأسواق (6 أعمدة) -->
-            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-purple-600 space-y-4">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-naamaGold-500 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-2xl bg-mewa-50 text-mewa-700 flex items-center justify-center">
                             <i data-lucide="radar" class="w-5 h-5"></i>
                         </div>
                         <div>
@@ -582,7 +582,7 @@
                             <p class="text-[11px] text-slate-500">مقارنة التوازن التشغيلي بين أبرز الأسواق المركزية (من 100)</p>
                         </div>
                     </div>
-                    <span class="text-[10px] font-black text-purple-800 bg-purple-50 px-2.5 py-1 rounded-full border border-purple-200">5 محاور قياس</span>
+                    <span class="text-[10px] font-black text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-full border border-emerald-200">5 محاور قياس</span>
                 </div>
                 <div class="relative h-[240px] w-full">
                     <canvas id="radarChart"></canvas>
@@ -894,7 +894,7 @@
                         </tr>
                         <tr>
                             <td class="py-2.5 px-3 font-bold text-slate-900">مؤشر استقرار الأسعار المرجعية</td>
-                            <td class="py-2.5 px-3 font-mono font-black text-purple-900">98.6%</td>
+                            <td class="py-2.5 px-3 font-mono font-black text-mewa-900">98.6%</td>
                             <td class="py-2.5 px-3 font-mono text-slate-600">95.0%</td>
                             <td class="py-2.5 px-3 text-emerald-700 font-bold">103.7% (مطابق)</td>
                         </tr>
@@ -1108,9 +1108,9 @@
                 cold: 97.9,
                 disputeMin: 42,
                 quality: 87.1,
-                colorClass: 'bg-purple-600',
-                badgeClass: 'bg-purple-100 text-purple-900',
-                textClass: 'text-purple-800',
+                colorClass: 'bg-mewa-600',
+                badgeClass: 'bg-mewa-100 text-mewa-900',
+                textClass: 'text-mewa-800',
                 radar: [97.9, 92, 87.1, 98.0, 94.5]
             },
             {
@@ -1574,7 +1574,7 @@
                     datasets: [
                         { label: 'الطماطم المحمية (مؤشر السعر)', data: [98.2, 98.8, 99.1, 98.4, 98.9, 99.3, 98.7], borderColor: '#dc2626', borderWidth: 2, tension: 0.35, pointRadius: 3 },
                         { label: 'البطاطس (سبونتا)', data: [99.0, 98.7, 98.9, 99.2, 99.1, 98.8, 99.0], borderColor: '#d97706', borderWidth: 2, tension: 0.35, pointRadius: 3 },
-                        { label: 'البصل المحلي', data: [97.4, 97.9, 98.1, 97.8, 98.3, 98.5, 98.2], borderColor: '#7c3aed', borderWidth: 2, tension: 0.35, pointRadius: 3 },
+                        { label: 'البصل المحلي', data: [97.4, 97.9, 98.1, 97.8, 98.3, 98.5, 98.2], borderColor: '#0d9488', borderWidth: 2, tension: 0.35, pointRadius: 3 },
                         { label: 'الخيار', data: [98.5, 98.1, 98.6, 98.9, 98.4, 98.7, 98.6], borderColor: '#006a38', borderWidth: 2.5, tension: 0.35, pointRadius: 3 }
                     ]
                 },
@@ -1622,7 +1622,7 @@
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center text-[10.5px] font-bold text-slate-600 pt-0.5">
                         <div class="bg-white p-1.5 rounded-lg border border-slate-200">❄️ التبريد: <strong class="text-blue-800">${m.cold}%</strong></div>
-                        <div class="bg-white p-1.5 rounded-lg border border-slate-200">⚖️ فض النزاع: <strong class="text-purple-800">${m.disputeMin} دقيقة</strong></div>
+                        <div class="bg-white p-1.5 rounded-lg border border-slate-200">⚖️ فض النزاع: <strong class="text-mewa-800">${m.disputeMin} دقيقة</strong></div>
                         <div class="bg-white p-1.5 rounded-lg border border-slate-200">🏅 الجودة: <strong class="text-emerald-800">${m.quality}% ممتاز+أولى</strong></div>
                     </div>
                 </div>`;
@@ -1776,7 +1776,7 @@
                     labels: ['خضار طازجة', 'فواكه وحمضيات', 'تمور ونخيل', 'درنات وبطاطس'],
                     datasets: [{
                         data: state.secObj.share,
-                        backgroundColor: ['#008647', '#d9b333', '#2563eb', '#7c3aed'],
+                        backgroundColor: ['#008647', '#d9b333', '#2563eb', '#0d9488'],
                         borderWidth: 2,
                         borderColor: '#ffffff',
                         hoverOffset: 6

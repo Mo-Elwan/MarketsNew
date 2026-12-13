@@ -527,7 +527,7 @@
             const m = this.state.mult || 1.0;
             const totalGmv = REGIONS.reduce((acc, r) => acc + Math.round(r.baseGmv * m), 0);
             const totalVol = REGIONS.reduce((acc, r) => acc + Math.round(r.baseVol * m), 0);
-            const colors = ['#006837', '#c59b27', '#0284c7', '#059669', '#7c3aed', '#0d9488'];
+            const colors = ['#006837', '#c59b27', '#0284c7', '#059669', '#0d9488', '#0d9488'];
 
             const barsHtml = REGIONS.map((r, idx) => {
                 const gmv = Math.round(r.baseGmv * m);
@@ -689,7 +689,7 @@
                 const series = [
                     { name: 'الطماطم المحمية', color: '#dc2626', data: [98.2, 98.8, 99.1, 98.4, 98.9, 99.3, 98.7] },
                     { name: 'البطاطس (سبونتا)', color: '#d97706', data: [99.0, 98.7, 98.9, 99.2, 99.1, 98.8, 99.0] },
-                    { name: 'البصل المحلي', color: '#7c3aed', data: [97.4, 97.9, 98.1, 97.8, 98.3, 98.5, 98.2] },
+                    { name: 'البصل المحلي', color: '#0d9488', data: [97.4, 97.9, 98.1, 97.8, 98.3, 98.5, 98.2] },
                     { name: 'الخيار', color: '#006a38', data: [98.5, 98.1, 98.6, 98.9, 98.4, 98.7, 98.6] }
                 ];
                 const W = 900, H = 185, padL = 48, padR = 24, padT = 16, padB = 30;

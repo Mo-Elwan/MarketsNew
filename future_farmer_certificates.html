@@ -117,8 +117,8 @@
                 <span>المزارع والمنتج الزراعي (نشط)</span>
             </a>
             <!-- تاب مركز الخدمة المعتمد (الوسيط اللوجستي) -->
-            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-purple-800 hover:bg-purple-50/70 border border-transparent">
-                <i data-lucide="building-2" class="w-4 h-4 text-purple-600"></i>
+            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-mewa-50/70 border border-transparent">
+                <i data-lucide="building-2" class="w-4 h-4 text-mewa-700"></i>
                 <span>مركز الخدمة المعتمد</span>
             </a>
 
@@ -597,7 +597,7 @@
                 ? 'px-3 py-1 rounded-lg text-xs font-black bg-mewa-700 text-white shadow-xs transition'
                 : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-mewa-800 transition';
             if (bBtn) bBtn.className = currentCertRole === 'broker'
-                ? 'px-3 py-1 rounded-lg text-xs font-black bg-purple-700 text-white shadow-xs transition'
+                ? 'px-3 py-1 rounded-lg text-xs font-black bg-mewa-700 text-white shadow-xs transition'
                 : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 hover:text-mewa-800 transition';
             applyFilters();
         }
@@ -781,11 +781,11 @@
                             <!-- زر عرض المنتج في المزاد (للمباشر أو لمركز الخدمة بالوكالة) أو متابعة إدارة مركز الخدمة -->
                             ${lot.fulfillment_mode === 'broker' && currentCertRole !== 'broker' ? (
                                 lot.auction || lot.status === 'auction_active' ? `
-                                <a href="future_auction.html?role=farmer" class="flex-1 sm:flex-none px-4 py-2 bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 font-black rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs">
+                                <a href="future_auction.html?role=farmer" class="flex-1 sm:flex-none px-4 py-2 bg-mewa-50 hover:bg-mewa-100 text-mewa-900 border border-emerald-200 font-black rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs">
                                     <span>🤝 متابعة المزاد (يُدار بواسطة ${lot.assigned_broker || lot.broker_name || 'مركز الخدمة'})</span>
                                 </a>
                                 ` : `
-                                <span class="flex-1 sm:flex-none px-4 py-2 bg-purple-50 text-purple-900 border border-purple-200 font-black rounded-xl flex items-center justify-center gap-1.5">
+                                <span class="flex-1 sm:flex-none px-4 py-2 bg-mewa-50 text-mewa-900 border border-emerald-200 font-black rounded-xl flex items-center justify-center gap-1.5">
                                     <span>🤝 يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز خدمة معتمد'}</span>
                                 </span>
                                 `
