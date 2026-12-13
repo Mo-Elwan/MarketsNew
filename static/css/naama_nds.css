@@ -65,16 +65,19 @@ html, body {
 .naama-nav-link {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: 74px;
-    padding: 0 16px;
-    font-size: 14px;
+    gap: 5px;
+    height: 70px;
+    padding: 0 13px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--naama-text);
     transition: all 0.2s ease;
     position: relative;
     white-space: nowrap;
 }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 .naama-nav-link:hover {
     color: var(--naama-primary);
