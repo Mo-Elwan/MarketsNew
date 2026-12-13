@@ -37,8 +37,15 @@
         <footer id="naama-unified-footer" class="bg-slate-50 border-t border-slate-200 mt-10 no-print text-slate-700" dir="rtl" style="font-family: 'Tajawal', sans-serif;">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-5">
                 
-                <!-- صف متاجر التطبيقات (أعلى اليسار في RTL) -->
-                <div class="flex flex-wrap items-center justify-end gap-2.5 pb-4 border-b border-slate-200/90">
+                <!-- صف تطبيق نظام المزادات الوطنية ومتاجر التطبيقات -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200/90">
+                    <div class="text-center lg:text-right space-y-0.5">
+                        <div class="text-xs sm:text-sm font-black text-slate-900">تطبيق نظام المزادات الوطنية</div>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+                            متابعة المزادات الحية، تصفح خريطة المزارع والمسافات، تقديم المزايدات الفورية، والسداد عبر المحفظة الإلكترونية من جوالك.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2.5 shrink-0">
                     <a href="future_mobile_app.html" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200 hover:border-mewa-700 rounded-lg px-3.5 py-1.5 shadow-2xs transition text-[11px] font-extrabold text-slate-800" title="تطبيق السوق الزراعي الرقمي على Google Play">
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.7v16c0 .7.2 1.3.6 1.7l.1.1 9-9v-.2l-9-9-.1.1z"/><path fill="#34A853" d="M15.7 15.1l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/><path fill="#FBBC05" d="M15.8 15l-3.1-3.1-9.1 9.1c.3.4.9.4 1.6 0l10.6-6z"/><path fill="#EA4335" d="M15.8 9L5.2 3c-.7-.4-1.3-.4-1.6 0l9.1 9.1L15.8 9z"/></svg>
                         <span>Google Play</span>
@@ -51,6 +58,7 @@
                         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#CF0A2C"><path d="M12 2c-.7 2.4-2.1 5.1-2.1 7.6 0 1.4.9 2.4 2.1 2.4s2.1-1 2.1-2.4C14.1 7.1 12.7 4.4 12 2zm-6.8 3.1c.6 2.3 1.4 5.1 3.1 6.7 1 .9 2.4.7 3-.4.6-1 .1-2.4-1.2-3.4C8.4 6.7 6.8 5.8 5.2 5.1zm13.6 0c-1.6.7-3.2 1.6-4.9 2.9-1.3 1-1.8 2.4-1.2 3.4.6 1.1 2 1.3 3 .4 1.7-1.6 2.5-4.4 3.1-6.7zM3 11.4c1.9 1.6 4.1 3.2 6.4 3.5 1.3.2 2.3-.7 2.2-1.9-.1-1.1-1.2-2-2.7-2.2-2-.3-4-.1-5.9.6zm18 0c-1.9-.7-3.9-.9-5.9-.6-1.5.2-2.6 1.1-2.7 2.2-.1 1.2.9 2.1 2.2 1.9 2.3-.3 4.5-1.9 6.4-3.5z"/></svg>
                         <span>HUAWEI</span>
                     </a>
+                    </div>
                 </div>
 
                 <!-- الصف الرئيسي السفلي: الروابط وحقوق النشر (يمين) + الجوائز (وسط) + الشعارات (يسار) -->
