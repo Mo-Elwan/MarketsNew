@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تقارير ومعاملات التاجر | السوق الزراعي الرقمي — منصة نماء</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: { 50: '#f0f9f4', 100: '#dbf0e4', 600: '#006837', 700: '#00542c', 800: '#034424', 900: '#02381e', 950: '#012413' },
+                        naamaGold: { 100: '#fcf8ec', 300: '#edd88b', 400: '#e3b84c', 500: '#c59b27', 600: '#a7801a' }
+                    },
+                    fontFamily: { tajawal: ['Tajawal', 'Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/future_static_store.js"></script>
+    <script src="static/js/wallet_store.js"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .naama-card { background: #ffffff; border: 1px solid #e9ecef; box-shadow: 0 4px 20px -2px rgba(0, 104, 55, 0.05); transition: all 0.25s ease; }
+        .naama-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -4px rgba(0, 104, 55, 0.1); border-color: #c59b27; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <div class="h-1.5 gold-line w-full no-print"></div>
+
+    <!-- الهيدر الرسمي -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-24 gap-2 sm:gap-4">
+            <div class="flex items-center gap-3">
+                <a href="future_portal.html?role=buyer" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-mewa-50 text-mewa-800 hover:bg-mewa-700 hover:text-white border border-mewa-200 flex items-center justify-center transition shadow-xs" title="العودة لبوابة التاجر">
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="future_portal.html" class="flex items-center gap-2 sm:gap-4 min-w-0">
+                    <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-10 sm:h-16 w-auto object-contain flex-shrink-0">
+                    <div class="border-r-2 border-slate-200 pr-2.5 sm:pr-4 flex flex-col justify-center min-w-0">
+                        <h1 class="text-sm sm:text-xl font-black text-mewa-900 leading-tight truncate">لوحة تقارير ومعاملات التاجر</h1>
+                        <p class="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5 truncate">متابعة المشتريات، حساب الضمان (Escrow)، حالة الشحنات، والرد على النزاعات</p>
+                    </div>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 flex-shrink-0">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
+
+        <!-- تابات التنقل الموحدة بين الأدوار -->
+        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar no-print">
+            <a href="future_farmer_lots.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="sprout" class="w-4 h-4 text-emerald-600"></i>
+                <span>المزارع والمنتج الزراعي</span>
+            </a>
+            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-mewa-50/70">
+                <i data-lucide="building-2" class="w-4 h-4 text-mewa-700"></i>
+                <span>مركز الخدمة المعتمد</span>
+            </a>
+            <a href="future_auction.html?role=buyer" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-naamaGold-300"></i>
+                <span>المشتري والتاجر (نشط)</span>
+            </a>
+            <a href="future_oversight.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
+                <span>إدارة السوق والرقابة</span>
+            </a>
+            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 mr-auto">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>لوحة المنظومة الشاملة</span>
+            </a>
+        </div>
+
+        <!-- شريط تنقل المشتري والتاجر الفرعي -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
+            <a href="future_auction.html?role=buyer" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="gavel" class="w-4 h-4 text-amber-500"></i>
+                <span>1. قاعة المزاد الوطني الموحد</span>
+            </a>
+            <a href="future_buyer_orders.html" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="receipt" class="w-4 h-4 text-emerald-600"></i>
+                <span>2. مزايداتي وفواتيري وتتبع الشحنات</span>
+            </a>
+            <div class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-300 font-black flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-700"></i>
+                <span>3. لوحة المعاملات المالية والنزاعات (الشاشة الحالية)</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            </div>
+        </div>
+
+        <!-- بنر التاجر التنفيذي -->
+        <div class="bg-gradient-to-l from-mewa-900 via-mewa-800 to-mewa-700 rounded-3xl p-6 text-white shadow-md border-b-4 border-naamaGold-500 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">
+                    <i data-lucide="building" class="w-3.5 h-3.5"></i> حساب المشتري المعتمد • شركة التميمي للأسواق (السجل التجاري موثق)
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black">لوحة ذكاء المشتريات والمعاملات المالية والنزاعات</h2>
+                <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+                    رؤية فورية لإجمالي مشترياتك، المبالغ المحمية في حساب الضمان (Escrow)، التوفير المحقق عن الأسعار المرجعية، متابعة طلباتك الفعالة، والرد والتعقيب المباشر على النزاعات.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 no-print shrink-0">
+                <button onclick="exportBuyerCSV()" class="px-4 py-2.5 bg-naamaGold-500 hover:bg-naamaGold-600 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-2 shadow-md">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>تصدير كشف المشتريات (CSV)</span>
+                </button>
+                <button onclick="window.print()" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold rounded-xl text-xs transition flex items-center gap-2 border border-white/20">
+                    <i data-lucide="printer" class="w-4 h-4 text-emerald-300"></i>
+                    <span>طباعة التقرير</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 5 بطاقات KPI خاصة بالتاجر -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-mewa-700 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>إجمالي المشتريات المعتمدة</span>
+                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-mewa-700 flex items-center justify-center"><i data-lucide="shopping-bag" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-slate-900" id="b-kpi-spend">0 ر.س</div>
+                <div class="text-[11px] text-emerald-700 font-bold" id="b-kpi-count">0 صفقات مسجلة</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-naamaGold-500 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>محجوز في الضمان (Escrow)</span>
+                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-naamaGold-600 flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-amber-800" id="b-kpi-escrow">0 ر.س</div>
+                <div class="text-[11px] text-slate-500 font-bold">لا يُصرف إلا بعد تأكيد الاستلام</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-blue-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>فواتير بانتظار السداد</span>
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center"><i data-lucide="credit-card" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-blue-900" id="b-kpi-pending">0 فاتورة</div>
+                <a href="future_buyer_orders.html" class="text-[11px] text-blue-700 font-black hover:underline block">الانتقال للسداد الفوري ←</a>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-emerald-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>متوسط التوفير السعري</span>
+                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="trending-down" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-emerald-700">6.8%</div>
+                <div class="text-[11px] text-emerald-800 font-bold">مقارنة بمتوسط الشراء التقليدي</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-rose-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>النزاعات والاعتراضات</span>
+                    <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-rose-800" id="b-kpi-disputes">0 مفتوحة</div>
+                <div class="text-[11px] text-slate-500 font-bold">متوسط الحسم: 42 دقيقة</div>
+            </div>
+        </div>
+
+        <!-- رسمان بيانيان SVG خاصان بالتاجر (بدون مكتبات خارجية) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">تطور مشتريات التاجر الشهرية (B2B / B2C)</h3>
+                        <p class="text-[11px] text-slate-500">مقارنة قيمة الصفقات المرساة بالمزاد مقابل الشراء المباشر (ألف ر.س)</p>
+                    </div>
+                    <span class="text-[10.5px] font-black text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">آخر 6 أشهر</span>
+                </div>
+                <div id="buyer-spend-svg" class="w-full"></div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">توزيع سلة مشترياتك حسب المحاصيل</h3>
+                        <p class="text-[11px] text-slate-500">نسب الإنفاق حسب المجموعات السلعية المعتمدة</p>
+                    </div>
+                    <span class="text-[10.5px] font-black text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">تحليل السلة</span>
+                </div>
+                <div id="buyer-mix-svg" class="w-full"></div>
+            </div>
+        </div>
+
+        <!-- قسم النزاعات والاعتراضات والرد عليها -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-rose-600 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="scale" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">إدارة النزاعات والاعتراضات والرد عليها</h3>
+                        <p class="text-[11px] text-slate-500">متابعة الاعتراضات المرفوعة على الشحنات وإرسال التعقيبات الرسمية للجنة فض النزاعات</p>
+                    </div>
+                </div>
+                <a href="future_buyer_orders.html" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-xs font-black transition no-print">
+                    + رفع اعتراض جديد من سجل الطلبات
+                </a>
+            </div>
+            <div id="buyer-disputes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- جدول المعاملات المالية ومتابعة الطلبات والفواتير -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-sm sm:text-base font-black text-slate-900">سجل المعاملات المالية والطلبات وحساب الضمان (Escrow)</h3>
+                    <p class="text-[11px] text-slate-500">جميع الصفقات المرساة والفواتير وحالة الشحن والتسوية البنكية</p>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs no-print">
+                    <button onclick="setOrderFilter('all')" id="bf-all" class="px-3 py-1.5 rounded-xl bg-mewa-700 text-white font-black">الكل</button>
+                    <button onclick="setOrderFilter('awaiting_payment')" id="bf-awaiting_payment" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">بانتظار السداد</button>
+                    <button onclick="setOrderFilter('in_transit')" id="bf-in_transit" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">قيد الشحن</button>
+                    <button onclick="setOrderFilter('completed')" id="bf-completed" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">مكتملة</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 border-y border-slate-200">
+                            <th class="p-3 font-black">رقم الطلب / الفاتورة</th>
+                            <th class="p-3 font-black">المحصول والمورد</th>
+                            <th class="p-3 font-black">الكمية والسعر</th>
+                            <th class="p-3 font-black">إجمالي الفاتورة</th>
+                            <th class="p-3 font-black">حالة الطلب والضمان</th>
+                            <th class="p-3 font-black no-print">الإجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="buyer-orders-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <footer></footer>
+
+    <script>
+        let currentOrderFilter = 'all';
+
+        function initIcons() { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); }
+
+        function setOrderFilter(status) {
+            currentOrderFilter = status;
+            ['all', 'awaiting_payment', 'in_transit', 'completed'].forEach(k => {
+                const btn = document.getElementById('bf-' + k);
+                if (!btn) return;
+                btn.className = (k === status)
+                    ? 'px-3 py-1.5 rounded-xl bg-mewa-700 text-white font-black'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200';
+            });
+            renderBuyerDashboard();
+        }
+
+        function renderBuyerDashboard() {
+            if (!window.FutureStaticStore) return;
+            window.FutureStaticStore.load();
+            const orders = window.FutureStaticStore.getBuyerOrders() || [];
+            const disputes = window.FutureStaticStore.getDisputes() || [];
+
+            const totalSpend = orders.reduce((s, o) => s + Number(o.total_invoice || o.total_product || 0), 0);
+            const escrowHeld = orders.filter(o => o.status === 'in_transit' || o.status === 'arrived' || o.status === 'disputed')
+                .reduce((s, o) => s + Number(o.total_product || 0), 0);
+            const pendingCount = orders.filter(o => o.status === 'awaiting_payment').length;
+            const openDisputes = disputes.filter(d => d.dispute_status !== 'resolved').length;
+
+            document.getElementById('b-kpi-spend').innerText = Math.round(totalSpend).toLocaleString() + ' ر.س';
+            document.getElementById('b-kpi-count').innerText = `${orders.length} صفقات موثقة`;
+            document.getElementById('b-kpi-escrow').innerText = Math.round(escrowHeld).toLocaleString() + ' ر.س';
+            document.getElementById('b-kpi-pending').innerText = `${pendingCount} فاتورة`;
+            document.getElementById('b-kpi-disputes').innerText = `${openDisputes} مفتوحة`;
+
+            // Render Orders Table
+            const filtered = currentOrderFilter === 'all'
+                ? orders
+                : orders.filter(o => currentOrderFilter === 'in_transit' ? (o.status === 'in_transit' || o.status === 'arrived') : o.status === currentOrderFilter);
+
+            const statusLabels = {
+                awaiting_payment: { text: 'بانتظار السداد', cls: 'bg-amber-100 text-amber-900' },
+                in_transit: { text: 'قيد الشحن المبرد (Escrow محجوز)', cls: 'bg-blue-100 text-blue-900' },
+                arrived: { text: 'وصلت السوق — بانتظار التأكيد', cls: 'bg-emerald-100 text-emerald-900' },
+                completed: { text: 'مكتملة ومسواة', cls: 'bg-emerald-50 text-emerald-800 border border-emerald-200' },
+                disputed: { text: 'اعتراض قيد التحكيم (مجمد)', cls: 'bg-rose-100 text-rose-900' }
+            };
+
+            const tbody = document.getElementById('buyer-orders-tbody');
+            tbody.innerHTML = filtered.map(o => {
+                const st = statusLabels[o.status] || { text: o.status, cls: 'bg-slate-100 text-slate-700' };
+                return `
+                <tr class="hover:bg-slate-50/70 transition">
+                    <td class="p-3 font-mono">
+                        <div class="font-black text-slate-900">${o.order_id}</div>
+                        <div class="text-[10.5px] text-slate-500">${o.invoice_no || ''}</div>
+                    </td>
+                    <td class="p-3">
+                        <div class="font-black text-slate-900">${o.commodity}</div>
+                        <div class="text-[10.5px] text-slate-500">${o.farmer_name} • ${o.target_market || ''}</div>
+                    </td>
+                    <td class="p-3 font-bold text-slate-700">${Number(o.quantity || 0).toLocaleString()} ${o.unit || ''} × ${Number(o.unit_price || 0).toFixed(2)} ر.س</td>
+                    <td class="p-3 font-mono font-black text-mewa-800">${Number(o.total_invoice || o.total_product || 0).toLocaleString()} ر.س</td>
+                    <td class="p-3"><span class="px-2.5 py-1 rounded-full text-[10.5px] font-black ${st.cls}">${st.text}</span></td>
+                    <td class="p-3 no-print">
+                        <a href="future_buyer_orders.html" class="px-3 py-1.5 rounded-lg ${o.status === 'awaiting_payment' ? 'bg-mewa-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} font-black text-[11px] transition inline-block">
+                            ${o.status === 'awaiting_payment' ? 'إتمام السداد' : 'التفاصيل والتتبع'}
+                        </a>
+                    </td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="6" class="p-8 text-center text-slate-400 font-bold">لا توجد معاملات مطابقة لهذا الفلتر</td></tr>`;
+
+            // Render Disputes & Replies
+            const dList = document.getElementById('buyer-disputes-list');
+            dList.innerHTML = disputes.map(d => {
+                const isResolved = d.dispute_status === 'resolved';
+                const replies = (d.replies || []).map(r => `
+                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-[11px] space-y-0.5">
+                        <div class="flex items-center justify-between font-black ${r.sender_role === 'buyer' ? 'text-blue-800' : 'text-mewa-800'}">
+                            <span>${r.sender_name}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">${r.created_at}</span>
+                        </div>
+                        <p class="text-slate-700 font-medium">${r.text}</p>
+                    </div>`).join('');
+
+                return `
+                <div class="p-4 rounded-2xl border ${isResolved ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'} space-y-3 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-black text-slate-900">${d.dispute_id} • ${d.lot_id || ''}</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isResolved ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                ${isResolved ? '✓ تم الحسم' : 'قيد التحكيم'}
+                            </span>
+                        </div>
+                        <div class="text-xs font-black text-slate-900">${d.commodity || 'شحنة زراعية'} — <span class="text-slate-500 font-bold">${d.seller_name || d.farmer_name || 'مورد معتمد'}</span></div>
+                        <p class="text-[11px] text-slate-700 bg-white/85 p-2.5 rounded-xl border border-slate-200/70"><strong>سبب الاعتراض:</strong> ${d.reason || d.dispute_reason || 'فحص جودة وتبريد'}</p>
+                        ${replies ? `<div class="space-y-1.5">${replies}</div>` : ''}
+                    </div>
+                    ${!isResolved ? `
+                    <div class="flex gap-2 pt-1 no-print">
+                        <input type="text" id="b-reply-${d.dispute_id}" placeholder="أضف تعقيبك أو ملاحظة الاستلام للجنة..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        <button onclick="submitBuyerDisputeReply('${d.dispute_id}')" class="px-3.5 py-1.5 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl text-xs font-black transition shrink-0">إرسال التعقيب</button>
+                    </div>` : ''}
+                </div>`;
+            }).join('') || `<div class="col-span-2 text-center py-6 text-xs font-bold text-slate-400">لا توجد نزاعات مسجلة حالياً.</div>`;
+
+            renderBuyerCharts();
+            initIcons();
+        }
+
+        function submitBuyerDisputeReply(disputeId) {
+            const inp = document.getElementById('b-reply-' + disputeId);
+            const text = inp ? inp.value.trim() : '';
+            if (!text) return;
+            window.FutureStaticStore.replyToDispute(disputeId, 'تعقيب المشتري (شركة التميمي)', 'buyer', text);
+            renderBuyerDashboard();
+        }
+
+        function renderBuyerCharts() {
+            // Bar chart SVG: Monthly B2B vs B2C spend
+            const months = ['يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            const b2b = [72, 85, 94, 112, 128, 145];
+            const b2c = [24, 28, 31, 35, 38, 42];
+            const W = 560, H = 210, padL = 40, padB = 34, padT = 18;
+            const maxV = 160;
+            const barW = 24;
+            const bars = months.map((m, i) => {
+                const cx = padL + 42 + i * 84;
+                const h1 = (b2b[i] / maxV) * (H - padT - padB);
+                const h2 = (b2c[i] / maxV) * (H - padT - padB);
+                return `
+                <g>
+                    <rect x="${cx - barW - 2}" y="${H - padB - h1}" width="${barW}" height="${h1}" rx="5" fill="#006837"><title>مزادات B2B (${m}): ${b2b[i]} ألف ر.س</title></rect>
+                    <rect x="${cx + 2}" y="${H - padB - h2}" width="${barW}" height="${h2}" rx="5" fill="#c59b27"><title>مباشر B2C (${m}): ${b2c[i]} ألف ر.س</title></rect>
+                    <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#475569" font-family="Tajawal" font-size="11" font-weight="800">${m}</text>
+                </g>`;
+            }).join('');
+
+            document.getElementById('buyer-spend-svg').innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-[210px]">
+                    <line x1="${padL}" y1="${H - padB}" x2="${W - 15}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="1.5"/>
+                    ${bars}
+                </svg>
+                <div class="flex items-center justify-center gap-6 text-xs font-bold text-slate-700 pt-1">
+                    <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-xs bg-[#006837] inline-block"></span><span>مشتريات المزادات (B2B)</span></span>
+                    <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-xs bg-[#c59b27] inline-block"></span><span>الشراء المباشر (B2C)</span></span>
+                </div>`;
+
+            // Donut SVG: Category mix
+            const slices = [
+                { label: 'خضار طازجة', pct: 44, color: '#006837' },
+                { label: 'بطاطس ودرنات', pct: 26, color: '#c59b27' },
+                { label: 'تمور ونخيل', pct: 18, color: '#0284c7' },
+                { label: 'فواكه موسمية', pct: 12, color: '#0d9488' }
+            ];
+            const r = 64, circ = 2 * Math.PI * r;
+            let off = 0;
+            const arcs = slices.map(s => {
+                const d = (s.pct / 100) * circ;
+                const a = `<circle cx="100" cy="90" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${d} ${circ - d}" stroke-dashoffset="${-off}" transform="rotate(-90 100 90)"><title>${s.label}: ${s.pct}%</title></circle>`;
+                off += d;
+                return a;
+            }).join('');
+            document.getElementById('buyer-mix-svg').innerHTML = `
+                <svg viewBox="0 0 200 180" class="w-full h-[180px] mx-auto">
+                    ${arcs}
+                    <circle cx="100" cy="90" r="44" fill="#ffffff"/>
+                    <text x="100" y="88" text-anchor="middle" fill="#0f172a" font-family="Tajawal" font-size="14" font-weight="900">100%</text>
+                    <text x="100" y="103" text-anchor="middle" fill="#64748b" font-family="Tajawal" font-size="9.5" font-weight="700">سلة التاجر</text>
+                </svg>
+                <div class="grid grid-cols-2 gap-2 text-[11px] font-bold text-slate-700 pt-2">
+                    ${slices.map(s => `<div class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs inline-block" style="background:${s.color};"></span><span>${s.label} (${s.pct}%)</span></div>`).join('')}
+                </div>`;
+        }
+
+        function exportBuyerCSV() {
+            const orders = window.FutureStaticStore ? window.FutureStaticStore.getBuyerOrders() : [];
+            let csv = "رقم الطلب,رقم الفاتورة,المحصول,المورد,الكمية,السعر,إجمالي الفاتورة,الحالة\n";
+            orders.forEach(o => {
+                csv += `"${o.order_id}","${o.invoice_no || ''}","${o.commodity}","${o.farmer_name}",${o.quantity},${o.unit_price},${o.total_invoice || o.total_product},"${o.status}"\n`;
+            });
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `كشف_مشتريات_التاجر_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderBuyerDashboard);
+        renderBuyerDashboard();
+    </script>
+    <script src="static/js/unified_footer.js"></script>
+</body>
+</html>

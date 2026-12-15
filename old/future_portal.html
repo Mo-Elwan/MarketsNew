@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السوق الزراعي الرقمي | وضع B2B — منصة نماء</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: {
+                            50: '#f0f9f4',
+                            100: '#dbf0e4',
+                            600: '#006837',
+                            700: '#00542c',
+                            800: '#034424',
+                            900: '#02381e',
+                        },
+                        naamaGold: {
+                            100: '#fcf8ec',
+                            300: '#edd88b',
+                            400: '#e3b84c',
+                            500: '#c59b27',
+                            600: '#a7801a',
+                        }
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/future_static_store.js"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .naama-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 20px -2px rgba(0, 104, 55, 0.05);
+            transition: all 0.25s ease-in-out;
+        }
+        .naama-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px -4px rgba(0, 104, 55, 0.1);
+            border-color: #c59b27;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .role-tab-btn.active {
+            background-color: #00542c !important;
+            color: #ffffff !important;
+            border-color: #034424 !important;
+            box-shadow: 0 4px 12px rgba(0, 84, 44, 0.25);
+        }
+        .role-tab-btn.active .role-count {
+            background-color: rgba(255, 255, 255, 0.25) !important;
+            color: #ffffff !important;
+        }
+    </style>
+    <script src="static/js/wallet_store.js"></script>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- الشريط الذهبي العلوي الرسمي -->
+    <div class="h-1.5 gold-line w-full"></div>
+
+    <!-- شريط الخدمات المصغر الموحد المطابق لهوية المنصة -->
+    <div class="bg-white border-b border-slate-200/80 text-xs py-2 text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 overflow-x-auto whitespace-nowrap no-scrollbar">
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                <span class="font-bold text-slate-700">المملكة العربية السعودية | السوق الزراعي الرقمي — وضع B2B</span>
+            </div>
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+                <a href="future_wallet.html" class="text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
+                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-mewa-600"></i> محفظة العميل
+                </a>
+                <span class="text-slate-300">|</span>
+                <span class="text-white bg-gradient-to-r from-mewa-700 to-mewa-800 px-3 py-1 rounded-lg font-black flex items-center gap-1.5 shadow-sm text-[11px] sm:text-xs border border-mewa-900">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-naamaGold-400"></i> ✨ وضع B2B (المنظومة الوطنية الموحدة)
+                </span>
+                <span class="text-slate-300">|</span>
+                <a href="portal.html" class="text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-lg font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
+                    <i data-lucide="history" class="w-3.5 h-3.5 text-naamaGold-600"></i> وضع B2C
+                </a>
+                <span class="text-slate-300">|</span>
+                <a href="future_infographic.html" class="text-mewa-700 hover:underline font-bold flex items-center gap-1 transition text-[11px] sm:text-xs">
+                    <i data-lucide="presentation" class="w-3.5 h-3.5 text-mewa-600"></i> الإنفوجرافيك التنفيذي 4K
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ترويسة الصفحة الرسمية الموحدة مع شعارات الوزارة ومنصة نما -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-24 gap-2 sm:gap-4">
+            
+            <!-- الشعار وعنوان المنصة -->
+            <a href="future_portal.html" class="flex items-center gap-2 sm:gap-4 min-w-0">
+                <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-10 sm:h-16 w-auto object-contain flex-shrink-0">
+                <div class="border-r-2 border-slate-200 pr-2.5 sm:pr-4 flex flex-col justify-center min-w-0">
+                    <h1 class="text-sm sm:text-xl md:text-2xl font-black text-mewa-800 tracking-tight leading-tight truncate">السوق الزراعي الرقمي</h1>
+                    <p class="hidden md:block text-[11px] sm:text-xs text-slate-500 font-medium leading-tight mt-0.5 truncate">السوق الزراعي الرقمي — المنظومة الرقمية الموحدة لربط وتداول السلع الزراعية</p>
+                </div>
+            </a>
+
+            <!-- شعار نما ورؤية 2030 -->
+            <div class="flex items-center gap-3">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي للمنظومة -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-8">
+
+        <!-- البنر الترحيبي الرئيسي بهوية نما وألوان الوزارة الرسمية -->
+        <div class="relative bg-gradient-to-r from-mewa-900 via-mewa-800 to-mewa-700 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl p-6 sm:p-10 text-white border-b-4 border-naamaGold-500">
+            <div class="relative z-10 max-w-3xl space-y-3 sm:space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="bg-naamaGold-500 text-mewa-950 text-[11px] sm:text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> وكالة الزراعة • مقترح تطوير أسواق النفع العام بالمملكة
+                    </span>
+                    <a href="future_infographic.html" class="bg-white/15 hover:bg-white/25 text-naamaGold-300 border border-white/20 text-[11px] font-bold px-3 py-1 rounded-full inline-flex items-center gap-1 transition">
+                        <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+                        <span>عرض الإنفوجرافيك التنفيذي الشامل (4K)</span>
+                    </a>
+                </div>
+                <h2 class="text-xl sm:text-3xl md:text-4xl font-black leading-snug sm:leading-tight">
+                    السوق الزراعي الرقمي: تكامل رقمي يربط أسواق الجملة بالمملكة ويُعزز كفاءتها
+                </h2>
+                <p class="text-xs sm:text-base text-emerald-100 leading-relaxed font-normal">
+                    تحويل أسواق النفع العام المركزية (مثل سوق العزيزية بالرياض وأسواق المناطق) إلى مراكز موثوقة ومجهزة للفحص المخبري، التصنيف القياسي، والمناولة اللوجستية السريعة، مع تداول الصفقات رقمياً عبر مزادات لحظية ودفع مضمون بحساب الضمان المالي (Escrow).
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3 text-xs sm:text-sm">
+                    <a href="future_auction.html" class="bg-white text-mewa-800 hover:bg-emerald-50 font-black px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+                        <i data-lucide="gavel" class="w-4 h-4 text-naamaGold-600"></i> قاعة المزاد الوطني الموحد
+                    </a>
+                    <a href="future_farmer_lots.html" class="bg-mewa-800/80 hover:bg-mewa-800 text-white border border-emerald-500/40 font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="sprout" class="w-4 h-4 text-emerald-300"></i> تسجيل دفعة محصول للمزارع
+                    </a>
+                    <a href="future_oversight.html" class="bg-naamaGold-500 hover:bg-naamaGold-600 text-mewa-950 font-black px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+                        <i data-lucide="scale" class="w-4 h-4"></i> الأسعار المرجعية وفض النزاعات
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== تابات التنقل بين المستفيدين الثلاثة ==================== -->
+        <div class="space-y-6">
+            
+            <!-- شريط التابات المتجاوب الموحد بهوية نما -->
+            <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth" id="beneficiary-tabs-bar">
+                
+                <!-- تاب 1: المزارع والمنتج الزراعي -->
+                <button onclick="switchRole('farmer')" id="role-tab-farmer" class="role-tab-btn active shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
+                    <i data-lucide="sprout" class="w-4 h-4 text-naamaGold-300"></i>
+                    <span>المزارع والمنتج الزراعي</span>
+                    <span class="role-count bg-white/20 text-white text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-black border border-white/20">5 وظائف</span>
+                </button>
+
+                <!-- تاب 2: مركز الخدمة المعتمد (الوسيط اللوجستي) -->
+                <button onclick="switchRole('broker')" id="role-tab-broker" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                    <i data-lucide="building-2" class="w-4 h-4 text-mewa-700"></i>
+                    <span>مركز الخدمة المعتمد</span>
+                    <span class="role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">4 وظائف</span>
+                </button>
+
+                <!-- تاب 3: المشتري والتاجر -->
+                <button onclick="switchRole('buyer')" id="role-tab-buyer" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                    <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-600"></i>
+                    <span>المشتري والتاجر</span>
+                    <span class="role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">3 وظائف</span>
+                </button>
+
+                <!-- تاب 4: إدارة السوق والرقابة -->
+                <button onclick="switchRole('oversight')" id="role-tab-oversight" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
+                    <span>إدارة السوق والرقابة</span>
+                    <span class="role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">5 وظائف</span>
+                </button>
+
+                <!-- تاب 5: عرض المنظومة الكاملة -->
+                <button onclick="switchRole('all')" id="role-tab-all" class="role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 border border-transparent mr-auto">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-slate-500"></i>
+                    <span>عرض الكل</span>
+                    <span class="role-count bg-slate-100 text-slate-600 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200">16 وظيفة</span>
+                </button>
+            </div>
+
+            <!-- شبكة كروت الوظائف الأساسية للمستفيدين (مصممة وفق هوية نما naama-card) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5" id="roles-cards-grid">
+
+                <!-- ==================== 1. وظائف المزارع والمنتج الزراعي ==================== -->
+                
+                <!-- وظيفة مزارع 1: تسجيل الدفعة وإصدار كود التتبع الموحد مع خيار توثيق سعودي جاب المدمج -->
+                <div data-role="farmer" class="role-card bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">المسار 1: التوثيق والاعتماد الزراعي</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="package-plus" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">1. طلب فحص في الموقع وسداد الرسوم</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            تقديم طلب فحص ميداني وسداد رسوم الفحص لزيارة المختص وإصدار الشهادة تمهيداً لعرض المنتجات في المزاد.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_farmer_lots.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>طلب فحص في الموقع</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مزارع 2: فحص الجودة والرتبة المخبرية -->
+                <div data-role="farmer" class="role-card bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">المسار 2: نتائج الفحص والجودة</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="microscope" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">2. شهادة الفحص والجودة</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            استعراض نتائج الفحص المخبري الفوري ونسب النقاوة والعيوب، واعتماد درجات الجودة الرسمية وطباعة الشهادة.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_farmer_certificates.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>استعراض شهادات الجودة</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مزارع 3: عروض المزايدين والترسية -->
+                <div data-role="farmer" class="role-card bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg inline-block border border-amber-100">المسار 3: المبيعات والترسية</span>
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-100">
+                                <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">3. عروض المزايدين والترسية</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة عروض المزايدين المعتمدين واختيار أعلى سعر وترسية البيع، مع الصرف البنكي الفوري من حساب الضمان.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_auction.html?role=farmer" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>عروض المزايدين والترسية</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مزارع 4: تجهيز وتعبئة الشحنات -->
+                <div data-role="farmer" class="role-card bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-emerald-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-emerald-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg inline-block border border-emerald-100">المسار 4: الإعداد اللوجستي والباركود</span>
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100">
+                                <i data-lucide="boxes" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">4. تجهيز وتعبئة الشحنات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            إدارة التعبئة وفق معايير (SASO)، طباعة ملصقات الباركود، فحص التبريد المسبق للشاحنة، وإصدار إذن التحميل.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_farmer_packaging.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>تجهيز وتعبئة الشحنات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مزارع 5: التقارير والإحصائيات -->
+                <div data-role="farmer" class="role-card bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">المسار 5: التحليلات والأداء المالي</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">5. التقارير والإحصائيات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            لوحة تحليلات المبيعات النقدية، مقارنة أسعار الترسية بالمرجعية، ونسب مطابقة الجودة وكشوفات الضمان المالي.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_farmer_reports.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>التقارير والإحصائيات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ==================== 2. وظائف المشتري والتاجر ==================== -->
+                
+                <!-- وظيفة مشتري 1: المزاد الوطني الرقمي الموحد -->
+                <div data-role="buyer" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card h-full">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">المسار 1: تداول الجملة الموحد</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="gavel" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">1. المزاد الوطني الموحد (Live Auction)</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            المزايدة والشراء المباشر عن بُعد لكافة السلع بأسواق المملكة، والاطلاع على شهادات الفحص المخبري المعتمدة.
+                        </p>
+                        <div class="flex items-center gap-2 flex-wrap text-[11px] font-bold text-slate-600 pt-1">
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-600"></i> مزاد حي لحظي
+                            </span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="file-check" class="w-3.5 h-3.5 text-amber-600"></i> فحص وجودة معتمدة
+                            </span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-600"></i> شراء من كافة المناطق
+                            </span>
+                        </div>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-auto space-y-2">
+                        <a href="future_auction.html?role=buyer" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>دخول قاعة المزاد الحي</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مشتري 2: مزايداتي وفواتيري وتتبع الطلبات والاعتراض -->
+                <div data-role="buyer" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card h-full">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg inline-block border border-amber-100">المسار 2: الترسيات والفواتير والتحكيم</span>
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-100">
+                                <i data-lucide="receipt" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">2. مزايداتي وفواتيري وتتبع الطلبات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة المزايدات الفائزة، سداد حساب الضمان البنكي، تتبع سلاسل التبريد اللحظية (IoT)، وتأكيد الاستلام.
+                        </p>
+                        <div class="flex items-center gap-2 flex-wrap text-[11px] font-bold text-slate-600 pt-1">
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="credit-card" class="w-3.5 h-3.5 text-amber-600"></i> سداد الفواتير (Escrow)
+                            </span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="truck" class="w-3.5 h-3.5 text-emerald-600"></i> تتبع الشاحنة (IoT)
+                            </span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-red-600"></i> رفع الاعتراض الفوري
+                            </span>
+                        </div>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-auto space-y-2">
+                        <a href="future_buyer_orders.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>استعراض مزايداتي وفواتيري</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مشتري 3: لوحة التقارير والمعاملات المالية والنزاعات للتاجر -->
+                <div data-role="buyer" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-700 naama-card h-full">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">المسار 3: تقارير التاجر والنزاعات</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">3. المعاملات المالية والطلبات والنزاعات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            لوحة مخصصة للتاجر لمتابعة مشترياته، مبالغ حساب الضمان (Escrow)، تحليل السلة السلعية، والرد المباشر على النزاعات.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-auto space-y-2">
+                        <a href="future_buyer_reports.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>لوحة تقارير ومعاملات التاجر</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ==================== 3. وظائف إدارة السوق والرقابة ==================== -->
+                
+                <!-- وظيفة رقابة 1: إدارة المختبرات واعتماد الرتب -->
+                <div data-role="oversight" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">حوكمة الجودة</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">1. إدارة مختبرات الفحص والتصنيف</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            الإشراف على مختبرات بوابات السوق، فحص الرطوبة والنقاوة والعيوب، وتحديد درجات الجودة والسعر الاسترشادي.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_assaying.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>نظام المختبرات المركزية</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة رقابة 2: نشرة الأسعار المرجعية اليومية -->
+                <div data-role="oversight" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg inline-block border border-amber-100">التسعير العادل والشفافية</span>
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-100">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">2. نشرة الأسعار المرجعية المعتمدة</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            نشر الأسعار الاسترشادية اليومية لكل محصول ودرجة جودة، لتعزيز الشفافية وضبط استقرار السوق ومنع الاحتكار.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_oversight.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>نشرة الأسعار اليومية</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة رقابة 3: لجنة فض النزاعات السريعة (حسم فوري) -->
+                <div data-role="oversight" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">التحكيم الفوري السريع</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="scale" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">3. لجنة فض النزاعات السريعة</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            البت الملزم في بلاغات الاستلام وسلامة التبريد بحسم سريع لحماية المحاصيل وضمان العدالة التعاقدية.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_oversight.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>غرفة فض النزاعات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة رقابة 4: حوكمة حساب الضمان ورسوم الاستدامة -->
+                <div data-role="oversight" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg inline-block border border-amber-100">الاستدامة المالية والأمن الغذائي</span>
+                            <div class="w-11 h-11 rounded-xl bg-amber-50 text-naamaGold-600 flex items-center justify-center border border-amber-100">
+                                <i data-lucide="line-chart" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">4. حوكمة حسابات الضمان ورسوم التشغيل</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة تسويات حساب الضمان البنكي، تحصيل رسوم الاستدامة (5%)، ومراقبة حركة السيولة والتدفقات النقدية.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4 space-y-2">
+                        <a href="future_oversight.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>لوحة الرقابة والضمان</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة رقابة 5: المؤشرات الوطنية والتقارير التنفيذية -->
+                <div data-role="oversight" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-mewa-600 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-mewa-600 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-700 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-mewa-100">المسار 5: ذكاء الأعمال والرصد السيادي</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-600 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">5. المؤشرات الوطنية والتقارير التنفيذية</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            رصد مؤشرات الأمن الغذائي وحجم التداولات الوطنية، نسب مطابقة الجودة، وتقارير أداء الأسواق المركزية.
+                        </p>
+                        <div class="flex items-center gap-2 flex-wrap text-[11px] font-bold text-slate-600 pt-1">
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-emerald-600"></i> مؤشرات الأمن الغذائي
+                            </span>
+                            <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200 flex items-center gap-1">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-blue-600"></i> تقارير معتمدة
+                            </span>
+                        </div>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-auto space-y-2">
+                        <a href="future_oversight_reports.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>المؤشرات والتقارير التنفيذية</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ==================== وظائف مركز الخدمة المعتمد (الوسيط اللوجستي) ==================== -->
+                
+                <!-- وظيفة مركز خدمة 1: الشهادات وإدراج الدفعات المفوضة في المزاد -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-emerald-200">مهمة المركز 1: الفحص والإدراج</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="microscope" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">1. استلام الشهادات وإدراج الدفعات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            استعراض شهادات الفحص المخبري للدفعات المفوضة لمركز الخدمة فقط وإدراجها في المزاد الوطني بالوكالة عن المزارع.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_farmer_certificates.html?role=broker" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>إدارة الشهادات والإدراج</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-naamaGold-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مركز خدمة 2: إدارة المزاد والترسية بالوكالة -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-emerald-200">مهمة المركز 2: المزاد والترسية</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="gavel" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">2. إدارة العروض والترسية بالوكالة</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة مزايدات التجار على الدفعات المسندة للمركز وترسية أفضل عرض سعري وإصدار الفاتورة وأمر الضمان تلقائياً.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_auction.html?role=broker" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>دخول قاعة المزاد (بالوكالة)</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-naamaGold-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مركز خدمة 3: التعبئة وملصقات QR وتفويج الشاحنات -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-emerald-200">مهمة المركز 3: اللوجستيات والتفويج</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">3. التعبئة وملصقات QR والتفويج</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            الفرز والتعبئة المعيارية، طباعة ملصقات الـ QR، تعيين السائق والشاحنة المبردة، وإصدار إذن التحميل والتفويج الرسمي.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_farmer_packaging.html?role=broker" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>تجهيز وتفويج الشحنات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-naamaGold-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- وظيفة مركز خدمة 4: التسويات المالية وعمولة المركز -->
+                <div data-role="broker" class="role-card hidden bg-white p-6 rounded-2xl border border-slate-200 h-full hover:border-naamaGold-500 hover:shadow-lg transition-all duration-300 flex flex-col justify-between border-t-4 border-t-naamaGold-500 naama-card">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10.5px] font-bold text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-lg inline-block border border-emerald-200">مهمة المركز 4: التسويات والضمان</span>
+                            <div class="w-11 h-11 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center border border-mewa-100">
+                                <i data-lucide="wallet" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-black text-slate-900">4. لوحة الأداء وإدارة النزاعات</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium">
+                            متابعة التداولات المدارة بالوكالة، صافي عمولة مركز الخدمة (10%)، كفاءة التبريد، والرد الرسمي على النزاعات نيابة عن المزارع.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-slate-100 mt-4">
+                        <a href="future_broker_reports.html" class="w-full bg-mewa-700 hover:bg-mewa-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-sm hover:shadow transition flex items-center justify-center gap-2 text-xs">
+                            <span>لوحة الأداء وإدارة النزاعات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4 text-naamaGold-300"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- الفوتر الرسمي الموحد بهوية نما -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <img src="static/images/naama_logo.png" alt="نماء" class="h-6 w-auto">
+                <span class="font-bold text-slate-700">السوق الزراعي الرقمي — وضع B2B</span>
+                <span>•</span>
+                <span>وزارة البيئة والمياه والزراعة</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="portal.html" class="hover:text-emerald-700 transition">الانتقال إلى وضع B2C</a>
+                <a href="future_infographic.html" class="hover:text-emerald-700 transition font-bold text-emerald-700">الإنفوجرافيك 4K</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+
+        // التبديل بين تابات المستفيدين الثلاثة مع توحيد تنسيق الأزرار والشبكة التجاوبية
+        function switchRole(role) {
+            const tabsConfig = [
+                { id: 'farmer', iconDefault: 'text-emerald-600' },
+                { id: 'broker', iconDefault: 'text-mewa-700' },
+                { id: 'buyer', iconDefault: 'text-amber-600' },
+                { id: 'oversight', iconDefault: 'text-naamaGold-600' },
+                { id: 'all', iconDefault: 'text-slate-500' }
+            ];
+
+            tabsConfig.forEach(t => {
+                const btn = document.getElementById('role-tab-' + t.id);
+                if (btn) {
+                    const icon = btn.querySelector('svg, i');
+                    const badge = btn.querySelector('.role-count');
+                    
+                    if (t.id === role) {
+                        btn.className = t.id === 'broker'
+                            ? 'role-tab-btn active shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800'
+                            : 'role-tab-btn active shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800';
+                        if (icon) {
+                            icon.classList.remove('text-emerald-600', 'text-mewa-700', 'text-amber-600', 'text-naamaGold-600', 'text-slate-500');
+                            icon.classList.add('text-naamaGold-300');
+                        }
+                        if (badge) {
+                            badge.className = 'role-count bg-white/20 text-white text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-black border border-white/20';
+                        }
+                    } else {
+                        btn.className = 'role-tab-btn shrink-0 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70 border border-transparent';
+                        if (icon) {
+                            icon.classList.remove('text-naamaGold-300');
+                            icon.classList.add(t.iconDefault);
+                        }
+                        if (badge) {
+                            badge.className = 'role-count bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full font-bold border border-slate-200';
+                        }
+                    }
+                }
+            });
+
+            // إظهار وإخفاء الكروت حسب الدور
+            const cards = document.querySelectorAll('.role-card');
+            cards.forEach(card => {
+                const cardRole = card.getAttribute('data-role');
+                if (role === 'all' || cardRole === role) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // ضبط الشبكة التجاوبية بدقة لكل فئة لمنع انكسار التصميم
+            const grid = document.getElementById('roles-cards-grid');
+            if (grid) {
+                if (role === 'buyer') {
+                    // للمشتري والتاجر (3 وظائف): 3 بطاقات متوازنة
+                    grid.className = 'grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto';
+                } else if (role === 'broker') {
+                    // لمركز الخدمة المعتمد (4 وظائف): 4 أعمدة متساوية
+                    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+                } else if (role === 'oversight') {
+                    // للرقابة (5 وظائف): 5 أعمدة متساوية للشاشات الكبيرة و 3 للمتوسطة
+                    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5';
+                } else if (role === 'farmer') {
+                    // للمزارع (5 وظائف): 5 أعمدة للشاشات الكبيرة و 3 للمتوسطة
+                    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5';
+                } else {
+                    // عرض الكل (16 وظيفة): 3 إلى 4 أعمدة
+                    grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
+                }
+            }
+
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        }
+
+        // قراءة باراميتر role من الـ URL إن وجد
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialRole = urlParams.get('role');
+        if (initialRole && ['farmer', 'broker', 'buyer', 'oversight', 'all'].includes(initialRole)) {
+            switchRole(initialRole);
+        }
+
+        // جلب الإحصائيات الحية
+        function loadAnalytics() {
+            if (window.location.protocol === 'file:' && window.FutureStaticStore) {
+                renderAnalytics(window.FutureStaticStore.getAnalytics());
+                return;
+            }
+            fetch('/api/future/analytics')
+                .then(res => res.ok ? res.json() : Promise.reject())
+                .then(data => renderAnalytics(data))
+                .catch(() => {
+                    if (window.FutureStaticStore) {
+                        renderAnalytics(window.FutureStaticStore.getAnalytics());
+                    }
+                });
+        }
+
+        function renderAnalytics(data) {
+            const g = document.getElementById('kpi-graded');
+            const a = document.getElementById('kpi-auctions');
+            const e = document.getElementById('kpi-escrow');
+            const d = document.getElementById('kpi-disputes');
+            if (g) g.innerText = data.graded_count + ' دفعات معتمدة';
+            if (a) a.innerText = data.active_auctions + ' مزادات حية';
+            if (e) e.innerText = Number(data.escrow_total).toLocaleString() + ' ر.س';
+            if (d) d.innerText = data.average_dispute_resolution_minutes + ' دقيقة';
+        }
+
+        loadAnalytics();
+    </script>
+    <script src="static/js/unified_footer.js"></script>
+</body>
+</html>
