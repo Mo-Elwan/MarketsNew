@@ -1110,7 +1110,9 @@
             }
 
             const lot = this.data.lots.find(l => l.lot_id === order.lot_id);
-            if (lot) lot.status = 'in_transit';
+            if (lot && !['arrived', 'completed'].includes(lot.status)) {
+                lot.status = 'in_transit';
+            }
 
             this.save();
             return order;
@@ -1136,7 +1138,13 @@
             }
 
             const lot = this.data.lots.find(l => l.lot_id === order.lot_id);
-            if (lot) lot.status = 'in_transit';
+            if (lot) {
+                lot.status = 'completed';
+                if (lot.packaging) {
+                    lot.packaging.status = 'delivered';
+                    lot.packaging.delivered_at = order.completed_at;
+                }
+            }
 
             this.save();
             return order;
@@ -1241,6 +1249,29 @@
             } else if (newStatus === 'dispatched') {
                 lot.packaging.precooling_done = true;
                 lot.status = 'in_transit';
+                const order = (this.data.buyerOrders || []).find(o => o.lot_id === lotId);
+                if (order && !['arrived', 'completed', 'disputed'].includes(order.status)) {
+                    order.status = 'in_transit';
+                    order.tracking = Object.assign(order.tracking || {}, {
+                        step: 3,
+                        step_title: 'تم التحميل والتفويج • الشحنة في الطريق المبرد إلى المشتري',
+                        truck_plate: lot.packaging.truck_plate || (order.tracking && order.tracking.truck_plate) || '---',
+                        driver_name: lot.packaging.driver_name || (order.tracking && order.tracking.driver_name) || '---',
+                        driver_phone: lot.packaging.driver_phone || (order.tracking && order.tracking.driver_phone) || '---'
+                    });
+                }
+            } else if (newStatus === 'arrived') {
+                lot.packaging.precooling_done = true;
+                lot.packaging.arrived_at = new Date().toISOString().slice(0, 16).replace('T', ' ');
+                lot.status = 'arrived';
+                const order = (this.data.buyerOrders || []).find(o => o.lot_id === lotId);
+                if (order && !['completed', 'disputed'].includes(order.status)) {
+                    order.status = 'arrived';
+                    order.tracking = Object.assign(order.tracking || {}, {
+                        step: 4,
+                        step_title: 'وصلت الشحنة لموقع المشتري • بانتظار تأكيد الاستلام ومطابقة الجودة'
+                    });
+                }
             }
             this.save();
             return lot;

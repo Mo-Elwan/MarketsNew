@@ -577,6 +577,14 @@
                 } else if (ord.status === 'in_transit') {
                     statusBadge = `<span class="bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-2xs"><i data-lucide="truck" class="w-3.5 h-3.5 text-emerald-700"></i> تم السداد • في الطريق ومبردة</span>`;
                     actionButtons = `
+                        <button onclick="confirmDelivery('${ord.order_id}')" class="px-3.5 py-2.5 bg-mewa-700 hover:bg-mewa-800 text-white text-xs font-black rounded-xl shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="check-check" class="w-4 h-4 text-emerald-300"></i>
+                            <span>تأكيد وصول واستلام الشحنة</span>
+                        </button>
+                        <button onclick="openDisputeModal('${ord.order_id}', '${ord.commodity}', '${ord.lot_id}')" class="px-3.5 py-2.5 bg-red-50 hover:bg-red-100 text-red-800 border border-red-300 text-xs font-black rounded-xl transition flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-red-600"></i>
+                            <span>تقديم اعتراض</span>
+                        </button>
                         <a href="future_coldchain.html" class="px-3.5 py-2 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold rounded-xl transition flex items-center gap-1.5">
                             <i data-lucide="thermometer-snowflake" class="w-4 h-4 text-emerald-700"></i>
                             <span>تتبع سلاسل التبريد IoT</span>
