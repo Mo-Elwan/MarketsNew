@@ -253,11 +253,11 @@
                     <div class="flex flex-wrap items-center gap-2.5">
                         <!-- خيار عرض المزادات المفتوحة فقط أو عرض الكل -->
                         <div class="inline-flex items-center p-1 rounded-lg bg-[#f3f4f6] border border-[#e5e7eb] gap-1" role="group" aria-label="تصفية حالة المزاد">
-                            <button type="button" id="status-filter-open" onclick="setAuctionStatusFilter('open')" class="px-3 py-1.5 rounded-[5px] text-xs font-semibold text-[#384250] hover:text-[#1b8354] transition inline-flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <button type="button" id="status-filter-open" onclick="setAuctionStatusFilter('open')" class="px-3 py-1.5 rounded-[5px] text-xs font-bold bg-[#1b8354] text-white shadow-2xs transition inline-flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
                                 <span>المزادات المفتوحة فقط</span>
                             </button>
-                            <button type="button" id="status-filter-all" onclick="setAuctionStatusFilter('all')" class="px-3 py-1.5 rounded-[5px] text-xs font-bold bg-[#1b8354] text-white shadow-2xs transition inline-flex items-center gap-1.5">
+                            <button type="button" id="status-filter-all" onclick="setAuctionStatusFilter('all')" class="px-3 py-1.5 rounded-[5px] text-xs font-semibold text-[#384250] hover:text-[#1b8354] transition inline-flex items-center gap-1.5">
                                 <span>عرض الكل</span>
                             </button>
                         </div>
@@ -671,7 +671,7 @@
             applyAuctionFilters();
         }
 
-        let auctionStatusFilter = 'all';
+        let auctionStatusFilter = 'open';
 
         function setAuctionStatusFilter(mode) {
             auctionStatusFilter = (mode === 'open') ? 'open' : 'all';
@@ -691,7 +691,7 @@
             document.getElementById('filter-region').value = 'all';
             document.getElementById('filter-eta').value = 'all';
             document.getElementById('filter-sort').value = 'default';
-            setAuctionStatusFilter('all');
+            setAuctionStatusFilter('open');
         }
 
         function applyAuctionFilters() {
