@@ -968,13 +968,13 @@
                 let actionsHtml = '';
 
                 if (currentRole === 'farmer' || currentRole === 'broker') {
-                    const isBrokerDelegated = lot.fulfillment_mode === 'broker';
-                    const canAward = (currentRole === 'farmer' && !isBrokerDelegated) || (currentRole === 'broker' && isBrokerDelegated);
-                    const brokerBanner = isBrokerDelegated ? `
+                    // تنفيذ الترسية حصرياً عبر مركز الخدمة المعتمد؛ المزارع للمتابعة الشفافة فقط
+                    const canAward = (currentRole === 'broker');
+                    const brokerBanner = `
                         <div class="p-2.5 rounded-xl bg-mewa-50 border border-emerald-200 flex items-center justify-between gap-2 text-[11px]">
                             <span class="font-black text-mewa-900">🤝 يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز خدمة معتمد'}</span>
                             <span class="font-bold text-mewa-700 shrink-0">${currentRole === 'farmer' ? 'متابعة شفافة فقط (صافي المزارع 85%)' : 'صلاحية الترسية والشحن نشطة'}</span>
-                        </div>` : '';
+                        </div>`;
 
                     // ==================== منظور المزارع / مركز الخدمة: قائمة المزايدين + الترسية حسب الصلاحية ====================
                     actionsHtml = `

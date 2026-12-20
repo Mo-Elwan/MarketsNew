@@ -712,17 +712,17 @@
                 });
             }
 
-            // إدراج إجراء المزاد المناسب داخل نافذة التفاصيل
+            // إدراج إجراء المزاد المناسب داخل نافذة التفاصيل (مركز الخدمة المعتمد حصراً)
             const actionSlot = document.getElementById('m_auction_action_slot');
             if (actionSlot) {
-                if (lot.fulfillment_mode === 'broker' && currentCertRole !== 'broker') {
+                if (currentCertRole !== 'broker') {
                     actionSlot.innerHTML = lot.auction || lot.status === 'auction_active'
-                        ? `<a href="future_auction.html?role=farmer" class="px-4 py-2 bg-[#f3fcf6] hover:bg-[#dbf0e4] text-[#0d5937] border border-[#b8eacb] rounded-[6px] font-semibold text-xs transition">متابعة المزاد (عبر ${lot.assigned_broker || lot.broker_name || 'مركز الخدمة'})</a>`
-                        : `<span class="px-3 py-1.5 bg-[#f3fcf6] text-[#0d5937] border border-[#b8eacb] rounded-[6px] font-semibold text-xs">يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز خدمة معتمد'}</span>`;
+                        ? `<a href="future_auction.html?role=farmer" class="px-4 py-2 bg-[#f3fcf6] hover:bg-[#dbf0e4] text-[#0d5937] border border-[#b8eacb] rounded-[6px] font-semibold text-xs transition">متابعة المزاد (عبر ${lot.assigned_broker || lot.broker_name || 'مركز الخدمة المعتمد'})</a>`
+                        : `<span class="px-3 py-1.5 bg-[#f3fcf6] text-[#0d5937] border border-[#b8eacb] rounded-[6px] font-semibold text-xs">يُدرج في المزاد بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز الخدمة المعتمد'} (متابعة فقط)</span>`;
                 } else if (lot.auction || lot.status === 'auction_active') {
-                    actionSlot.innerHTML = `<a href="future_auction.html?role=${currentCertRole === 'broker' ? 'broker' : 'farmer'}" class="px-4 py-2 bg-[#c59b27] hover:bg-[#a7801a] text-white rounded-[6px] font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="gavel" class="w-3.5 h-3.5"></i><span>متابعة المزاد الحي</span></a>`;
+                    actionSlot.innerHTML = `<a href="future_auction.html?role=broker" class="px-4 py-2 bg-[#c59b27] hover:bg-[#a7801a] text-white rounded-[6px] font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="gavel" class="w-3.5 h-3.5"></i><span>متابعة المزاد الحي</span></a>`;
                 } else {
-                    actionSlot.innerHTML = `<button type="button" onclick="launchLotToAuction('${lot.lot_id}'); closeCertModal();" class="px-4 py-2 bg-[#161616] hover:bg-[#1b8354] text-white rounded-[6px] font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="gavel" class="w-3.5 h-3.5"></i><span>${currentCertRole === 'broker' ? 'إدراج في المزاد (بالوكالة)' : 'عرض المنتج في المزاد'}</span></button>`;
+                    actionSlot.innerHTML = `<button type="button" onclick="launchLotToAuction('${lot.lot_id}'); closeCertModal();" class="px-4 py-2 bg-[#161616] hover:bg-[#1b8354] text-white rounded-[6px] font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="gavel" class="w-3.5 h-3.5"></i><span>إدراج في المزاد (بالوكالة)</span></button>`;
                 }
             }
 

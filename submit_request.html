@@ -265,92 +265,88 @@
                 </div>
             </div>
 
-            <!-- 4. آلية البيع (مباشر أو مركز خدمة / وسيط) -->
+            <!-- 4. تسليم الدفعة وإسنادها لمركز الخدمة المعتمد (إلزامي) -->
             <div class="naama-card p-6 rounded-3xl space-y-4">
-                <div class="border-b border-slate-100 pb-3">
-                    <h2 class="text-base font-black text-slate-900 section-tag">4. آلية البيع والخدمات اللوجستية</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">حدد هل ستقوم بالتجهيز والتوصيل بنفسك، أو إسنادها لمركز خدمة معتمد</p>
+                <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-base font-black text-slate-900 section-tag">4. طريقة تسليم الطلب وإسناده لمركز الخدمة المعتمد</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">يتم البيع والتداول حصرياً عبر مراكز الخدمة المعتمدة — اختر طريقة تسليم المحصول للمركز</p>
+                    </div>
+                    <span class="text-xs bg-naamaGold-100 text-naamaGold-700 font-bold px-2.5 py-1 rounded-full border border-naamaGold-400">إلزامي</span>
                 </div>
 
                 <div class="space-y-4">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <!-- خيار 1: بيع مباشر -->
+                        <!-- خيار 1: إرسال الطلب لمركز الخدمة (50 ر.س) -->
                         <label class="cursor-pointer">
-                            <input type="radio" name="fulfillment_choice" value="direct" checked onchange="toggleFulfillmentMode('direct')" class="hidden type-radio">
-                            <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-slate-300 space-y-1.5">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-mewa-600"></i>
-                                    <h4 class="text-sm font-black text-slate-900">البيع والتسليم المباشر</h4>
+                            <input type="radio" name="intake_method" value="service_center_dropoff" data-fee="50" checked onchange="updateIntakeFee('service_center_dropoff')" class="hidden type-radio">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-slate-300 space-y-2 h-full">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="warehouse" class="w-4 h-4 text-mewa-700"></i>
+                                        <h4 class="text-sm font-black text-slate-900">إرسال الطلب إلى مركز الخدمة</h4>
+                                    </div>
+                                    <span class="text-xs font-black text-mewa-800 bg-mewa-50 border border-mewa-200 px-2.5 py-0.5 rounded-full shrink-0">50 ر.س</span>
                                 </div>
-                                <p class="text-xs text-slate-500 leading-relaxed">أنا مسؤول ذاتياً عن التعبئة، التغليف، ونقل وتوصيل الدفعة إلى سوق النفع العام أو المستهلك دون وساطة تشغيلية.</p>
-                                <div class="flex items-center gap-1.5 pt-1">
-                                    <span class="inline-block text-[10px] font-bold text-mewa-800 bg-mewa-50 border border-mewa-200 px-2 py-0.5 rounded-full">تسليم مباشر ذاتي</span>
-                                    <span class="inline-block text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">بدون استقطاع خدمات تشغيلية</span>
+                                <p class="text-xs text-slate-500 leading-relaxed">تسليم الأصناف في مقر مركز الخدمة المعتمد، ويتولى المركز مسؤولية الفحص، الفرز، تحديد الأعداد والباكج، العرض في المتجر، والتوصيل.</p>
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    <span class="inline-block text-[10px] font-bold text-mewa-800 bg-mewa-50 border border-mewa-200 px-2 py-0.5 rounded-full">المسؤولية الكاملة لمركز الخدمة</span>
+                                    <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">شامل عمولة مركز الخدمة من المبيعات</span>
                                 </div>
                             </div>
                         </label>
 
-                        <!-- خيار 2: مركز خدمة (وسيط) -->
+                        <!-- خيار 2: الحضور إلى المزرعة (150 ر.س) -->
                         <label class="cursor-pointer">
-                            <input type="radio" name="fulfillment_choice" value="broker" onchange="toggleFulfillmentMode('broker')" class="hidden type-radio">
-                            <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-slate-300 space-y-1.5">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="boxes" class="w-4 h-4 text-naamaGold-600"></i>
-                                    <h4 class="text-sm font-black text-slate-900">البيع عبر مركز خدمة معتمد (وسيط لوجستي)</h4>
+                            <input type="radio" name="intake_method" value="farm_pickup" data-fee="150" onchange="updateIntakeFee('farm_pickup')" class="hidden type-radio">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 bg-white transition hover:border-slate-300 space-y-2 h-full">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="truck" class="w-4 h-4 text-naamaGold-600"></i>
+                                        <h4 class="text-sm font-black text-slate-900">الحضور إلى المزرعة للاستلام والفحص</h4>
+                                    </div>
+                                    <span class="text-xs font-black text-amber-900 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full shrink-0">150 ر.س</span>
                                 </div>
-                                <p class="text-xs text-slate-500 leading-relaxed">إسناد مهام الاستلام المبرد من المزرعة، الفرز، التعبئة الآلية، والتوصيل لمركز مرخص (تُحتسب نسبة تشغيلية من قيمة المبيعات).</p>
-                                <div class="flex items-center gap-1.5 pt-1">
-                                    <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">خدمات لوجستية وفرز متكامل</span>
-                                    <span class="inline-block text-[10px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">يتم احتساب نسبة من مبلغ المبيعات</span>
+                                <p class="text-xs text-slate-500 leading-relaxed">يحضر فريق مركز الخدمة والمفتش إلى موقع المزرعة لاستلام الدفعة وفحصها ونقلها المبرد، وتحديد الأعداد والباكج قبل عرضها في المتجر.</p>
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">زيارة ميدانية واستلام مبرد</span>
+                                    <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">شامل عمولة مركز الخدمة من المبيعات</span>
                                 </div>
                             </div>
                         </label>
                     </div>
 
-                    <!-- اختيار مركز الخدمة وتنبيه احتساب النسبة -->
-                    <div id="service-center-container" class="hidden bg-amber-50/70 border border-amber-300 p-5 rounded-2xl space-y-4">
-                        
-                        <!-- صندوق التنبيه الرسمي باحتساب نسبة الخدمات التشغيلية واللوجستية -->
+                    <!-- اختيار مركز الخدمة وتنبيه احتساب عمولة مركز الخدمة (ظاهر دائماً لأنه إلزامي) -->
+                    <div id="service-center-container" class="bg-amber-50/70 border border-amber-300 p-5 rounded-2xl space-y-4">
                         <div class="bg-gradient-to-l from-amber-50 via-amber-100/70 to-amber-50 border-r-4 border-amber-500 border border-amber-200/90 p-4 rounded-2xl space-y-2 text-amber-950 shadow-xs">
                             <div class="flex items-center gap-2.5">
                                 <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
                                     <i data-lucide="alert-circle" class="w-4.5 h-4.5"></i>
                                 </div>
                                 <div>
-                                    <h4 class="text-xs sm:text-sm font-black text-amber-950">تنبيه مالي وتشغيلي: احتساب نسبة مقابل خدمات مركز الخدمة</h4>
+                                    <h4 class="text-xs sm:text-sm font-black text-amber-950">تنبيه مالي وتشغيلي: إدارة مركز الخدمة وعمولة مركز الخدمة</h4>
                                     <p class="text-[11px] text-amber-800 font-bold">بموجب التنظيم المعتمد للسوق الزراعي الرقمي</p>
                                 </div>
                             </div>
 
                             <p class="text-xs text-amber-950/90 leading-relaxed font-medium pr-10">
-                                عند اختيار <b>البيع عبر مركز خدمة معتمد</b>، سيتم <b>احتساب واقتطاع نسبة محددة من إجمالي قيمة المبيعات</b> لصالح المركز المعتمد، وذلك لتغطية التكاليف التشغيلية لخدمات الاستلام المبرد من موقع الإنتاج، الفرز والتدريج الآلي، التعبئة المعتمدة، وإدارة المخزون والنقل اللوجستي الآمن حتى إتمام البيع.
+                                يتم تنفيذ جميع عمليات البيع والتداول عبر <b>مركز خدمة معتمد</b> يتولى مسؤولية الاستلام، الفحص، الفرز والتدريج، التعبئة، واللوجستيات. تُحتسب <b>عمولة مركز الخدمة (10% من إجمالي قيمة المبيعات)</b> وتظهر تفصيلياً في تقرير التسوية وفاتورة البيع، إضافةً إلى رسوم الاستلام والفحص المختارة أعلاه (<strong id="b2c-intake-fee-inline">50.00 ر.س</strong>).
                             </p>
-
-                            <div class="flex flex-wrap items-center gap-4 pt-1 pr-10 text-[11px] text-amber-900 font-bold border-t border-amber-200/80">
-                                <span class="flex items-center gap-1.5">
-                                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-amber-700"></i>
-                                    تظهر النسبة المقتطعة تفصيلياً في تقرير التسوية وفاتورة البيع
-                                </span>
-                                <span class="flex items-center gap-1.5">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-700"></i>
-                                    كافة المراكز والنسب معتمدة وتحت رقابة وزارة البيئة والمياه والزراعة
-                                </span>
-                            </div>
                         </div>
 
                         <!-- قائمة اختيار المركز المعتمد -->
                         <div class="space-y-1.5 pt-1">
                             <div class="flex items-center justify-between">
                                 <label class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
-                                    <i data-lucide="truck" class="w-4 h-4 text-amber-700"></i>
-                                    <span>اختر مركز الخدمة والوسيط المعتمد في نطاق (<span id="center-region-lbl" class="underline font-black">الخرج</span>):</span>
+                                    <i data-lucide="building-2" class="w-4 h-4 text-amber-700"></i>
+                                    <span>اختر مركز الخدمة المعتمد في نطاق (<span id="center-region-lbl" class="underline font-black">الخرج</span>):</span>
                                 </label>
                                 <span class="text-[10px] bg-white text-amber-900 font-bold px-2.5 py-0.5 rounded-full border border-amber-300">مراكز مرخصة معتمدة</span>
                             </div>
-                            <select id="selected-broker-center" class="w-full text-xs font-bold px-3.5 py-3 rounded-xl border border-amber-300 bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none text-slate-800 shadow-xs">
+                            <select id="selected-broker-center" class="w-full text-xs font-bold px-3.5 py-3 rounded-xl border border-amber-300 bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none text-slate-800 shadow-xs" required>
                                 <!-- Dynamic Broker Centers -->
                             </select>
-                            <p class="text-[11px] text-amber-800 font-medium">سيقوم فريق المركز المعتمد بالتواصل المباشر معكم لتنسيق مواعيد الاستلام من المزرعة وفحص الجودة.</p>
+                            <p id="intake-method-note" class="text-[11px] text-amber-900 font-medium">تم اختيار إرسال الطلب إلى مركز الخدمة (50 ر.س): يرجى تسليم الأصناف في مقر المركز المعتمد، وسيتولى المركز كامل الإجراءات التالية.</p>
                         </div>
                     </div>
                 </div>
@@ -778,15 +774,26 @@
             ).join('');
         }
 
-        function toggleFulfillmentMode(mode) {
-            const centerBox = document.getElementById('service-center-container');
-            if (mode === 'broker') {
-                centerBox.classList.remove('hidden');
-                updateBrokerCenters();
-                if (window.lucide) lucide.createIcons();
-            } else {
-                centerBox.classList.add('hidden');
+        let currentIntakeMethod = 'service_center_dropoff';
+        let currentIntakeFee = 50.0;
+
+        function updateIntakeFee(method) {
+            currentIntakeMethod = method === 'farm_pickup' ? 'farm_pickup' : 'service_center_dropoff';
+            currentIntakeFee = currentIntakeMethod === 'farm_pickup' ? 150.0 : 50.0;
+
+            const inlineFee = document.getElementById('b2c-intake-fee-inline');
+            const note = document.getElementById('intake-method-note');
+            if (inlineFee) inlineFee.textContent = `${currentIntakeFee.toFixed(2)} ر.س`;
+            if (note) {
+                note.textContent = currentIntakeMethod === 'farm_pickup'
+                    ? 'تم اختيار الحضور إلى المزرعة (150 ر.س): سيتواصل معكم فريق مركز الخدمة المعتمد لتنسيق موعد الاستلام المبرد والفحص في الموقع.'
+                    : 'تم اختيار إرسال الطلب إلى مركز الخدمة (50 ر.س): يرجى تسليم الأصناف في مقر المركز المعتمد، وسيتولى المركز كامل الإجراءات التالية.';
             }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function toggleFulfillmentMode(mode) {
+            updateBrokerCenters();
         }
 
         function getUnitsForCategory(category) {
@@ -828,7 +835,11 @@
             const selectedCat = selectElement.value;
             const units = getUnitsForCategory(selectedCat);
 
-            unitSelect.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
+            if (unitSelect && unitSelect.tagName === 'SELECT') {
+                unitSelect.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
+            } else if (unitSelect) {
+                unitSelect.value = units[0] || 'كجم';
+            }
 
             // تصفية وتحديث قائمة الأصناف فوراً بناءً على التصنيف المختار
             populateProductsForCategory(row, selectedCat);
@@ -851,21 +862,25 @@
             if (!itemMatch) return;
 
             // تحديث الوحدة
-            if (itemMatch.unit) {
-                let optionFound = false;
-                for (let i = 0; i < unitSelect.options.length; i++) {
-                    if (unitSelect.options[i].value === itemMatch.unit) {
-                        unitSelect.selectedIndex = i;
-                        optionFound = true;
-                        break;
+            if (itemMatch.unit && unitSelect) {
+                if (unitSelect.tagName === 'SELECT') {
+                    let optionFound = false;
+                    for (let i = 0; i < unitSelect.options.length; i++) {
+                        if (unitSelect.options[i].value === itemMatch.unit) {
+                            unitSelect.selectedIndex = i;
+                            optionFound = true;
+                            break;
+                        }
                     }
-                }
-                if (!optionFound) {
-                    const opt = document.createElement('option');
-                    opt.value = itemMatch.unit;
-                    opt.innerText = itemMatch.unit;
-                    opt.selected = true;
-                    unitSelect.appendChild(opt);
+                    if (!optionFound) {
+                        const opt = document.createElement('option');
+                        opt.value = itemMatch.unit;
+                        opt.innerText = itemMatch.unit;
+                        opt.selected = true;
+                        unitSelect.appendChild(opt);
+                    }
+                } else {
+                    unitSelect.value = itemMatch.unit;
                 }
             }
 
@@ -948,20 +963,18 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">الكمية المعروضة للتوريد *</label>
-                        <input type="number" step="any" min="0.01" value="${item.qty}" class="item-qty text-xs px-3 py-2 rounded-xl border border-slate-300 w-full bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none" required>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                            الكمية / الوزن التقريبي <span class="text-[10px] font-bold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full mr-1">اختياري</span>
+                        </label>
+                        <input type="text" value="" placeholder="مثال: 200 كجم أو كمية تقريبية (اختياري)" class="item-qty text-xs px-3 py-2.5 rounded-xl border border-slate-300 w-full bg-white font-medium focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        <input type="hidden" class="item-unit" value="${item.unit || 'كجم'}">
+                        <input type="hidden" class="item-price" value="${item.price || 0}">
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">وحدة القياس *</label>
-                        <select class="item-unit text-xs px-3 py-2 rounded-xl border border-slate-300 w-full bg-white font-medium focus:ring-2 focus:ring-mewa-600 focus:outline-none" required>
-                            ${unitOptions}
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">السعر المقترح للمستهلك (ر.س) *</label>
-                        <input type="number" step="any" min="0" value="${item.price}" class="item-price text-xs px-3 py-2 rounded-xl border border-slate-300 w-full bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none" required>
+                    <div class="p-2.5 rounded-xl bg-mewa-50 border border-mewa-200 text-[11px] text-mewa-900 font-semibold flex items-center gap-2">
+                        <i data-lucide="info" class="w-4 h-4 text-mewa-700 shrink-0"></i>
+                        <span>الأعداد الفعلية، نوع الباكج/التغليف، والسعر تُحدد عند الاستلام والفرز في مركز الخدمة المعتمد.</span>
                     </div>
                 </div>
 
@@ -1090,9 +1103,13 @@
                 return;
             }
 
-            const fulfillmentMode = document.querySelector('input[name="fulfillment_choice"]:checked').value;
+            // إلزامية مركز الخدمة المعتمد في مسار B2C
+            const fulfillmentMode = 'broker';
+            const intakeMethod = document.querySelector('input[name="intake_method"]:checked')?.value || 'service_center_dropoff';
+            const intakeFee = intakeMethod === 'farm_pickup' ? 150.0 : 50.0;
+            const intakeMethodLabel = intakeMethod === 'farm_pickup' ? 'الحضور إلى المزرعة للاستلام والفحص' : 'إرسال الطلب إلى مركز الخدمة';
             const brokerSelect = document.getElementById('selected-broker-center');
-            const assignedBroker = fulfillmentMode === 'broker' ? (brokerSelect.options[brokerSelect.selectedIndex]?.text || "مركز خدمة معتمد") : null;
+            const assignedBroker = (brokerSelect && brokerSelect.options[brokerSelect.selectedIndex]?.text) || "مركز خدمة معتمد";
             const entityName = document.getElementById('verified-entity-name').innerText;
 
             const rows = document.querySelectorAll('#items-list-container .item-row');
@@ -1108,9 +1125,11 @@
                 const nameSelect = row.querySelector('.item-name');
                 const name = nameSelect ? nameSelect.value.trim() : '';
                 const category = row.querySelector('.item-cat').value;
-                const qty = parseFloat(row.querySelector('.item-qty').value);
-                const unit = row.querySelector('.item-unit').value;
-                const price = parseFloat(row.querySelector('.item-price').value);
+                const rawQty = (row.querySelector('.item-qty')?.value || '').trim();
+                const parsedQty = parseFloat(rawQty);
+                const qty = (!isNaN(parsedQty) && parsedQty > 0) ? parsedQty : 1;
+                const unit = row.querySelector('.item-unit')?.value || 'كجم';
+                const price = parseFloat(row.querySelector('.item-price')?.value) || 0;
                 const description = row.querySelector('.item-description')?.value?.trim() || '';
                 const customImage = row.querySelector('.item-image-data')?.value?.trim();
 
@@ -1143,17 +1162,21 @@
                     }
                 }
 
-                if (name && qty && price) {
+                if (name) {
                     items.push({
                         name: name,
                         category: category,
                         description: description,
                         image_url: finalImage,
                         requested_qty: qty,
-                        approved_qty: qty, // افتراضي
-                        unit: unit,
+                        approx_qty_text: rawQty || 'يُحدد عند الاستلام في مركز الخدمة',
+                        approved_qty: qty,
+                        unit: (!isNaN(parsedQty) && parsedQty > 0) ? unit : 'يُحدد بالمركز',
                         unit_price: price,
                         fulfillment_mode: fulfillmentMode,
+                        intake_method: intakeMethod,
+                        intake_method_label: intakeMethodLabel,
+                        intake_fee: intakeFee,
                         broker_name: assignedBroker
                     });
                 }
@@ -1226,6 +1249,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             handleRegionChange();
+            updateBrokerCenters();
+            updateIntakeFee('service_center_dropoff');
             resetItemsList();
             if (window.lucide) lucide.createIcons();
         });

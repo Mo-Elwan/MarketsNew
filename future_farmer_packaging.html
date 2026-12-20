@@ -1047,13 +1047,9 @@
                         </div>
 
                         <div class="flex items-center gap-2 w-full sm:w-auto flex-wrap">
-                            ${(lot.fulfillment_mode === 'broker' && currentPackagingRole === 'farmer') ? `
+                            ${currentPackagingRole === 'farmer' ? `
                             <span class="px-3.5 py-2 rounded-xl bg-mewa-50 text-mewa-900 border border-emerald-200 text-xs font-black flex items-center gap-1.5">
-                                🤝 يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز خدمة معتمد'} (متابعة فقط)
-                            </span>
-                            ` : (lot.fulfillment_mode !== 'broker' && currentPackagingRole === 'broker') ? `
-                            <span class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold">
-                                إدارة ذاتية من المزارع
+                                🤝 يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز الخدمة المعتمد'} (متابعة فقط)
                             </span>
                             ` : `
                             <!-- زر معاينة وطباعة ملصق الباركود للصناديق -->
