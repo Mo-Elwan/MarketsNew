@@ -222,10 +222,16 @@
                         <p class="text-xs text-slate-500">تصفية الطلبات حسب المنطقة والمحافظة واسم المزرعة، مع إمكانية عرض الموقع على الخريطة أو استعراض تفاصيل الطلب</p>
                     </div>
                 </div>
-                <button type="button" onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:bg-mewa-50 px-3.5 py-2 rounded-xl border border-slate-200 transition flex items-center gap-1.5 self-start sm:self-auto">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                    <span>تحديث الجدول</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button type="button" onclick="openQrScanModal()" class="text-xs font-black bg-[#1b8354] hover:bg-[#14573a] text-white px-4 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5">
+                        <i data-lucide="scan-line" class="w-4 h-4 text-naamaGold-300"></i>
+                        <span>مسح QR للاستلام السريع</span>
+                    </button>
+                    <button type="button" onclick="loadAssayingLots()" class="text-xs font-bold text-mewa-700 hover:bg-mewa-50 px-3.5 py-2 rounded-xl border border-slate-200 transition flex items-center gap-1.5">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>تحديث الجدول</span>
+                    </button>
+                </div>
             </div>
 
             <!-- شريط الفلاتر المتعددة -->
@@ -250,9 +256,10 @@
                     <label class="block font-bold text-slate-700 mb-1">حالة الطلب</label>
                     <select id="filter-status" onchange="applyTableFilters()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-bold focus:ring-2 focus:ring-mewa-600 focus:outline-none">
                         <option value="all">جميع الحالات</option>
-                        <option value="registered">بانتظار الجدولة</option>
+                        <option value="registered">بانتظار الاستلام / الجدولة</option>
+                        <option value="received_at_center">تم الاستلام بالمركز • جاري الفحص</option>
                         <option value="scheduled">مجدول للفحص الميداني</option>
-                        <option value="graded">تم الفحص وإصدار الشهادة</option>
+                        <option value="graded">تم الفحص وإصدار الشهادات</option>
                     </select>
                 </div>
                 <div class="flex items-end">
@@ -454,6 +461,49 @@
 
     </main>
 
+    <!-- نافذة مسح QR لاستلام طلبات مركز الخدمة (50 ر.س) -->
+    <div id="qr-scan-modal" onclick="if(event.target===this) closeQrScanModal()" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4" dir="rtl">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl border border-[#b8eacb]">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#f3fcf6] text-[#1b8354] border border-[#b8eacb] flex items-center justify-center shrink-0">
+                        <i data-lucide="scan-line" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">مسح رمز الاستلام (QR Code)</h3>
+                        <p class="text-[11px] text-slate-500">امسح رمز طلب التسليم (50 ر.س) أو أدخل رقم الطلب لفتح بياناته وتأكيد الاستلام فوراً</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeQrScanModal()" class="p-2 text-slate-400 hover:text-slate-700 bg-slate-50 rounded-xl">✕</button>
+            </div>
+
+            <!-- محاكاة إطار الكاميرا -->
+            <div class="bg-slate-900 rounded-2xl p-5 text-center space-y-3 relative overflow-hidden">
+                <div class="w-36 h-36 mx-auto border-2 border-[#4ade80] rounded-2xl flex items-center justify-center bg-slate-800/70">
+                    <i data-lucide="qr-code" class="w-16 h-16 text-emerald-400/90"></i>
+                </div>
+                <p class="text-[11px] text-emerald-200 font-bold">وجّه الكاميرا نحو رمز QR الظاهر لدى المزارع / التاجر</p>
+            </div>
+
+            <!-- إدخال يدوي أو قراءة من جهاز قارئ الباركود -->
+            <form onsubmit="handleQrLookupSubmit(event)" class="space-y-3">
+                <label class="block text-xs font-bold text-slate-700">أو أدخل / الصق رقم الطلب المقروء من الجهاز:</label>
+                <div class="flex gap-2">
+                    <input type="text" id="qr-scan-input" placeholder="مثال: REQ-2026-1233" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono font-bold text-xs focus:ring-2 focus:ring-[#1b8354] focus:outline-none">
+                    <button type="submit" class="px-5 py-2.5 bg-[#1b8354] hover:bg-[#14573a] text-white font-black rounded-xl text-xs transition shrink-0">
+                        تأكيد الاستلام
+                    </button>
+                </div>
+            </form>
+
+            <!-- أزرار مسح سريعة للطلبات المنتظرة بالمركز -->
+            <div class="space-y-2 border-t border-slate-100 pt-3">
+                <span class="text-[11px] font-bold text-slate-500 block">طلبات بانتظار الاستلام في مركز الخدمة (انقر لمحاكاة المسح الفوري):</span>
+                <div id="qr-pending-quick-list" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- نافذة منبثقة لعرض موقع المزرعة على الخريطة -->
     <div id="map-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-2xl border border-slate-200">
@@ -608,6 +658,8 @@
                         payment_method: lot.payment_method || 'مدى (Mada)',
                         payment_ref: lot.payment_ref || 'PAY-2026-8841',
                         inspection_fee: lot.inspection_fee || 150.0,
+                        intake_method: lot.intake_method || (Number(lot.inspection_fee) === 50 ? 'service_center_dropoff' : 'farm_pickup'),
+                        received_at_center: Boolean(lot.received_at_center || lot.status === 'received_at_center'),
                         assigned_inspector: lot.assigned_inspector || '',
                         scheduled_inspection_at: lot.scheduled_inspection_at || '',
                         sms_notified: Boolean(lot.sms_notified),
@@ -622,12 +674,14 @@
                 if (lot.scheduled_inspection_at && !grp.scheduled_inspection_at) grp.scheduled_inspection_at = lot.scheduled_inspection_at;
                 if (lot.sms_notified) grp.sms_notified = true;
                 if (lot.sms_message && !grp.sms_message) grp.sms_message = lot.sms_message;
+                if (lot.received_at_center || lot.status === 'received_at_center') grp.received_at_center = true;
             });
 
             return Array.from(map.values()).map(grp => {
                 const allGraded = grp.items.every(it => Boolean(it.assaying));
                 const anyScheduled = grp.sms_notified || grp.items.some(it => it.status === 'scheduled' || it.status === 'graded' || it.status === 'auction_active');
                 if (allGraded) grp.overall_status = 'graded';
+                else if (grp.received_at_center) grp.overall_status = 'received_at_center';
                 else if (anyScheduled) grp.overall_status = 'scheduled';
                 else grp.overall_status = 'registered';
                 return grp;
@@ -747,19 +801,35 @@
                 return;
             }
 
-            const getStatusBadge = (status) => {
-                if (status === 'registered') {
-                    return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-amber-100 text-amber-800 border border-amber-200 inline-block">بانتظار الجدولة</span>';
-                } else if (status === 'scheduled') {
+            const getStatusBadge = (r) => {
+                const isDropoff = r.intake_method === 'service_center_dropoff' || Number(r.inspection_fee) === 50;
+                if (r.overall_status === 'received_at_center') {
+                    return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-emerald-50 text-emerald-900 border border-emerald-300 inline-block">تم الاستلام • جاري الفحص والفرز</span>';
+                } else if (r.overall_status === 'registered') {
+                    if (isDropoff) {
+                        return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-sky-100 text-sky-900 border border-sky-300 inline-block">بانتظار وصول البضاعة للمركز</span>';
+                    }
+                    return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-amber-100 text-amber-800 border border-amber-200 inline-block">بانتظار جدولة زيارة المزرعة</span>';
+                } else if (r.overall_status === 'scheduled') {
                     return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-sky-100 text-sky-800 border border-sky-200 inline-block">مجدول للفحص • SMS ✔</span>';
                 }
-                return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block">تم الفحص وإصدار الشهادة</span>';
+                return '<span class="px-2.5 py-1 rounded-full text-[10.5px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-block">تم الفحص وإصدار الشهادات</span>';
             };
 
             tbody.innerHTML = requests.map(r => {
-                const statusBadge = getStatusBadge(r.overall_status);
+                const isDropoff = r.intake_method === 'service_center_dropoff' || Number(r.inspection_fee) === 50;
+                const statusBadge = getStatusBadge(r);
                 const marketText = (r.target_market && r.target_market.trim()) ? r.target_market : 'مفتوح لجميع الأسواق';
                 const rowHighlight = r.request_id === activeRequestId ? 'bg-mewa-50/50' : 'hover:bg-slate-50/80';
+                const secondaryBtn = isDropoff
+                    ? `<button type="button" onclick="confirmQrReceipt('${r.request_id}')" class="px-3 py-1.5 bg-[#f3fcf6] hover:bg-[#dbf0e4] text-[#0d5937] border border-[#b8eacb] rounded-xl font-black text-[11px] transition flex items-center gap-1" title="تأكيد استلام البضاعة بمركز الخدمة عبر QR">
+                            <i data-lucide="scan-line" class="w-3.5 h-3.5 text-[#1b8354]"></i>
+                            <span>${r.overall_status === 'registered' ? 'استلام (QR)' : 'تم الاستلام'}</span>
+                       </button>`
+                    : `<button type="button" onclick="openMapModal('${r.request_id}')" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold text-[11px] transition flex items-center gap-1" title="إظهار موقع المزرعة على الخريطة">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-600"></i>
+                            <span>الخريطة</span>
+                       </button>`;
 
                 return `
                 <tr class="transition ${rowHighlight}">
@@ -780,18 +850,15 @@
                     <td class="px-4 py-3.5 whitespace-nowrap space-y-1">
                         <div>${statusBadge}</div>
                         <div class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
-                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> رسوم مسددة (${r.inspection_fee} ر.س)
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i> ${isDropoff ? 'تسليم بالمركز' : 'حضور للمزرعة'} • (${r.inspection_fee} ر.س)
                         </div>
                     </td>
                     <td class="px-4 py-3.5 whitespace-nowrap">
                         <div class="flex items-center justify-center gap-2">
-                            <button type="button" onclick="openMapModal('${r.request_id}')" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl font-bold text-[11px] transition flex items-center gap-1" title="إظهار موقع المزرعة على الخريطة">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-600"></i>
-                                <span>الخريطة</span>
-                            </button>
+                            ${secondaryBtn}
                             <button type="button" onclick="openRequestDetails('${r.request_id}')" class="px-3 py-1.5 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl font-bold text-[11px] transition flex items-center gap-1 shadow-xs">
                                 <i data-lucide="eye" class="w-3.5 h-3.5 text-naamaGold-300"></i>
-                                <span>استعراض الطلب</span>
+                                <span>${isDropoff && r.overall_status !== 'graded' ? 'الفحص والفرز' : 'استعراض الطلب'}</span>
                             </button>
                         </div>
                     </td>
@@ -800,7 +867,8 @@
 
             if (mobileList) {
                 mobileList.innerHTML = requests.map(r => {
-                    const statusBadge = getStatusBadge(r.overall_status);
+                    const isDropoff = r.intake_method === 'service_center_dropoff' || Number(r.inspection_fee) === 50;
+                    const statusBadge = getStatusBadge(r);
                     const marketText = (r.target_market && r.target_market.trim()) ? r.target_market : 'مفتوح لجميع الأسواق';
                     const cardHighlight = r.request_id === activeRequestId ? 'border-2 border-mewa-600 bg-mewa-50/30' : 'border border-slate-200 bg-white';
 
@@ -916,7 +984,7 @@
             const smsText = document.getElementById('sms-preview-text');
             const fieldInspectionSec = document.getElementById('field-inspection-section');
 
-            const isScheduledOrBeyond = req.overall_status === 'scheduled' || req.overall_status === 'graded' || req.sms_notified;
+            const isScheduledOrBeyond = req.overall_status === 'received_at_center' || req.overall_status === 'scheduled' || req.overall_status === 'graded' || req.sms_notified;
 
             if (isScheduledOrBeyond) {
                 if (req.scheduled_inspection_at) {
@@ -1027,29 +1095,76 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">درجة الجودة المعتمدة *</label>
-                            <select name="quality_grade" required class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-bold text-emerald-800 bg-emerald-50/40 focus:ring-2 focus:ring-mewa-600 focus:outline-none">
-                                <option value="الدرجة الممتازة (فاخر)">الدرجة الممتازة (فاخر)</option>
-                                <option value="الدرجة الأولى">الدرجة الأولى</option>
-                                <option value="الدرجة الثانية">الدرجة الثانية</option>
-                            </select>
+                    <div class="bg-white p-4 rounded-xl border border-[#b8eacb] space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                            <div>
+                                <h5 class="text-xs font-black text-[#14573a]">تقسيم الكميات والفرز وتحديد الباكج والسعر (Batch Splitting)</h5>
+                                <p class="text-[10.5px] text-slate-500">أدخل الوزن الفعلي المستلم ووزّعه على الدرجات — تُصدر شهادة فحص مستقلة لكل درجة جاهزة للإدراج في المزاد</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <label class="text-[11px] font-bold text-slate-700">الوزن المستلم (كجم):</label>
+                                <input type="number" step="1" min="1" name="received_weight_kg" value="500" oninput="recalcSplitTotals(this.closest('form'))" class="w-24 px-2.5 py-1.5 border border-[#1b8354] rounded-lg font-black text-[#14573a] bg-[#f3fcf6] text-xs">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">السعر الاسترشادي (ر.س) *</label>
-                            <input type="number" step="0.05" name="reference_price" required value="${defaultRefPrice}" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl font-black text-emerald-800 bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-[11px] border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr class="bg-slate-50 text-slate-600 border-y border-slate-200 text-right">
+                                        <th class="py-2 px-2">درجة الفرز</th>
+                                        <th class="py-2 px-2">الوزن (كجم)</th>
+                                        <th class="py-2 px-2">نوع الباكج / العبوة</th>
+                                        <th class="py-2 px-2">عدد الوحدات</th>
+                                        <th class="py-2 px-2">السعر الاسترشادي/وحدة (ر.س)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="split-rows-body divide-y divide-slate-100">
+                                    <tr data-rejected="0">
+                                        <td class="py-2 px-2 font-black text-emerald-800">الدرجة الممتازة (فاخر)</td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="1" value="300" oninput="recalcSplitTotals(this.closest('form'))" class="split-weight w-20 px-2 py-1 border border-slate-200 rounded-lg font-bold"></td>
+                                        <td class="py-2 px-2">
+                                            <select class="split-pkg px-2 py-1 border border-slate-200 rounded-lg font-semibold bg-white">
+                                                <option value="صندوق مبرد (5 كجم)">صندوق مبرد (5 كجم)</option>
+                                                <option value="كرتون (10 كجم)">كرتون (10 كجم)</option>
+                                                <option value="كيس شبكي (15 كجم)">كيس شبكي (15 كجم)</option>
+                                                <option value="سلة مهواة (8 كجم)">سلة مهواة (8 كجم)</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="1" value="60" class="split-units w-20 px-2 py-1 border border-slate-200 rounded-lg font-bold"></td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="0.5" value="${defaultRefPrice}" class="split-price w-20 px-2 py-1 border border-slate-200 rounded-lg font-bold text-emerald-800"></td>
+                                    </tr>
+                                    <tr data-rejected="0">
+                                        <td class="py-2 px-2 font-black text-amber-800">الدرجة الأولى</td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="1" value="150" oninput="recalcSplitTotals(this.closest('form'))" class="split-weight w-20 px-2 py-1 border border-slate-200 rounded-lg font-bold"></td>
+                                        <td class="py-2 px-2">
+                                            <select class="split-pkg px-2 py-1 border border-slate-200 rounded-lg font-semibold bg-white">
+                                                <option value="كرتون (10 كجم)" selected>كرتون (10 كجم)</option>
+                                                <option value="صندوق مبرد (5 كجم)">صندوق مبرد (5 كجم)</option>
+                                                <option value="كيس شبكي (15 كجم)">كيس شبكي (15 كجم)</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="1" value="15" class="split-units w-20 px-2 py-1 border border-slate-200 rounded-lg font-bold"></td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="0.5" value="${Math.max(10, Number(defaultRefPrice) - 8).toFixed(2)}" class="split-price w-20 px-2 py-1 border border-slate-200 rounded-lg font-bold text-amber-800"></td>
+                                    </tr>
+                                    <tr data-rejected="1" class="bg-rose-50/40">
+                                        <td class="py-2 px-2 font-black text-rose-700">مرفوض / غير مطابق</td>
+                                        <td class="py-2 px-2"><input type="number" min="0" step="1" value="50" oninput="recalcSplitTotals(this.closest('form'))" class="split-weight w-20 px-2 py-1 border border-rose-200 rounded-lg font-bold text-rose-700"></td>
+                                        <td colspan="3" class="py-2 px-2 text-rose-700 font-semibold">يُستبعد من المزاد ويوثق في تقرير المزارع ككمية مرفوضة</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div>
-                            <label class="block font-bold text-slate-700 mb-1">ملاحظات الفحص لهذا الصنف</label>
-                            <input type="text" name="inspection_notes" value="مطابق لاشتراطات الجودة والسلامة ومعتمد للعرض في المزاد." class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-white focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] font-bold">
+                            <span class="split-summary-lbl text-[#14573a]">إجمالي المفرز: <strong>500 كجم</strong> من أصل <strong>500 كجم</strong> (متبقي: 0 كجم)</span>
+                            <input type="text" name="inspection_notes" value="تم الاستلام والفرز وتحديد الباكج والسعر المرجعي في مركز الخدمة المعتمد." class="flex-1 min-w-[200px] px-3 py-1.5 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white font-medium">
                         </div>
                     </div>
 
                     <div class="flex justify-end">
                         <button type="submit" class="px-5 py-2.5 bg-mewa-700 hover:bg-mewa-800 text-white font-black rounded-xl shadow-sm transition flex items-center gap-2">
                             <i data-lucide="award" class="w-4 h-4 text-naamaGold-300"></i>
-                            <span>اعتماد الصنف وإصدار شهادة الفحص</span>
+                            <span>اعتماد الفرز وإصدار شهادات الدفعات</span>
                         </button>
                     </div>
                 </form>`;
@@ -1100,42 +1215,126 @@
             await loadAssayingLots();
         }
 
+        function openQrScanModal() {
+            const modal = document.getElementById('qr-scan-modal');
+            const listEl = document.getElementById('qr-pending-quick-list');
+            const input = document.getElementById('qr-scan-input');
+            if (input) input.value = '';
+            if (listEl) {
+                const pendingDropoffs = groupedRequests.filter(r =>
+                    (r.intake_method === 'service_center_dropoff' || Number(r.inspection_fee) === 50) &&
+                    r.overall_status !== 'graded'
+                );
+                if (pendingDropoffs.length === 0) {
+                    listEl.innerHTML = '<span class="text-[11px] text-slate-400">لا توجد طلبات تسليم بالمركز قيد الانتظار حالياً</span>';
+                } else {
+                    listEl.innerHTML = pendingDropoffs.map(r => `
+                        <button type="button" onclick="confirmQrReceipt('${r.request_id}')" class="px-3 py-1.5 rounded-lg bg-[#f3fcf6] hover:bg-[#1b8354] text-[#0d5937] hover:text-white border border-[#b8eacb] text-[11px] font-black font-mono transition flex items-center gap-1.5">
+                            <span>${r.request_id}</span>
+                            <span class="font-sans font-semibold text-[10px]">(${r.farmer_name.split(' ')[0]})</span>
+                        </button>
+                    `).join('');
+                }
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                initIcons();
+            }
+        }
+
+        function closeQrScanModal() {
+            const modal = document.getElementById('qr-scan-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handleQrLookupSubmit(e) {
+            e.preventDefault();
+            const val = (document.getElementById('qr-scan-input')?.value || '').trim().toUpperCase();
+            if (!val) return;
+            const match = groupedRequests.find(r => r.request_id.toUpperCase() === val || r.items.some(i => i.lot_id.toUpperCase() === val));
+            if (!match) {
+                showToast(`لم يتم العثور على طلب مطابق للرمز: ${val}`, true);
+                return;
+            }
+            confirmQrReceipt(match.request_id);
+        }
+
+        async function confirmQrReceipt(reqId) {
+            closeQrScanModal();
+            if (window.FutureStaticStore && typeof window.FutureStaticStore.receiveRequestAtCenter === 'function') {
+                window.FutureStaticStore.receiveRequestAtCenter(reqId, document.getElementById('sched_inspector')?.value || 'فاحص مركز الخدمة المعتمد');
+            }
+            showToast(`تم مسح رمز الاستلام (QR) واستلام البضاعة للطلب ${reqId} بنجاح! يمكنك الآن الفحص والفرز وتحديد الباكج والسعر.`);
+            await loadAssayingLots();
+            openRequestDetails(reqId);
+            const fieldSec = document.getElementById('field-inspection-section');
+            if (fieldSec) {
+                fieldSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function recalcSplitTotals(form) {
+            if (!form) return;
+            const received = parseFloat(form.querySelector('[name="received_weight_kg"]')?.value || 0);
+            const rows = form.querySelectorAll('.split-rows-body tr');
+            let total = 0;
+            rows.forEach(tr => {
+                total += parseFloat(tr.querySelector('.split-weight')?.value || 0);
+            });
+            const diff = received - total;
+            const lbl = form.querySelector('.split-summary-lbl');
+            if (lbl) {
+                const colorCls = Math.abs(diff) < 0.01 ? 'text-[#14573a]' : (diff < 0 ? 'text-rose-700' : 'text-amber-800');
+                lbl.className = `split-summary-lbl ${colorCls}`;
+                lbl.innerHTML = `إجمالي المفرز: <strong>${total} كجم</strong> من أصل <strong>${received} كجم</strong> (${diff === 0 ? 'مطابق تماماً ✔' : (diff > 0 ? `متبقي: ${diff} كجم` : `زيادة: ${Math.abs(diff)} كجم`)})`;
+            }
+        }
+
         async function submitItemAssaying(e, lotId) {
             e.preventDefault();
             const form = e.target;
-            const payload = {
-                lot_id: lotId,
+            const receivedWeight = parseFloat(form.querySelector('[name="received_weight_kg"]')?.value || 0);
+            const rows = Array.from(form.querySelectorAll('.split-rows-body tr'));
+
+            const splitRows = rows.map(tr => {
+                const isRejected = tr.getAttribute('data-rejected') === '1';
+                const grade = tr.querySelector('td')?.innerText?.trim() || 'الدرجة الأولى';
+                const weight_kg = parseFloat(tr.querySelector('.split-weight')?.value || 0);
+                const package_type = isRejected ? 'مستبعد' : (tr.querySelector('.split-pkg')?.value || 'صندوق قياسي');
+                const units_count = isRejected ? 0 : parseInt(tr.querySelector('.split-units')?.value || 0, 10);
+                const reference_price = isRejected ? 0 : parseFloat(tr.querySelector('.split-price')?.value || 0);
+                return { grade, weight_kg, package_type, units_count, reference_price, is_rejected: isRejected };
+            });
+
+            const commonMeta = {
                 inspector_name: form.querySelector('[name="inspector_name"]').value,
                 lab_name: form.querySelector('[name="lab_name"]').value,
                 purity_pct: parseFloat(form.querySelector('[name="purity_pct"]').value),
                 moisture_pct: parseFloat(form.querySelector('[name="moisture_pct"]').value),
                 defect_pct: parseFloat(form.querySelector('[name="defect_pct"]').value),
                 sugar_brix: parseFloat(form.querySelector('[name="sugar_brix"]').value || 0),
-                quality_grade: form.querySelector('[name="quality_grade"]').value,
-                reference_price: parseFloat(form.querySelector('[name="reference_price"]').value),
-                inspection_notes: form.querySelector('[name="inspection_notes"]').value
+                inspection_notes: form.querySelector('[name="inspection_notes"]')?.value || ''
             };
 
-            try {
-                if (window.location.protocol !== 'file:') {
-                    const res = await fetch('/api/future/assaying', {
-                        method: 'POST',
-                        headers: {'Content-Type': 'application/json'},
-                        body: JSON.stringify(payload)
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        showToast(data.message);
-                        await loadAssayingLots();
-                        return;
-                    }
-                }
-            } catch (err) {
-                console.log('Using static store fallback for item assaying');
+            if (window.FutureStaticStore && typeof window.FutureStaticStore.saveSplitAssaying === 'function') {
+                const certs = window.FutureStaticStore.saveSplitAssaying(lotId, receivedWeight, splitRows, commonMeta);
+                showToast(`تم اعتماد الفرز وتقسيم الكمية وإصدار (${certs.length}) شهادة فحص جاهزة للإدراج في المزاد!`);
+                await loadAssayingLots();
+                return;
             }
 
             if (window.FutureStaticStore) {
-                const cert = window.FutureStaticStore.addAssaying(payload);
+                const firstSellable = splitRows.find(r => !r.is_rejected && r.weight_kg > 0) || splitRows[0];
+                const cert = window.FutureStaticStore.addAssaying({
+                    lot_id: lotId,
+                    ...commonMeta,
+                    quality_grade: firstSellable.grade,
+                    reference_price: firstSellable.reference_price
+                });
                 showToast(`تم اعتماد الصنف وإصدار شهادة الجودة (${cert.certificate_no}) بنجاح!`);
                 await loadAssayingLots();
             }

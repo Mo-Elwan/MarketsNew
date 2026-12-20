@@ -535,13 +535,32 @@
                 </div>
             </div>
 
-            <div class="space-y-2.5 pt-1">
-                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="success-modal-bar" class="h-full bg-[#1b8354] transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+            <!-- إذن التسليم الرقمي (QR Code) لطلبات التسليم في مركز الخدمة (50 ر.س) -->
+            <div id="success-modal-qr-box" class="hidden bg-white border-2 border-dashed border-[#1b8354]/60 rounded-2xl p-4 space-y-2.5">
+                <div class="text-xs font-black text-[#14573a] flex items-center justify-center gap-1.5">
+                    <i data-lucide="qr-code" class="w-4 h-4 text-[#1b8354]"></i>
+                    <span>إذن تسليم البضاعة لمركز الخدمة (QR Code)</span>
                 </div>
-                <p class="text-xs font-bold text-[#6c737f]">
-                    سيتم الانتقال تلقائياً إلى الصفحة الرئيسية خلال <span id="success-modal-countdown" class="text-[#1b8354] font-black font-mono text-sm">5</span> ثوانٍ...
-                </p>
+                <div id="success-modal-qr-canvas" class="flex items-center justify-center mx-auto bg-white p-2 rounded-xl border border-slate-200 w-fit"></div>
+                <div class="text-[11px] text-[#384250] font-semibold leading-relaxed">
+                    المركز المعتمد: <strong id="success-modal-broker-name" class="text-[#14573a]">--</strong><br>
+                    أبرز هذا الرمز عند وصولك لمقر المركز ليتم مسحه وعرض بيانات طلبك تلقائياً.
+                </div>
+                <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#f3fcf6] hover:bg-[#dbf0e4] border border-[#b8eacb] text-[#0d5937] font-bold text-xs transition no-print">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span>طباعة إذن التسليم</span>
+                </button>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+                <div id="success-modal-timer-wrap" class="space-y-2">
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="success-modal-bar" class="h-full bg-[#1b8354] transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+                    </div>
+                    <p class="text-xs font-bold text-[#6c737f]">
+                        سيتم الانتقال تلقائياً إلى الصفحة الرئيسية خلال <span id="success-modal-countdown" class="text-[#1b8354] font-black font-mono text-sm">5</span> ثوانٍ...
+                    </p>
+                </div>
                 <a href="future_portal.html" class="inline-flex items-center justify-center gap-2 w-full bg-[#1b8354] hover:bg-[#176f47] text-white font-bold py-2.5 px-5 rounded-xl text-xs transition">
                     <span>الانتقال إلى الصفحة الرئيسية الآن</span>
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -1516,23 +1535,54 @@
                 if (window.lucide) lucide.createIcons();
             }
 
-            let secondsLeft = 5;
-            if (countEl) countEl.textContent = secondsLeft;
-            if (barEl) barEl.style.width = '100%';
+            const qrBox = document.getElementById('success-modal-qr-box');
+            const qrCanvas = document.getElementById('success-modal-qr-canvas');
+            const brokerNameEl = document.getElementById('success-modal-broker-name');
+            const timerWrap = document.getElementById('success-modal-timer-wrap');
 
-            const timer = setInterval(() => {
-                secondsLeft -= 1;
-                if (countEl && secondsLeft >= 0) countEl.textContent = secondsLeft;
-                if (barEl) barEl.style.width = `${Math.max(0, (secondsLeft / 5) * 100)}%`;
-                if (secondsLeft <= 0) {
-                    clearInterval(timer);
-                    if (modal) {
-                        modal.classList.add('hidden');
-                        modal.classList.remove('flex');
+            if (intakeMethod === 'service_center_dropoff') {
+                if (qrBox) qrBox.classList.remove('hidden');
+                if (brokerNameEl) brokerNameEl.textContent = assignedBroker || 'مركز خدمة معتمد';
+                if (qrCanvas) {
+                    qrCanvas.innerHTML = '';
+                    try {
+                        if (typeof QRCode !== 'undefined') {
+                            new QRCode(qrCanvas, {
+                                text: sharedRequestId,
+                                width: 148,
+                                height: 148,
+                                colorDark: '#14573a',
+                                colorLight: '#ffffff',
+                                correctLevel: QRCode.CorrectLevel.L
+                            });
+                        }
+                    } catch (err) {
+                        qrCanvas.textContent = sharedRequestId;
                     }
-                    window.location.href = 'future_portal.html';
                 }
-            }, 1000);
+                if (timerWrap) timerWrap.classList.add('hidden');
+            } else {
+                if (qrBox) qrBox.classList.add('hidden');
+                if (timerWrap) timerWrap.classList.remove('hidden');
+
+                let secondsLeft = 5;
+                if (countEl) countEl.textContent = secondsLeft;
+                if (barEl) barEl.style.width = '100%';
+
+                const timer = setInterval(() => {
+                    secondsLeft -= 1;
+                    if (countEl && secondsLeft >= 0) countEl.textContent = secondsLeft;
+                    if (barEl) barEl.style.width = `${Math.max(0, (secondsLeft / 5) * 100)}%`;
+                    if (secondsLeft <= 0) {
+                        clearInterval(timer);
+                        if (modal) {
+                            modal.classList.add('hidden');
+                            modal.classList.remove('flex');
+                        }
+                        window.location.href = 'future_portal.html';
+                    }
+                }, 1000);
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {

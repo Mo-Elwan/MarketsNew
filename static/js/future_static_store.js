@@ -818,6 +818,105 @@
             return lot.assaying;
         }
 
+        // تأكيد استلام البضاعة في مقر مركز الخدمة (طلبات 50 ر.س / QR Scan)
+        receiveRequestAtCenter(requestId, inspectorName = 'فاحص مركز الخدمة المعتمد') {
+            const matches = this.data.lots.filter(l => l.request_id === requestId || l.lot_id === requestId);
+            if (!matches.length) return null;
+            const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            matches.forEach(lot => {
+                lot.received_at_center = true;
+                lot.received_at = nowStr;
+                lot.assigned_inspector = lot.assigned_inspector || inspectorName;
+                lot.scheduled_inspection_at = lot.scheduled_inspection_at || nowStr;
+                lot.sms_notified = true;
+                lot.sms_message = `عزيزي ${lot.farmer_name}، تم مسح رمز الاستلام (QR) واستلام البضاعة لطلبكم رقم ${requestId} في مقر مركز الخدمة المعتمد بنجاح. جاري الفحص والفرز وتحديد الباكج والتسعير.`;
+                if (lot.status === 'registered') {
+                    lot.status = 'received_at_center';
+                }
+            });
+            this.save();
+            return matches[0];
+        }
+
+        // تقسيم الكمية المستلمة بعد الفحص إلى دفعات فرعية (درجة ممتازة / أولى / مرفوض) مع نوع الباكج والسعر المرجعي
+        saveSplitAssaying(lotId, receivedWeightKg, splitRows, commonMeta = {}) {
+            const original = this.data.lots.find(l => l.lot_id === lotId);
+            if (!original) throw new Error('الدفعة غير موجودة');
+
+            const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            const validRows = (splitRows || []).filter(r => Number(r.weight_kg) > 0);
+            if (!validRows.length) throw new Error('يرجى إدخال كمية واحدة على الأقل في نتائج الفرز');
+
+            const sellableRows = validRows.filter(r => !r.is_rejected);
+            const rejectedRows = validRows.filter(r => r.is_rejected);
+            const rejectedKg = rejectedRows.reduce((s, r) => s + Number(r.weight_kg || 0), 0);
+
+            const baseInspector = commonMeta.inspector_name || original.assigned_inspector || 'م. فهد القحطاني';
+            const baseLab = commonMeta.lab_name || 'مختبر مركز الخدمة المعتمد';
+            const createdCerts = [];
+
+            const applyRowToLot = (targetLot, row, idx) => {
+                const certNo = `CER-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+                const unitsCount = Math.max(1, Number(row.units_count) || 1);
+                const refPrice = Number(row.reference_price) || 0;
+                const pkgType = row.package_type || 'صندوق قياسي';
+
+                targetLot.quantity = unitsCount;
+                targetLot.unit = pkgType;
+                targetLot.received_weight_kg = Number(receivedWeightKg) || Number(row.weight_kg);
+                targetLot.split_weight_kg = Number(row.weight_kg);
+                targetLot.rejected_weight_kg = idx === 0 ? rejectedKg : 0;
+                targetLot.package_type = pkgType;
+                targetLot.status = 'graded';
+                targetLot.assaying = {
+                    certificate_no: certNo,
+                    inspector_name: baseInspector,
+                    lab_name: baseLab,
+                    moisture_pct: Number(commonMeta.moisture_pct) || 88.5,
+                    purity_pct: row.grade.includes('ممتاز') ? 99.2 : (row.grade.includes('أول') ? 95.0 : 88.0),
+                    defect_pct: row.grade.includes('ممتاز') ? 1.2 : (row.grade.includes('أول') ? 3.5 : 8.0),
+                    sugar_brix: Number(commonMeta.sugar_brix) || 5.8,
+                    quality_grade: row.grade,
+                    reference_price: refPrice,
+                    package_type: pkgType,
+                    units_count: unitsCount,
+                    received_weight_kg: Number(receivedWeightKg),
+                    rejected_weight_kg: rejectedKg,
+                    inspection_notes: commonMeta.inspection_notes || `فرز وتقسيم معتمد بمركز الخدمة (${row.weight_kg} كجم → ${unitsCount} ${pkgType}).${rejectedKg > 0 ? ` مرفوض/مستبعد: ${rejectedKg} كجم.` : ''}`,
+                    tested_at: nowStr
+                };
+                targetLot.packaging = Object.assign(targetLot.packaging || {}, {
+                    package_type: pkgType,
+                    package_capacity: pkgType,
+                    total_packages: unitsCount,
+                    pallets_count: Math.max(1, Math.ceil(unitsCount / 50)),
+                    status: 'ready_for_dispatch',
+                    precooling_done: true
+                });
+                createdCerts.push({ lot_id: targetLot.lot_id, cert_no: certNo, grade: row.grade, units: unitsCount, unit: pkgType, price: refPrice });
+            };
+
+            if (sellableRows.length > 0) {
+                applyRowToLot(original, sellableRows[0], 0);
+                for (let i = 1; i < sellableRows.length; i++) {
+                    const row = sellableRows[i];
+                    const clone = JSON.parse(JSON.stringify(original));
+                    clone.lot_id = `${original.lot_id}-S${i + 1}`;
+                    clone.parent_lot_id = original.lot_id;
+                    clone.auction = null;
+                    clone.commodity = `${original.commodity} (${row.grade})`;
+                    applyRowToLot(clone, row, i);
+                    this.data.lots.unshift(clone);
+                }
+            } else {
+                original.status = 'rejected';
+                original.rejected_weight_kg = rejectedKg;
+            }
+
+            this.save();
+            return createdCerts;
+        }
+
         // --- عمليات المزاد (Auctions) ---
         getAuctions() {
             return this.data.lots
