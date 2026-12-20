@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السوق الزراعي الرقمي | بوابة الدخول الموحدة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: {
+                            50: '#f0f9f4',
+                            100: '#dbf0e4',
+                            200: '#bfe4cf',
+                            600: '#006837',
+                            700: '#00542c',
+                            800: '#034424',
+                            900: '#02381e',
+                            950: '#012413'
+                        },
+                        naamaGold: {
+                            50: '#fdfbf4',
+                            100: '#fcf8ec',
+                            200: '#f7edd2',
+                            300: '#edd88b',
+                            400: '#e3b84c',
+                            500: '#c59b27',
+                            600: '#a7801a',
+                            700: '#876513'
+                        }
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .hero-pattern {
+            background-color: #012413;
+            background-image: radial-gradient(rgba(197, 155, 39, 0.12) 1px, transparent 1px), radial-gradient(rgba(0, 104, 55, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .portal-card {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portal-card:hover {
+            transform: translateY(-6px);
+        }
+        .pulse-gold {
+            box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.5);
+            animation: pulse-gold-anim 2s infinite;
+        }
+        @keyframes pulse-gold-anim {
+            0% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0.6); }
+            70% { box-shadow: 0 0 0 14px rgba(197, 155, 39, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 155, 39, 0); }
+        }
+    </style>
+    <link rel="stylesheet" href="static/css/naama_nds.css">
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased bg-slate-50 selection:bg-mewa-700 selection:text-white">
+
+    <!-- الشريط الذهبي العلوي السيادي -->
+    <div class="h-1.5 gold-line w-full"></div>
+
+    <!-- شريط معلومات الخدمة والجهات المشرفة -->
+    <div class="bg-white border-b border-slate-200/80 text-xs py-2 text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-4 flex-wrap">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+                <span class="font-bold text-slate-700">المملكة العربية السعودية • وزارة البيئة والمياه والزراعة • منظومة نما</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-bold">
+                <span class="text-slate-400 hidden sm:inline">منصة مركزية معتمدة</span>
+                <span class="text-slate-300 hidden sm:inline">|</span>
+                <a href="future_infographic.html" class="text-mewa-700 hover:text-mewa-900 flex items-center gap-1 transition">
+                    <i data-lucide="presentation" class="w-3.5 h-3.5 text-naamaGold-600"></i>
+                    <span>عرض الإنفوجرافيك التنفيذي الشامل</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ترويسة الصفحة الرسمية المعتمدة -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-18 sm:h-22 gap-4">
+            
+            <!-- الشعار وعنوان المنصة -->
+            <a href="index.html" class="flex items-center gap-3 sm:gap-4 min-w-0">
+                <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-11 sm:h-16 w-auto object-contain flex-shrink-0">
+                <div class="border-r-2 border-slate-200 pr-3 sm:pr-4 flex flex-col justify-center min-w-0">
+                    <h1 class="text-lg sm:text-2xl md:text-3xl font-black text-mewa-800 tracking-tight leading-tight truncate">
+                        السوق الزراعي الرقمي
+                    </h1>
+                    <p class="hidden md:block text-[11px] sm:text-xs text-slate-500 font-medium leading-tight mt-0.5 truncate">
+                        المنظومة الرقمية الموحدة لربط وتداول السلع الزراعية بأسواق النفع العام
+                    </p>
+                </div>
+            </a>
+
+            <!-- شعار نما ورؤية 2030 -->
+            <div class="flex items-center gap-3">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow">
+
+        <!-- ==================== قسم الترحيب والتوجيه الاستراتيجي ==================== -->
+        <section class="relative hero-pattern text-white pt-12 pb-24 overflow-hidden border-b-4 border-naamaGold-500">
+            <!-- عناصر ديكورية ضوئية -->
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-naamaGold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+                
+                <!-- شارة السوق الزراعي الرقمي بحجم خط كبير ومميز -->
+                <div class="inline-flex items-center gap-3 px-6 py-2.5 sm:px-8 sm:py-3 rounded-2xl bg-white/15 backdrop-blur-md border-2 border-naamaGold-400/50 shadow-lg">
+                    <i data-lucide="shield-check" class="w-6 h-6 sm:w-8 sm:h-8 text-naamaGold-400 shrink-0"></i>
+                    <span class="text-xl sm:text-3xl md:text-4xl font-black text-naamaGold-300 tracking-wide drop-shadow-sm">السوق الزراعي الرقمي</span>
+                </div>
+
+                <!-- العنوان الترحيبي الرئيسي -->
+                <div class="max-w-4xl mx-auto space-y-3">
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-black leading-tight sm:leading-tight text-white">
+                        بوابتك الرقمية المركزية لتداول السلع الزراعية
+                    </h2>
+                    <p class="text-xs sm:text-base md:text-lg text-emerald-100 font-normal leading-relaxed max-w-3xl mx-auto">
+                        منظومة وطنية متكاملة تربط المزارعين، التجار، سلاسل التجزئة، وإدارات الأسواق المركزية؛ اختر مسار التداول المناسب لعملياتك التجارية للوصول إلى الخدمات المعتمدة.
+                    </p>
+                </div>
+
+                <!-- تنبيه توجيهي لاختيار المسار -->
+                <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-200 bg-mewa-900/80 border border-emerald-700/50 px-4 py-2 rounded-xl">
+                    <i data-lucide="help-circle" class="w-4 h-4 text-naamaGold-400"></i>
+                    <span>اختر أحد المسارين أدناه للمتابعة إلى واجهة العمليات المخصصة</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== كروت المسارين الرئيسيين (تصميم مطابق لهوية نما) ==================== -->
+        <section class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+
+                <!-- ================= المسار 1: مسار الشراء المباشر ================= -->
+                <div class="naama-card bg-white rounded-2xl p-6 sm:p-7 min-h-[350px] flex flex-col justify-between gap-5 group" style="border: 4px solid #c59b27 !important; box-shadow: 0 8px 22px rgba(197, 155, 39, 0.16) !important;">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-full bg-[#f3fcf6] text-[#067647] flex items-center justify-center shrink-0">
+                                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold text-[#1b8354] bg-[#f3fcf6] px-2.5 py-0.5 rounded-[4px] border border-[#b8eacb]">المسار الأول • B2C</span>
+                                <h3 class="text-lg font-bold text-[#161616] mt-1">مسار الشراء المباشر</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-[13px] text-[#384250] leading-relaxed">
+                            التسوق والتوريد المباشر للسلع الزراعية بأسعار معلنة وثابتة للتجار والمطاعم وسلاسل التجزئة دون الدخول في مزادات.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-[#1f2a37] pt-1">
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ شراء فوري مباشر</div>
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ بوابة البائع والمزرعة</div>
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ سداد وفواتير معتمدة</div>
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ نقل لوجستي مبرد</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                        <a href="portal.html" class="inline-flex bg-[#1b8354] hover:bg-[#176f47] text-white font-semibold py-2.5 px-5 rounded-[4px] transition items-center gap-1.5 text-xs">
+                            <span>الشراء المباشر (B2C)</span>
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <div class="flex items-center gap-2 text-[11px] font-semibold text-[#6c737f]">
+                            <a href="store.html" class="hover:text-[#1b8354]">المتجر</a>
+                            <span>•</span>
+                            <a href="my_orders.html" class="hover:text-[#1b8354]">طلباتي</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= المسار 2: مسار المزادات الوطنية ================= -->
+                <div class="naama-card bg-white rounded-2xl p-6 sm:p-7 min-h-[350px] flex flex-col justify-between gap-5 group" style="border: 4px solid #c59b27 !important; box-shadow: 0 8px 22px rgba(197, 155, 39, 0.16) !important;">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-full bg-[#f3fcf6] text-[#067647] flex items-center justify-center shrink-0">
+                                <i data-lucide="gavel" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold text-[#1b8354] bg-[#f3fcf6] px-2.5 py-0.5 rounded-[4px] border border-[#b8eacb]">المسار الثاني • B2B</span>
+                                <h3 class="text-lg font-bold text-[#161616] mt-1">مسار المزادات الوطنية</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-[13px] text-[#384250] leading-relaxed">
+                            قاعة المزايدة الإلكترونية الموحدة لأسواق الجملة، مدعومة بفحص مخبري وجودة سعودي جاب، تبريد ذكي (IoT)، وحساب ضمان Escrow.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-[#1f2a37] pt-1">
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ مزاد رقمي لحظي</div>
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ فحص سعودي جاب</div>
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ ضمان بنكي Escrow</div>
+                            <div class="px-3 py-2 rounded-[6px] bg-[#f9fafb] border border-[#e5e7eb]">✓ سلاسل تبريد IoT</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                        <a href="future_portal.html" class="inline-flex bg-[#1b8354] hover:bg-[#176f47] text-white font-semibold py-2.5 px-5 rounded-[4px] transition items-center gap-1.5 text-xs">
+                            <span>المزادات الوطنية (B2B)</span>
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <div class="flex items-center gap-2 text-[11px] font-semibold text-[#6c737f]">
+                            <a href="future_auction.html" class="hover:text-[#1b8354]">المزاد</a>
+                            <span>•</span>
+                            <a href="future_farmer_lots.html" class="hover:text-[#1b8354]">المزارع</a>
+                            <span>•</span>
+                            <a href="future_oversight.html" class="hover:text-[#1b8354]">الرقابة</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== شريط الأرقام والمؤشرات الوطنية ==================== -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="text-center max-w-2xl mx-auto mb-8 space-y-1">
+                    <span class="text-[11px] font-black text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 inline-block">
+                        مستهدفات التحول الوطني 2026
+                    </span>
+                    <h3 class="text-lg sm:text-2xl font-black text-slate-900">ركائز موحدة تضمن كفاءة واستدامة القطاع الزراعي</h3>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 mx-auto flex items-center justify-center mb-2">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900">13 منطقة</div>
+                        <div class="text-xs text-slate-500 font-bold">تغطية أسواق المملكة</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 mx-auto flex items-center justify-center mb-2">
+                            <i data-lucide="microscope" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900">100%</div>
+                        <div class="text-xs text-slate-500 font-bold">فحص مخبري وجودة معتمدة</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 mx-auto flex items-center justify-center mb-2">
+                            <i data-lucide="shield" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900">Escrow</div>
+                        <div class="text-xs text-slate-500 font-bold">حساب ضمان مالي سيادي</div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 mx-auto flex items-center justify-center mb-2">
+                            <i data-lucide="snowflake" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black text-emerald-700">&lt; 4.2%</div>
+                        <div class="text-xs text-slate-500 font-bold">مستهدف خفض الفاقد الزراعي</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر الرسمي الموحد بهوية نما -->
+    <footer class="bg-white border-t border-slate-200 py-8 text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-b border-slate-100 pb-6">
+                <div class="flex items-center gap-3">
+                    <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-8 w-auto">
+                    <img src="static/images/naama_logo.png" alt="نماء" class="h-7 w-auto">
+                    <span class="font-bold text-slate-800">السوق الزراعي الرقمي</span>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-bold text-slate-600">
+                    <a href="portal.html" class="hover:text-emerald-700">مسار الشراء المباشر</a>
+                    <span>•</span>
+                    <a href="future_portal.html" class="hover:text-mewa-800">مسار المزادات الوطنية</a>
+                    <span>•</span>
+                    <a href="future_infographic.html" class="hover:text-mewa-800">الإنفوجرافيك التنفيذي</a>
+                    <span>•</span>
+                    <a href="presentation.html" class="hover:text-mewa-800">العرض التقديمي</a>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-slate-400 text-[11px]">
+                <p>جميع الحقوق محفوظة © 2026 — وزارة البيئة والمياه والزراعة، المملكة العربية السعودية</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>النظام يعمل بكفاءة ومطابقة تامة لمعايير أمن المعلومات والتحول الرقمي</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+    <script src="static/js/unified_footer.js"></script>
+    <script src="static/js/naama_nds_shell.js"></script>
+</body>
+</html>

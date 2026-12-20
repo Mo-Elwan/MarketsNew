@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Official Naama E-Services Design System (NDS / DGA Platforms Code)
+   Extracted verbatim from https://naama.sa/services
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --naama-primary: #1b8354;
+    --naama-primary-hover: #176f47;
+    --naama-primary-active: #166943;
+    --naama-dark: #14573a;
+    --naama-deep: #0d5937;
+    --naama-icon: #067647;
+    --naama-mint: #f3fcf6;
+    --naama-mint-border: #b8eacb;
+    --naama-topbar-border: #d3f0d6;
+    --naama-bg: #f9fafb;
+    --naama-surface: #ffffff;
+    --naama-neutral-100: #f3f4f6;
+    --naama-border: #d2d6db;
+    --naama-border-light: #e5e7eb;
+    --naama-text: #161616;
+    --naama-text-body: #384250;
+    --naama-text-muted: #6c737f;
+    --naama-gold: #f5bd02;
+    --naama-navy: #193661;
+}
+
+/* Typography & Base Surface */
+html, body {
+    font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif !important;
+    background-color: var(--naama-bg) !important;
+    color: var(--naama-text) !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Hide legacy gold top bar so official DGA Digital Stamp Bar sits cleanly at top */
+.gold-line {
+    display: none !important;
+}
+
+/* Official Naama DGA Digital Stamp Bar */
+.naama-dga-bar {
+    background-color: #f3f4f6;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 12px;
+    color: #384250;
+    min-height: 40px;
+}
+
+/* Official Naama Topbar */
+.naama-topbar {
+    background-color: var(--naama-neutral-100);
+    border-bottom: 1px solid var(--naama-topbar-border);
+    min-height: 46px;
+}
+
+/* Official Naama Main Navigation */
+.naama-main-nav {
+    background-color: var(--naama-surface);
+    border-bottom: 1px solid var(--naama-border-light);
+    min-height: 68px;
+    box-shadow: 0 1px 6px rgba(16, 24, 40, 0.04);
+}
+
+.naama-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 68px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #384250;
+    transition: color 0.18s ease, background-color 0.18s ease;
+    position: relative;
+    white-space: nowrap;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.naama-nav-link:hover {
+    color: var(--naama-primary);
+    background-color: #f6fdf8;
+}
+
+.naama-nav-link.is-active {
+    color: var(--naama-primary) !important;
+    background-color: #f3fcf6 !important;
+    font-weight: 700;
+}
+
+.naama-nav-link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--naama-primary);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Official Naama Mint Page Header (.page-header) */
+.naama-page-header {
+    background-color: var(--naama-mint);
+    border-bottom: 1px solid var(--naama-topbar-border);
+}
+
+/* Harmonize MEWA / Emerald primary greens to exact Naama #1b8354 */
+.bg-mewa-700, .bg-mewa-600 {
+    background-color: var(--naama-primary) !important;
+}
+.hover\:bg-mewa-800:hover, .hover\:bg-mewa-700:hover {
+    background-color: var(--naama-primary-hover) !important;
+}
+.bg-mewa-800, .bg-mewa-900 {
+    background-color: var(--naama-dark) !important;
+}
+.bg-mewa-50 {
+    background-color: var(--naama-mint) !important;
+}
+.text-mewa-700, .text-mewa-600, .text-mewa-800 {
+    color: var(--naama-primary) !important;
+}
+.text-mewa-900 {
+    color: var(--naama-text) !important;
+}
+.border-mewa-700, .border-mewa-600 {
+    border-color: var(--naama-primary) !important;
+}
+.border-mewa-100, .border-mewa-200 {
+    border-color: var(--naama-topbar-border) !important;
+}
+
+/* Official Naama Service Cards (.naama-card) */
+.naama-card {
+    background: #ffffff !important;
+    border: 1px solid #eef0f3 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 3px 12px 1px rgba(0, 0, 0, 0.06) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.naama-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px 1px rgba(27, 131, 84, 0.10) !important;
+    border-color: var(--naama-mint-border) !important;
+}
+
+/* Remove heavy dark gradient hero feel in favor of clean Naama NDS banner harmony */
+.from-mewa-900, .from-mewa-950 {
+    --tw-gradient-from: #14573a var(--tw-gradient-from-position) !important;
+}
+.via-mewa-800 {
+    --tw-gradient-via: #1b8354 var(--tw-gradient-via-position) !important;
+}
+.to-mewa-700 {
+    --tw-gradient-to: #1b8354 var(--tw-gradient-to-position) !important;
+}
+
+/* Official Naama Primary Button crisp 6px radius (matching NDS 4px-6px feel) */
+a.bg-mewa-700, button.bg-mewa-700, a.bg-emerald-700, button.bg-emerald-700 {
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+
+/* Official Naama Pre-Footer Feedback Bar */
+.naama-pre-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--naama-mint-border);
+    border-bottom: 1px solid var(--naama-mint-border);
+}
+
+/* Official Naama Main Footer */
+#naama-unified-footer {
+    background-color: var(--naama-neutral-100) !important;
+    color: var(--naama-text-body) !important;
+    border-top: none !important;
+}
+
+@media print {
+    .naama-dga-bar, .naama-topbar, .naama-main-nav, .naama-page-header, .naama-pre-footer {
+        display: none !important;
+    }
+}

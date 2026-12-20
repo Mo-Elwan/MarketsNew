@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شهادات الفحص والجودة | السوق الزراعي الرقمي — منصة نماء</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: {
+                            50: '#f0f9f4',
+                            100: '#dbf0e4',
+                            600: '#006837',
+                            700: '#00542c',
+                            800: '#034424',
+                            900: '#02381e',
+                            950: '#012413',
+                        },
+                        naamaGold: {
+                            100: '#fcf8ec',
+                            300: '#edd88b',
+                            400: '#e3b84c',
+                            500: '#c59b27',
+                            600: '#a7801a',
+                        }
+                    },
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/qrcode.min.js"></script>
+    <script src="static/js/future_static_store.js"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .naama-card {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 20px -2px rgba(0, 104, 55, 0.05);
+            transition: all 0.25s ease-in-out;
+        }
+        .naama-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -4px rgba(0, 104, 55, 0.1);
+            border-color: #c59b27;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            #cert-modal { position: static !important; inset: auto !important; padding: 0 !important; }
+            #cert-modal-content { box-shadow: none !important; border: 1px solid #ccc !important; max-width: 100% !important; }
+        }
+    </style>
+    <script src="static/js/wallet_store.js"></script>
+    <link rel="stylesheet" href="static/css/naama_nds.css">
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- شريط علوي ذهبي رفيع بهوية نما -->
+    <div class="h-1.5 gold-line w-full no-print"></div>
+
+    <!-- الهيدر الرسمي الموحد للمنصة بهوية نما ووزارة البيئة والمياه والزراعة -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-24 gap-2 sm:gap-4">
+            <div class="flex items-center gap-3">
+                <a href="future_portal.html" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-mewa-50 text-mewa-800 hover:bg-mewa-700 hover:text-white border border-mewa-200 flex items-center justify-center transition shadow-xs" title="العودة للبوابة الرئيسية">
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="future_portal.html" class="flex items-center gap-2 sm:gap-4 min-w-0">
+                    <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-10 sm:h-16 w-auto object-contain flex-shrink-0">
+                    <div class="border-r-2 border-slate-200 pr-2.5 sm:pr-4 flex flex-col justify-center min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-sm sm:text-xl md:text-2xl font-black text-mewa-800 tracking-tight leading-tight truncate">شهادات الفحص والجودة</h1>
+                            <span class="hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                بوابة المزارع
+                            </span>
+                        </div>
+                        <p class="hidden md:block text-[11px] sm:text-xs text-slate-500 font-medium leading-tight mt-0.5 truncate">
+                            استعراض تقارير الفحص المخبري المعتمدة، نسب النقاوة، ودرجات الجودة الاسترشادية دون تعديل
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+                <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                <div class="hidden sm:flex flex-col text-left">
+                    <span class="text-[11px] font-bold text-slate-400">وضع الشاشة</span>
+                    <span class="text-xs font-black text-emerald-700 flex items-center gap-1">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> للعرض والمطالعة فقط
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== رأس الصفحة الرسمي المطابق لمنصة نما (طلباتي) ==================== -->
+    <section class="bg-[#f3fcf6] border-b border-[#e5e7eb] no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7">
+            <div class="flex items-center justify-between gap-4 pb-6">
+                <h1 class="text-2xl sm:text-3xl font-bold text-[#161616] tracking-tight">شهادات الفحص المخبري</h1>
+                <a href="future_portal.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-white hover:bg-[#f9fafb] border border-[#d2d6db] text-[#384250] hover:text-[#1b8354] font-semibold text-xs transition">
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <span>العودة</span>
+                </a>
+            </div>
+
+            <!-- التبويبات الأفقية بخط أخضر سفلي مطابق لمنصة نما -->
+            <div class="flex items-center gap-7 overflow-x-auto no-scrollbar -mb-px" id="naama-cert-tabs">
+                <button type="button" onclick="setNaamaTab('all')" id="naama-tab-all" class="naama-cert-tab pb-3 text-sm font-bold text-[#161616] border-b-[3px] border-[#1b8354] whitespace-nowrap transition">
+                    جميع الشهادات
+                </button>
+                <button type="button" onclick="setNaamaTab('gradeA')" id="naama-tab-gradeA" class="naama-cert-tab pb-3 text-sm font-medium text-[#6c737f] hover:text-[#161616] border-b-[3px] border-transparent whitespace-nowrap transition">
+                    الدرجة الممتازة (فاخر)
+                </button>
+                <button type="button" onclick="setNaamaTab('gap')" id="naama-tab-gap" class="naama-cert-tab pb-3 text-sm font-medium text-[#6c737f] hover:text-[#161616] border-b-[3px] border-transparent whitespace-nowrap transition">
+                    موثق سعودي جاب
+                </button>
+                <button type="button" onclick="setNaamaTab('broker')" id="naama-tab-broker" class="naama-cert-tab pb-3 text-sm font-medium text-[#6c737f] hover:text-[#161616] border-b-[3px] border-transparent whitespace-nowrap transition">
+                    مفوض لمركز خدمة
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="bg-white flex-grow w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-5">
+
+            <!-- عنوان القائمة وعدد الشهادات (مطابق لـ: طلبات حساب الأفراد (81) طلب) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-baseline gap-2">
+                    <h2 id="naama-list-heading" class="text-base sm:text-lg font-bold text-[#161616]">جميع شهادات الفحص</h2>
+                    <span id="results-count-badge" class="text-sm font-normal text-[#6c737f]">(جاري التحميل...)</span>
+                </div>
+                <button type="button" onclick="loadFarmerCertificates()" class="text-xs font-semibold text-[#1b8354] hover:text-[#14573a] inline-flex items-center gap-1.5 transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>تحديث السجل</span>
+                </button>
+            </div>
+
+            <!-- شريط البحث والتصفية الأفقي المسطح المطابق لمنصة نما -->
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 no-print">
+                <!-- حقل البحث -->
+                <div class="relative flex-1 min-w-[220px]">
+                    <input type="text" id="filter-search" oninput="applyFilters()" placeholder="بحث في الشهادات..." class="w-full h-[40px] pr-9 pl-3 border border-[#d2d6db] rounded-[6px] text-xs text-[#161616] placeholder-[#9da4ae] bg-white focus:border-[#1b8354] focus:outline-none transition">
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-[#6c737f]">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- تصفية بدرجة الجودة -->
+                <select id="filter-grade" onchange="applyFilters()" class="h-[40px] px-3 border border-[#d2d6db] rounded-[6px] text-xs font-medium text-[#384250] bg-white focus:border-[#1b8354] focus:outline-none min-w-[165px]">
+                    <option value="all">كل درجات الجودة</option>
+                    <option value="A">الدرجة الممتازة (فاخر)</option>
+                    <option value="B">الدرجة الأولى</option>
+                    <option value="C">الدرجة الثانية</option>
+                </select>
+
+                <!-- تصفية بالمحصول -->
+                <select id="filter-commodity" onchange="applyFilters()" class="h-[40px] px-3 border border-[#d2d6db] rounded-[6px] text-xs font-medium text-[#384250] bg-white focus:border-[#1b8354] focus:outline-none min-w-[155px]">
+                    <option value="all">جميع المحاصيل</option>
+                    <option value="طماطم">طماطم محمية</option>
+                    <option value="بطاطس">بطاطس مائدة</option>
+                    <option value="بصل">بصل أحمر</option>
+                    <option value="تمر">تمور خلاص فاخرة</option>
+                    <option value="خيار">خيار بيوت محمية</option>
+                </select>
+
+                <!-- تصفية باعتماد سعودي جاب -->
+                <select id="filter-gap" onchange="applyFilters()" class="h-[40px] px-3 border border-[#d2d6db] rounded-[6px] text-xs font-medium text-[#384250] bg-white focus:border-[#1b8354] focus:outline-none min-w-[155px]">
+                    <option value="all">كل الاعتمادات</option>
+                    <option value="certified">موثق سعودي جاب</option>
+                    <option value="standard">توريد قياسي</option>
+                </select>
+
+                <!-- زر الترتيب المطابق لشكل "الترتيب حسب" في منصة نما -->
+                <button type="button" onclick="toggleSortOrder()" id="sort-toggle-btn" class="h-[40px] px-3.5 rounded-[6px] bg-[#f3f4f6] hover:bg-[#e5e7eb] text-[#384250] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition shrink-0">
+                    <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+                    <span id="sort-toggle-label">الترتيب حسب</span>
+                </button>
+            </div>
+
+            <!-- جدول الشهادات الرسمي المطابق لجدول "طلباتي" في منصة نما -->
+            <div id="farmer-certificates-list" class="w-full overflow-x-auto">
+                <div class="text-center py-16 text-[#6c737f] text-sm font-medium border-y border-[#e5e7eb]">
+                    <div class="animate-spin w-7 h-7 border-3 border-[#1b8354] border-t-transparent rounded-full mx-auto mb-3"></div>
+                    جاري تحميل شهادات الفحص المخبري...
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==================== النافذة المنبثقة للشهادة الرقمية المعتمدة (Modal للعرض والطباعة) ==================== -->
+    <div id="cert-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 text-right naama-card" id="cert-modal-content">
+            
+            <!-- رأس وثيقة الشهادة الرسمية -->
+            <div class="p-6 bg-gradient-to-b from-mewa-50/80 to-white border-b border-slate-200 relative">
+                <button onclick="closeCertModal()" class="absolute top-5 left-5 text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition no-print">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-4">
+                    <div class="flex items-center gap-3">
+                        <img src="static/images/mewa_logo.png" alt="الوزارة" class="h-12 w-auto">
+                        <div class="border-r border-slate-200 pr-3">
+                            <div class="text-xs font-black text-mewa-900 leading-tight">المملكة العربية السعودية</div>
+                            <div class="text-[11px] text-slate-600 font-medium leading-tight">وزارة البيئة والمياه والزراعة</div>
+                            <div class="text-[10px] text-emerald-800 font-bold leading-tight">إدارة مختبرات أسواق النفع العام</div>
+                        </div>
+                    </div>
+                    <img src="static/images/naama_logo.png" alt="نماء" class="h-10 w-auto">
+                </div>
+
+                <div class="text-center space-y-1">
+                    <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-black bg-mewa-700 text-white">
+                        وثيقة فحص جودة رسمية معتمدة
+                    </span>
+                    <h3 class="text-lg font-black text-slate-900" id="m_doc_title">شهادة الفحص والجودة المخبرية</h3>
+                    <p class="text-xs text-slate-500 font-mono">رقم الوثيقة: <span id="m_cert_no" class="font-bold text-mewa-800">---</span></p>
+                </div>
+            </div>
+
+            <!-- محتوى الشهادة وتفاصيل التحليل -->
+            <div class="p-6 space-y-5 text-xs">
+                
+                <!-- بيانات الدفعة والمزرعة -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">كود الدفعة الرقمي:</span>
+                        <strong class="font-mono text-mewa-800 font-black text-sm" id="m_lot_id">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">المحصول الزراعي:</span>
+                        <strong class="text-slate-900 font-bold" id="m_commodity">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">المزرعة والمنتج:</span>
+                        <strong class="text-slate-900 font-bold" id="m_farmer">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">الكمية المفحوصة:</span>
+                        <strong class="text-slate-900 font-bold" id="m_quantity">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">سوق النفع العام:</span>
+                        <strong class="text-slate-900 font-bold" id="m_market">---</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">اعتماد سعودي جاب:</span>
+                        <strong class="text-emerald-700 font-bold" id="m_gap">---</strong>
+                    </div>
+                </div>
+
+                <!-- نتيجة تقييم درجة الجودة والسعر الاسترشادي -->
+                <div class="flex items-center justify-between p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/50">
+                    <div>
+                        <span class="text-xs text-emerald-900 font-bold block">درجة الجودة المعتمدة للمحصول:</span>
+                        <span class="text-xl font-black text-emerald-800" id="m_grade">---</span>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs text-slate-500 block">السعر المرجعي لافتتاح المزاد:</span>
+                        <span class="text-xl font-black text-emerald-700" id="m_price">---</span>
+                    </div>
+                </div>
+
+                <!-- القياسات المخبرية الدقيقة -->
+                <div>
+                    <h4 class="font-black text-slate-800 mb-2">نتائج التحليل المخبري الدقيق</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <span class="text-[11px] text-slate-500 block">نسبة النقاوة</span>
+                            <span class="text-base font-black text-emerald-700" id="m_purity">---</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <span class="text-[11px] text-slate-500 block">نسبة الرطوبة</span>
+                            <span class="text-base font-black text-slate-800" id="m_moisture">---</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <span class="text-[11px] text-slate-500 block">نسبة العيوب</span>
+                            <span class="text-base font-black text-rose-700" id="m_defect">---</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 bg-white">
+                            <span class="text-[11px] text-slate-500 block">الصلابة / بريكس</span>
+                            <span class="text-base font-black text-slate-800" id="m_brix">---</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تقرير وتوقيع المفتش والمختبر -->
+                <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
+                    <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-mewa-700"></i>
+                        <span>ملاحظات فاحص المختبر المعتمد:</span>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed font-medium" id="m_notes">---</p>
+                    <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-[11px] text-slate-500">
+                        <span>المفتش: <strong id="m_inspector" class="text-slate-700">---</strong></span>
+                        <span>المختبر: <strong id="m_lab" class="text-slate-700">---</strong></span>
+                        <span>وقت الفحص: <strong id="m_tested_at" class="text-slate-700">---</strong></span>
+                    </div>
+                </div>
+
+                <!-- التحقق الرقمي عبر QR -->
+                <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200">
+                    <div class="space-y-0.5">
+                        <div class="font-bold text-slate-800 text-xs">التحقق الرقمي الرسمي</div>
+                        <div class="text-[11px] text-slate-500">امسح الرمز للتحقق من سلامة وصحة الشهادة من بوابة الوزارة</div>
+                    </div>
+                    <canvas id="m-qr-canvas" class="w-16 h-16 rounded border border-slate-200"></canvas>
+                </div>
+
+            </div>
+
+            <!-- أزرار التحكم بالنافذة -->
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5 no-print">
+                <div id="m_auction_action_slot" class="flex items-center gap-2"></div>
+                <div class="flex items-center gap-2 mr-auto">
+                    <button onclick="closeCertModal()" class="px-4 py-2 border border-slate-300 rounded-[6px] font-semibold text-slate-700 hover:bg-slate-100 transition text-xs">
+                        إغلاق النافذة
+                    </button>
+                    <button onclick="window.print()" class="px-4 py-2 bg-[#1b8354] hover:bg-[#176f47] text-white rounded-[6px] font-semibold transition text-xs inline-flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>طباعة الوثيقة الرسمية</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- الفوتر الرسمي الموحد بهوية نما -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-xs text-slate-500 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <img src="static/images/naama_logo.png" alt="نماء" class="h-6 w-auto">
+                <span class="font-bold text-slate-700">السوق الزراعي الرقمي — شهادات الفحص والجودة</span>
+                <span>•</span>
+                <span>وزارة البيئة والمياه والزراعة</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="future_farmer_lots.html" class="hover:text-emerald-700 transition">تسجيل الدفعات</a>
+                <a href="future_auction.html" class="hover:text-emerald-700 transition">المزاد الوطني</a>
+                <a href="future_portal.html" class="hover:text-emerald-700 transition font-bold text-emerald-700">اللوحة الشاملة</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function initIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+        }
+
+        let allLotsWithCerts = [];
+        let filteredLots = [];
+
+        // تحميل شهادات الفحص المخبري
+        async function loadFarmerCertificates() {
+            try {
+                if (window.location.protocol !== 'file:') {
+                    const res = await fetch('/api/future/lots');
+                    if (res.ok) {
+                        const lots = await res.json();
+                        processLotsData(lots);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.log('Using static store fallback for farmer certificates');
+            }
+
+            if (window.FutureStaticStore) {
+                const lots = window.FutureStaticStore.getLots();
+                processLotsData(lots);
+            }
+        }
+
+        function processLotsData(lots) {
+            // تصفية الدفعات التي تمتلك شهادة فحص مخبري صادرة
+            allLotsWithCerts = lots.filter(l => l.assaying);
+
+            // تحديث مؤشرات البنر السريعة
+            updateBannerStats(allLotsWithCerts);
+
+            // فحص باراميترات الـ URL للبحث المباشر (مثل ?lot_id=... أو ?grade=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const lotParam = urlParams.get('lot_id');
+            const gradeParam = urlParams.get('grade');
+            if (lotParam) {
+                document.getElementById('filter-search').value = lotParam;
+            }
+            if (gradeParam) {
+                document.getElementById('filter-grade').value = gradeParam;
+            }
+
+            applyFilters();
+        }
+
+        function updateBannerStats(lots) {
+            const totalEl = document.getElementById('stat-total-certs');
+            const gradeEl = document.getElementById('stat-grade-a');
+            if (totalEl) totalEl.innerText = lots.length + ' شهادات';
+            
+            let gradeACount = 0;
+            lots.forEach(l => {
+                if (l.assaying && (l.assaying.quality_grade.includes('ممتاز') || l.assaying.quality_grade.includes('فاخر') || l.assaying.quality_grade.includes('A') || l.assaying.quality_grade.includes('أول'))) {
+                    gradeACount++;
+                }
+            });
+            const pctA = lots.length > 0 ? Math.round((gradeACount / lots.length) * 100) : 0;
+            if (gradeEl) gradeEl.innerText = pctA + '%';
+        }
+
+        // تطبيق الفلاتر والبحث متعدد الخيارات
+        function applyFilters() {
+            const query = (document.getElementById('filter-search').value || '').trim().toLowerCase();
+            const gradeFilter = document.getElementById('filter-grade').value;
+            const commodityFilter = document.getElementById('filter-commodity').value;
+            const gapFilter = document.getElementById('filter-gap').value;
+
+            filteredLots = allLotsWithCerts.filter(lot => {
+                const a = lot.assaying;
+                if (!a) return false;
+
+                // 1. بحث نصي
+                if (query) {
+                    const searchable = [
+                        lot.lot_id,
+                        a.certificate_no,
+                        lot.commodity,
+                        lot.farmer_name,
+                        lot.farm_name,
+                        lot.target_market,
+                        a.inspector_name,
+                        a.quality_grade,
+                        a.inspection_notes
+                    ].join(' ').toLowerCase();
+
+                    if (!searchable.includes(query)) return false;
+                }
+
+                // 2. تصفية درجة الجودة
+                if (gradeFilter !== 'all') {
+                    if (gradeFilter === 'A' && !a.quality_grade.includes('ممتاز') && !a.quality_grade.includes('فاخر') && !a.quality_grade.includes('A')) return false;
+                    if (gradeFilter === 'B' && !a.quality_grade.includes('أولى') && !a.quality_grade.includes('أول') && !a.quality_grade.includes('B')) return false;
+                    if (gradeFilter === 'C' && !a.quality_grade.includes('ثانية') && !a.quality_grade.includes('ثاني') && !a.quality_grade.includes('C')) return false;
+                }
+
+                // 3. تصفية المحصول
+                if (commodityFilter !== 'all') {
+                    if (!lot.commodity.includes(commodityFilter)) return false;
+                }
+
+                // 4. تصفية سعودي جاب
+                if (gapFilter !== 'all') {
+                    const isCert = lot.saudi_gap_cert && lot.saudi_gap_cert !== 'غير حاصل على شهادة' && lot.saudi_gap_cert.trim() !== '';
+                    if (gapFilter === 'certified' && !isCert) return false;
+                    if (gapFilter === 'standard' && isCert) return false;
+                }
+
+                if (typeof currentCertRole !== 'undefined' && currentCertRole === 'broker' && lot.fulfillment_mode !== 'broker') {
+                    return false;
+                }
+
+                // 5. التبويب النشط بنمط منصة نما
+                if (typeof activeNaamaTab !== 'undefined') {
+                    if (activeNaamaTab === 'gradeA' && !a.quality_grade.includes('ممتاز') && !a.quality_grade.includes('فاخر') && !a.quality_grade.includes('A')) return false;
+                    if (activeNaamaTab === 'gap') {
+                        const isCert = lot.saudi_gap_cert && lot.saudi_gap_cert !== 'غير حاصل على شهادة' && lot.saudi_gap_cert.trim() !== '';
+                        if (!isCert) return false;
+                    }
+                    if (activeNaamaTab === 'broker' && lot.fulfillment_mode !== 'broker') return false;
+                }
+
+                return true;
+            });
+
+            if (sortMode === 'price_desc') {
+                filteredLots.sort((x, y) => Number(y.assaying?.reference_price || 0) - Number(x.assaying?.reference_price || 0));
+            } else if (sortMode === 'lot_asc') {
+                filteredLots.sort((x, y) => String(x.lot_id || '').localeCompare(String(y.lot_id || '')));
+            }
+
+            renderCertificatesList(filteredLots);
+        }
+
+        let activeNaamaTab = 'all';
+        let sortMode = 'default';
+
+        function setNaamaTab(tab) {
+            activeNaamaTab = tab;
+            const titles = {
+                all: 'جميع شهادات الفحص',
+                gradeA: 'شهادات الدرجة الممتازة (فاخر)',
+                gap: 'الشهادات الموثقة بسعودي جاب',
+                broker: 'الشهادات المفوضة لمراكز الخدمة'
+            };
+            const heading = document.getElementById('naama-list-heading');
+            if (heading) heading.textContent = titles[tab] || titles.all;
+
+            document.querySelectorAll('.naama-cert-tab').forEach(btn => {
+                btn.className = 'naama-cert-tab pb-3 text-sm font-medium text-[#6c737f] hover:text-[#161616] border-b-[3px] border-transparent whitespace-nowrap transition';
+            });
+            const activeBtn = document.getElementById('naama-tab-' + tab);
+            if (activeBtn) {
+                activeBtn.className = 'naama-cert-tab pb-3 text-sm font-bold text-[#161616] border-b-[3px] border-[#1b8354] whitespace-nowrap transition';
+            }
+            applyFilters();
+        }
+
+        function toggleSortOrder() {
+            const lbl = document.getElementById('sort-toggle-label');
+            if (sortMode === 'default') {
+                sortMode = 'price_desc';
+                if (lbl) lbl.textContent = 'الأعلى سعراً';
+            } else if (sortMode === 'price_desc') {
+                sortMode = 'lot_asc';
+                if (lbl) lbl.textContent = 'رقم الدفعة';
+            } else {
+                sortMode = 'default';
+                if (lbl) lbl.textContent = 'الترتيب حسب';
+            }
+            applyFilters();
+        }
+
+        let currentCertRole = (new URLSearchParams(window.location.search).get('role') === 'broker') ? 'broker' : 'farmer';
+
+        function setCertRole(role) {
+            currentCertRole = role === 'broker' ? 'broker' : 'farmer';
+            applyFilters();
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-grade').value = 'all';
+            document.getElementById('filter-commodity').value = 'all';
+            document.getElementById('filter-gap').value = 'all';
+            sortMode = 'default';
+            const lbl = document.getElementById('sort-toggle-label');
+            if (lbl) lbl.textContent = 'الترتيب حسب';
+            setNaamaTab('all');
+        }
+
+        function setQuickFilter(type, value) {
+            if (type === 'grade') document.getElementById('filter-grade').value = value;
+            if (type === 'gap') document.getElementById('filter-gap').value = value;
+            if (type === 'commodity') document.getElementById('filter-commodity').value = value;
+            applyFilters();
+        }
+
+        // عرض جدول شهادات الفحص المخبري المطابق لتصميم جدول "طلباتي" في منصة نما
+        function renderCertificatesList(lots) {
+            const container = document.getElementById('farmer-certificates-list');
+            const countBadge = document.getElementById('results-count-badge');
+
+            if (countBadge) countBadge.innerText = `(${lots.length}) شهادة`;
+
+            if (lots.length === 0) {
+                container.innerHTML = `
+                <div class="bg-white py-14 px-6 text-center border-y border-[#e5e7eb] space-y-3">
+                    <div class="w-12 h-12 bg-[#f3fcf6] text-[#1b8354] rounded-full flex items-center justify-center mx-auto border border-[#b8eacb]">
+                        <i data-lucide="search-x" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-[#161616]">لا توجد شهادات مطابقة لخيارات البحث المحددة</h4>
+                    <p class="text-xs text-[#6c737f] max-w-md mx-auto">
+                        جرب تعديل معايير البحث أو إعادة تعيين الفلاتر لعرض جميع شهادات الفحص المعتمدة.
+                    </p>
+                    <button onclick="resetFilters()" class="px-4 py-2 bg-[#1b8354] hover:bg-[#176f47] text-white font-semibold rounded-[4px] text-xs transition">
+                        إعادة تعيين الفلاتر
+                    </button>
+                </div>
+                `;
+                initIcons();
+                return;
+            }
+
+            const rowsHtml = lots.map((lot, idx) => {
+                const a = lot.assaying;
+                const isGradeA = a.quality_grade.includes('ممتاز') || a.quality_grade.includes('فاخر') || a.quality_grade.includes('A');
+                const isGradeB = a.quality_grade.includes('أولى') || a.quality_grade.includes('أول') || a.quality_grade.includes('B');
+
+                // شارة الحالة / الجودة بنمط كبسولة نما المصمتة مع نقطة بيضاء
+                let statusPillClass = 'bg-[#4b5563] text-white';
+                if (isGradeA) {
+                    statusPillClass = 'bg-[#146c43] text-white';
+                } else if (isGradeB) {
+                    statusPillClass = 'bg-[#b4860b] text-white';
+                }
+
+                // تنسيق تاريخ الفحص (YYYY/MM/DD)
+                let dateStr = (a.tested_at || '2026/12/13').split(' ')[0].replace(/-/g, '/');
+                if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) {
+                    const p = dateStr.split('/');
+                    dateStr = `${p[2]}/${p[1]}/${p[0]}`;
+                }
+
+                const rowBg = idx % 2 === 1 ? 'bg-[#f9fafb]/70' : 'bg-white';
+
+                return `
+                <tr class="${rowBg} hover:bg-[#f3fcf6]/70 border-b border-[#e5e7eb] transition">
+                    <td class="py-4 px-4 text-right">
+                        <button type="button" onclick="openCertModal('${lot.lot_id}')" class="text-xs sm:text-[13px] font-semibold text-[#1b8354] hover:underline text-right">
+                            ${lot.commodity}
+                        </button>
+                    </td>
+                    <td class="py-4 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold ${statusPillClass}">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white/80"></span>
+                            <span>${a.quality_grade}</span>
+                        </span>
+                    </td>
+                    <td class="py-4 px-4 text-xs font-medium text-[#384250] font-mono whitespace-nowrap">
+                        ${a.certificate_no}
+                    </td>
+                    <td class="py-4 px-4 text-xs font-medium text-[#384250] font-mono whitespace-nowrap">
+                        ${lot.lot_id}
+                    </td>
+                    <td class="py-4 px-4 text-xs font-semibold text-[#161616] whitespace-nowrap">
+                        ${a.reference_price} ر.س
+                    </td>
+                    <td class="py-4 px-4 text-xs font-medium text-[#384250] font-mono whitespace-nowrap">
+                        ${dateStr}
+                    </td>
+                    <td class="py-4 px-4 text-left whitespace-nowrap">
+                        <button type="button" onclick="openCertModal('${lot.lot_id}')" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-[4px] bg-[#161616] hover:bg-[#1b8354] text-white text-xs font-semibold transition">
+                            <span>التفاصيل</span>
+                            <span aria-hidden="true">←</span>
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            container.innerHTML = `
+            <table class="w-full border-collapse text-right min-w-[760px]">
+                <thead>
+                    <tr class="bg-[#f3f4f6] border-y border-[#e5e7eb] text-[12px] font-semibold text-[#4b5563]">
+                        <th class="py-3.5 px-4 font-semibold">
+                            <span class="inline-flex items-center gap-1.5">عنوان الشهادة / المحصول <span class="text-[#9da4ae] text-[10px]">⇅</span></span>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold">
+                            <span class="inline-flex items-center gap-1.5">الحالة / الجودة <span class="text-[#9da4ae] text-[10px]">⇅</span></span>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold">
+                            <span class="inline-flex items-center gap-1.5">رقم الشهادة <span class="text-[#9da4ae] text-[10px]">⇅</span></span>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold">
+                            <span class="inline-flex items-center gap-1.5">رقم الدفعة <span class="text-[#9da4ae] text-[10px]">⇅</span></span>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold">
+                            <span class="inline-flex items-center gap-1.5">السعر الاسترشادي <span class="text-[#9da4ae] text-[10px]">⇅</span></span>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold">
+                            <span class="inline-flex items-center gap-1.5">تاريخ الفحص <span class="text-[#9da4ae] text-[10px]">⇅</span></span>
+                        </th>
+                        <th class="py-3.5 px-4 font-semibold text-left"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rowsHtml}
+                </tbody>
+            </table>`;
+
+            initIcons();
+        }
+
+        // فتح نافذة تفاصيل الشهادة الرسمية والتحقق
+        function openCertModal(lotId) {
+            const lot = allLotsWithCerts.find(l => l.lot_id === lotId);
+            if (!lot || !lot.assaying) return;
+            const a = lot.assaying;
+
+            document.getElementById('m_cert_no').innerText = a.certificate_no;
+            document.getElementById('m_lot_id').innerText = lot.lot_id;
+            document.getElementById('m_commodity').innerText = lot.commodity;
+            document.getElementById('m_farmer').innerText = `${lot.farmer_name} (${lot.farm_location})`;
+            document.getElementById('m_quantity').innerText = `${Number(lot.quantity).toLocaleString()} ${lot.unit}`;
+            document.getElementById('m_market').innerText = (lot.target_market && lot.target_market.trim()) ? lot.target_market : 'غير محدد (مفتوح لجميع الأسواق)';
+            document.getElementById('m_gap').innerText = lot.saudi_gap_cert && lot.saudi_gap_cert !== 'غير حاصل على شهادة' ? `معتمد (${lot.saudi_gap_cert})` : 'توريد زراعي قياسي';
+
+            document.getElementById('m_grade').innerText = a.quality_grade;
+            document.getElementById('m_price').innerText = `${a.reference_price} ر.س / ${lot.unit}`;
+
+            document.getElementById('m_purity').innerText = `${a.purity_pct}%`;
+            document.getElementById('m_moisture').innerText = `${a.moisture_pct}%`;
+            document.getElementById('m_defect').innerText = `${a.defect_pct}%`;
+            document.getElementById('m_brix').innerText = a.sugar_brix > 0 ? `${a.sugar_brix} Brix` : 'قياسي';
+
+            document.getElementById('m_notes').innerText = a.inspection_notes || 'مطابق للمعايير القياسية للمملكة العربية السعودية.';
+            document.getElementById('m_inspector').innerText = a.inspector_name;
+            document.getElementById('m_lab').innerText = a.lab_name;
+            document.getElementById('m_tested_at').innerText = a.tested_at || 'معتمد رقمياً';
+
+            // توليد رمز QR للتحقق
+            const canvas = document.getElementById('m-qr-canvas');
+            if (typeof QRCode !== 'undefined' && QRCode.toCanvas) {
+                QRCode.toCanvas(canvas, `https://mewa.gov.sa/verify-cert/${a.certificate_no}?id=${lot.lot_id}`, { width: 64, margin: 1 }, function(err) {
+                    if (err) console.error(err);
+                });
+            }
+
+            // إدراج إجراء المزاد المناسب داخل نافذة التفاصيل
+            const actionSlot = document.getElementById('m_auction_action_slot');
+            if (actionSlot) {
+                if (lot.fulfillment_mode === 'broker' && currentCertRole !== 'broker') {
+                    actionSlot.innerHTML = lot.auction || lot.status === 'auction_active'
+                        ? `<a href="future_auction.html?role=farmer" class="px-4 py-2 bg-[#f3fcf6] hover:bg-[#dbf0e4] text-[#0d5937] border border-[#b8eacb] rounded-[6px] font-semibold text-xs transition">متابعة المزاد (عبر ${lot.assigned_broker || lot.broker_name || 'مركز الخدمة'})</a>`
+                        : `<span class="px-3 py-1.5 bg-[#f3fcf6] text-[#0d5937] border border-[#b8eacb] rounded-[6px] font-semibold text-xs">يُدار بواسطة: ${lot.assigned_broker || lot.broker_name || 'مركز خدمة معتمد'}</span>`;
+                } else if (lot.auction || lot.status === 'auction_active') {
+                    actionSlot.innerHTML = `<a href="future_auction.html?role=${currentCertRole === 'broker' ? 'broker' : 'farmer'}" class="px-4 py-2 bg-[#c59b27] hover:bg-[#a7801a] text-white rounded-[6px] font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="gavel" class="w-3.5 h-3.5"></i><span>متابعة المزاد الحي</span></a>`;
+                } else {
+                    actionSlot.innerHTML = `<button type="button" onclick="launchLotToAuction('${lot.lot_id}'); closeCertModal();" class="px-4 py-2 bg-[#161616] hover:bg-[#1b8354] text-white rounded-[6px] font-semibold text-xs inline-flex items-center gap-1.5 transition"><i data-lucide="gavel" class="w-3.5 h-3.5"></i><span>${currentCertRole === 'broker' ? 'إدراج في المزاد (بالوكالة)' : 'عرض المنتج في المزاد'}</span></button>`;
+                }
+            }
+
+            document.getElementById('cert-modal').classList.remove('hidden');
+            initIcons();
+        }
+
+        function closeCertModal() {
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        async function launchLotToAuction(lotId) {
+            try {
+                if (window.location.protocol !== 'file:') {
+                    const res = await fetch(`/api/future/lots/${encodeURIComponent(lotId)}/launch-auction`, {
+                        method: 'POST'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        alert(data.message || 'تم عرض المنتج في المزاد بنجاح!');
+                        loadFarmerCertificates();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.log('Using static store fallback for launchAuction');
+            }
+
+            if (window.FutureStaticStore && typeof window.FutureStaticStore.launchAuction === 'function') {
+                const auc = window.FutureStaticStore.launchAuction(lotId);
+                alert(`تم بنجاح عرض المنتج في المزاد الوطني (${auc.auction_id})!`);
+                loadFarmerCertificates();
+            }
+        }
+
+        // تشغيل التحميل الأولي
+        loadFarmerCertificates();
+        if (currentCertRole === 'broker') setCertRole('broker');
+    </script>
+    <script src="static/js/unified_footer.js"></script>
+    <script src="static/js/naama_nds_shell.js"></script>
+</body>
+</html>

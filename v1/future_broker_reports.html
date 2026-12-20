@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الأداء وإدارة النزاعات لمركز الخدمة المعتمد | السوق الزراعي الرقمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mewa: { 50: '#f0f9f4', 100: '#dbf0e4', 600: '#006837', 700: '#00542c', 800: '#034424', 900: '#02381e', 950: '#012413' },
+                        naamaGold: { 100: '#fcf8ec', 300: '#edd88b', 400: '#e3b84c', 500: '#c59b27', 600: '#a7801a' }
+                    },
+                    fontFamily: { tajawal: ['Tajawal', 'Cairo', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="static/js/qrcode.min.js"></script>
+    <script src="static/js/future_static_store.js"></script>
+    <script src="static/js/wallet_store.js"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f7f9fa; }
+        .gold-line { background: linear-gradient(90deg, #c59b27 0%, #e3b84c 50%, #c59b27 100%); }
+        .naama-card { background: #ffffff; border: 1px solid #e9ecef; box-shadow: 0 4px 20px -2px rgba(0, 104, 55, 0.05); transition: all 0.25s ease; }
+        .naama-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -4px rgba(0, 104, 55, 0.1); border-color: #c59b27; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+    </style>
+    <link rel="stylesheet" href="static/css/naama_nds.css">
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <div class="h-1.5 gold-line w-full no-print"></div>
+
+    <!-- الهيدر الرسمي -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-24 gap-2 sm:gap-4">
+            <div class="flex items-center gap-3">
+                <a href="future_portal.html?role=broker" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-mewa-50 text-mewa-800 hover:bg-mewa-700 hover:text-white border border-emerald-200 flex items-center justify-center transition shadow-xs" title="العودة لبوابة مركز الخدمة">
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="future_portal.html" class="flex items-center gap-2 sm:gap-4 min-w-0">
+                    <img src="static/images/mewa_logo.png" alt="وزارة البيئة والمياه والزراعة" class="h-10 sm:h-16 w-auto object-contain flex-shrink-0">
+                    <div class="border-r-2 border-slate-200 pr-2.5 sm:pr-4 flex flex-col justify-center min-w-0">
+                        <h1 class="text-sm sm:text-xl font-black text-mewa-900 leading-tight truncate">لوحة الأداء وإدارة النزاعات لمركز الخدمة</h1>
+                        <p class="text-[10px] sm:text-xs font-medium text-slate-500 mt-0.5 truncate">متابعة الدفعات المفوضة، النسبة التشغيلية (10%)، كفاءة التفويج، ومعالجة النزاعات بالوكالة</p>
+                    </div>
+                </a>
+            </div>
+            <div class="flex items-center gap-3 flex-shrink-0">
+                <img src="static/images/naama_logo.png" alt="منصة نماء" class="h-8 sm:h-12 w-auto object-contain">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-6">
+
+        <!-- تابات التنقل الموحدة بين الأدوار -->
+        <div class="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 overflow-x-auto no-scrollbar no-print">
+            <a href="future_farmer_lots.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="sprout" class="w-4 h-4 text-emerald-600"></i>
+                <span>المزارع والمنتج الزراعي</span>
+            </a>
+            <a href="future_portal.html?role=broker" id="tab-broker-btn" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap bg-mewa-700 text-white shadow-sm border border-mewa-800">
+                <i data-lucide="building-2" class="w-4 h-4 text-naamaGold-300"></i>
+                <span>مركز الخدمة المعتمد (نشط)</span>
+            </a>
+            <a href="future_auction.html?role=buyer" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-amber-600"></i>
+                <span>المشتري والتاجر</span>
+            </a>
+            <a href="future_oversight.html" class="shrink-0 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition flex items-center gap-2 whitespace-nowrap text-slate-700 hover:text-mewa-800 hover:bg-slate-100/70">
+                <i data-lucide="shield-check" class="w-4 h-4 text-naamaGold-600"></i>
+                <span>إدارة السوق والرقابة</span>
+            </a>
+            <a href="future_portal.html" class="shrink-0 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap text-slate-500 hover:text-slate-800 hover:bg-slate-100/70 mr-auto">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                <span>لوحة المنظومة الشاملة</span>
+            </a>
+        </div>
+
+        <!-- شريط تنقل مركز الخدمة الفرعي -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-bold no-print">
+            <a href="future_farmer_certificates.html?role=broker" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="microscope" class="w-4 h-4 text-mewa-700"></i>
+                <span>1. الشهادات والإدراج بالمزاد</span>
+            </a>
+            <a href="future_auction.html?role=broker" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="gavel" class="w-4 h-4 text-amber-500"></i>
+                <span>2. إدارة المزاد والترسية بالوكالة</span>
+            </a>
+            <a href="future_farmer_packaging.html?role=broker" class="px-3.5 py-2 rounded-xl bg-white text-slate-600 hover:text-mewa-700 border border-slate-200 transition flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="truck" class="w-4 h-4 text-emerald-600"></i>
+                <span>3. التعبئة وملصقات QR والتفويج</span>
+            </a>
+            <div class="px-3.5 py-2 rounded-xl bg-mewa-50 text-mewa-900 border border-emerald-300 font-black flex items-center gap-1.5 shadow-xs">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 text-mewa-700"></i>
+                <span>4. لوحة الأداء وإدارة النزاعات (الشاشة الحالية)</span>
+                <span class="w-2 h-2 rounded-full bg-mewa-600 animate-pulse"></span>
+            </div>
+        </div>
+
+        <!-- بنر مركز الخدمة -->
+        <div class="bg-gradient-to-l from-mewa-950 via-mewa-800 to-mewa-900 rounded-3xl p-6 text-white shadow-md border-b-4 border-naamaGold-500 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/10 text-xs font-bold text-naamaGold-300">
+                    <i data-lucide="building-2" class="w-3.5 h-3.5"></i> مركز الخدمة اللوجستي المعتمد • شركة إمداد للفرز والتدريج والتبريد
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black">لوحة إدارة الدفعات المفوضة والتسويات والنزاعات بالوكالة</h2>
+                <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+                    متابعة فورية لقيمة التداولات المدارة نيابة عن المزارعين، صافي عمولة مركز الخدمة (10%)، التزام سلاسل التبريد، ومعالجة الشكاوى والنزاعات لحماية حقوق المزارع والمشتري.
+                </p>
+            </div>
+            <div class="flex flex-col items-stretch sm:items-end gap-2.5 no-print shrink-0 w-full lg:w-auto">
+                <div class="inline-flex p-1 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 text-xs font-bold justify-center">
+                    <button onclick="setBrokerTimeframe('week')" id="btf-week" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:text-white transition">الأسبوع</button>
+                    <button onclick="setBrokerTimeframe('month')" id="btf-month" class="px-3 py-1.5 rounded-lg bg-naamaGold-500 text-mewa-950 font-black shadow-xs">هذا الشهر</button>
+                    <button onclick="setBrokerTimeframe('quarter')" id="btf-quarter" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:text-white transition">الربع Q4</button>
+                    <button onclick="setBrokerTimeframe('year')" id="btf-year" class="px-3 py-1.5 rounded-lg text-emerald-100 hover:text-white transition">2026</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 justify-end">
+                    <button onclick="openBrokerStatementModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-naamaGold-300"></i>
+                        <span>كشف حساب رسمي معتمد</span>
+                    </button>
+                    <button onclick="exportBrokerCSV()" class="px-3.5 py-2 bg-naamaGold-500 hover:bg-naamaGold-600 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>تصدير CSV</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 بطاقات KPI لمركز الخدمة -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-mewa-700 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>التداولات المدارة بالوكالة</span>
+                    <div class="w-8 h-8 rounded-lg bg-mewa-50 text-mewa-700 flex items-center justify-center"><i data-lucide="briefcase" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-slate-900" id="br-kpi-gmv">0 ر.س</div>
+                <div class="text-[11px] text-mewa-700 font-bold" id="br-kpi-lots">0 دفعات مفوضة</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-naamaGold-500 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>عمولة مركز الخدمة (10%)</span>
+                    <div class="w-8 h-8 rounded-lg bg-amber-50 text-naamaGold-600 flex items-center justify-center"><i data-lucide="coins" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-amber-800" id="br-kpi-fee">0 ر.س</div>
+                <div class="text-[11px] text-slate-500 font-bold">شاملة الفرز والتعبئة والنقل المبرد</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-emerald-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>صافي محول للمزارعين (85%)</span>
+                    <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center"><i data-lucide="sprout" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-emerald-800" id="br-kpi-farmer-net">0 ر.س</div>
+                <div class="text-[11px] text-emerald-700 font-bold">عبر حساب الضمان (Escrow)</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-blue-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>التزام التبريد والتفويج</span>
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center"><i data-lucide="thermometer-snowflake" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-blue-900">99.3%</div>
+                <div class="text-[11px] text-slate-500 font-bold">متوسط زمن التجهيز: 2.4 ساعة</div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 naama-card border-t-4 border-t-rose-600 space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                    <span>نزاعات بالوكالة عن المزارع</span>
+                    <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center"><i data-lucide="scale" class="w-4 h-4"></i></div>
+                </div>
+                <div class="text-2xl font-black text-rose-800" id="br-kpi-disputes">0 مفتوحة</div>
+                <div class="text-[11px] text-slate-500 font-bold">الرد والتوثيق مسؤولية المركز</div>
+            </div>
+        </div>
+
+        <!-- ==================== صف 5: معالجة النزاعات والرد بالوكالة عن المزارعين ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">معالجة النزاعات والاعتراضات بالوكالة عن المزارعين</h3>
+                        <p class="text-[11px] text-slate-500">تقديم الرد الفني وتقارير حساسات التبريد IoT نيابة عن المزارع للجنة فض النزاعات</p>
+                    </div>
+                </div>
+                <span class="text-[10.5px] font-black text-mewa-900 bg-mewa-50 px-3 py-1 rounded-full border border-emerald-200">تغطية تشغيلية كاملة</span>
+            </div>
+            <div id="broker-disputes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- ==================== صف 2 (مطابق للتصميم المرجعي): حالة السيولة وتسويات حساب الضمان المالي (Escrow Cashflow) ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">حالة السيولة وتسويات حساب الضمان المالي (Escrow Cashflow)</h3>
+                        <p class="text-[11px] text-slate-500">التوزيع البنكي التلقائي لعمولة مركز الخدمة (10%) ومستحقات المزارعين المفوضين (85%) ورسوم المنصة (5%)</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-black text-mewa-800 bg-mewa-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-center">
+                    متوسط سرعة الصرف: أقل من ساعتين بعد الفحص
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-2xl bg-mewa-50/70 border border-emerald-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">عمولة مركز الخدمة المحولة (10%):</span>
+                    <div class="text-xl font-black text-mewa-800 font-mono" id="cf-broker-fee">0 ر.س</div>
+                    <span class="text-[10.5px] text-emerald-700 font-bold block">تحويل فوري لحساب المركز المعتمد</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">مستحقات المزارعين المصروفة (85%):</span>
+                    <div class="text-xl font-black text-emerald-800 font-mono" id="cf-farmer-net">0 ر.س</div>
+                    <span class="text-[10.5px] text-emerald-700 font-bold block">تحويل مباشر لآيبان المزارعين دون مماطلة</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">مبالغ محجوزة بحساب الضمان (قيد الشحن):</span>
+                    <div class="text-xl font-black text-blue-900 font-mono" id="cf-escrow-held">0 ر.س</div>
+                    <span class="text-[10.5px] text-blue-700 font-bold block">مؤمّنة بنكياً لحين تأكيد الاستلام بالسوق</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <span class="text-[11px] font-bold text-slate-600 block">رسوم المنصة التشغيلية (5%):</span>
+                    <div class="text-xl font-black text-slate-900 font-mono" id="cf-platform-fee">0 ر.س</div>
+                    <span class="text-[10.5px] text-slate-500 font-bold block">تغطي فحص الجودة، الضمان، وحساسات IoT</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== صف 4 (مطابق للتصميم المرجعي): سجل عمليات الترسية والمبيعات التفصيلي بالوكالة ==================== -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-sm sm:text-base font-black text-slate-900">سجل عمليات الترسية والمبيعات التفصيلي (بالوكالة)</h3>
+                    <p class="text-[11px] text-slate-500">كافة الصفقات المفوضة لمركز الخدمة عبر المزاد الوطني الموحد مع حالة التحويل البنكي وعمولة المركز</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button onclick="exportBrokerCSV()" class="px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>تصدير البيانات (CSV)</span>
+                    </button>
+                    <button onclick="openBrokerStatementModal()" class="px-4 py-2 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs transition flex items-center gap-1.5 shadow-xs">
+                        <i data-lucide="printer" class="w-3.5 h-3.5 text-naamaGold-300"></i>
+                        <span>طباعة كشف الحساب</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-xs">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-500 border-y border-slate-200">
+                            <th class="p-3 font-black">كود التتبع</th>
+                            <th class="p-3 font-black">المحصول والمزارع</th>
+                            <th class="p-3 font-black">درجة الجودة</th>
+                            <th class="p-3 font-black">الكمية</th>
+                            <th class="p-3 font-black">المشتري الفائز</th>
+                            <th class="p-3 font-black">سعر الوحدة</th>
+                            <th class="p-3 font-black">إجمالي القيمة</th>
+                            <th class="p-3 font-black">عمولة المركز (10%)</th>
+                            <th class="p-3 font-black">صافي المزارع (85%)</th>
+                            <th class="p-3 font-black">حالة الصرف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="broker-lots-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ==================== صف 1 (مطابق للتصميم المرجعي): أداء المبيعات المدارة بالوكالة + الجودة وكبار المشترين ==================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- العمود الأيمن (8 أعمدة): أداء المبيعات المدارة وعلاوة الأسعار حسب المحصول -->
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-mewa-50 text-mewa-700 flex items-center justify-center">
+                            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black text-slate-900">أداء المبيعات المدارة بالوكالة وعلاوة الأسعار حسب المحصول</h3>
+                            <p class="text-[11px] text-slate-500">مقارنة العائد المحقق عبر مركز الخدمة مقابل السعر الاسترشادي المرجعي</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-black text-mewa-800 bg-mewa-50 px-3 py-1 rounded-lg border border-emerald-200">تداولات المركز 2026</span>
+                </div>
+
+                <div class="space-y-3.5 text-xs">
+                    <!-- محصول 1 -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-black text-slate-900 text-sm">🌴 تمر خلاص الأحساء الفاخر (مكنوز)</div>
+                                <span class="text-[10.5px] text-slate-500">3,000 كرتون (8 كجم) • الدرجة الممتازة (فاخر) • عمولة المركز: 58,500 ر.س</span>
+                            </div>
+                            <div class="text-left shrink-0">
+                                <div class="font-black text-sm text-mewa-800">585,000 ر.س</div>
+                                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">+28% علاوة</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="h-2 rounded-full" style="width: 92%; background: linear-gradient(90deg, #c59b27 0%, #006837 100%);"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10.5px] text-slate-500 font-semibold">
+                            <span>متوسط الترسية: <strong class="text-slate-800">195.00 ر.س / كرتون</strong></span>
+                            <span>السعر الاسترشادي المرجعي: 185.00 ر.س</span>
+                        </div>
+                    </div>
+
+                    <!-- محصول 2 -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-black text-slate-900 text-sm">🍅 طماطم محمية قطاف اليوم</div>
+                                <span class="text-[10.5px] text-slate-500">18,500 صندوق (6 كجم) • موثق سعودي جاب • عمولة المركز: 36,075 ر.س</span>
+                            </div>
+                            <div class="text-left shrink-0">
+                                <div class="font-black text-sm text-mewa-800">360,750 ر.س</div>
+                                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">+15% علاوة</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="h-2 rounded-full bg-mewa-600" style="width: 78%;"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10.5px] text-slate-500 font-semibold">
+                            <span>متوسط الترسية: <strong class="text-slate-800">19.50 ر.س / صندوق</strong></span>
+                            <span>السعر الاسترشادي المرجعي: 18.50 ر.س</span>
+                        </div>
+                    </div>
+
+                    <!-- محصول 3 -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-black text-slate-900 text-sm">🥒 خيار بيوت محمية درجة أولى</div>
+                                <span class="text-[10.5px] text-slate-500">22,000 صندوق (6 كجم) • فرز وتبريد المركز • عمولة المركز: 35,200 ر.س</span>
+                            </div>
+                            <div class="text-left shrink-0">
+                                <div class="font-black text-sm text-mewa-800">352,000 ر.س</div>
+                                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">+14% علاوة</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="h-2 rounded-full bg-emerald-600" style="width: 72%;"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10.5px] text-slate-500 font-semibold">
+                            <span>متوسط الترسية: <strong class="text-slate-800">16.00 ر.س / صندوق</strong></span>
+                            <span>السعر الاسترشادي المرجعي: 14.50 ر.س</span>
+                        </div>
+                    </div>
+
+                    <!-- محصول 4 -->
+                    <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-black text-slate-900 text-sm">🥔 بطاطس مائدة صنف سبونتا (حائل)</div>
+                                <span class="text-[10.5px] text-slate-500">120,000 كيس شبكي (15 كجم) • عمولة المركز: 33,000 ر.س</span>
+                            </div>
+                            <div class="text-left shrink-0">
+                                <div class="font-black text-sm text-mewa-800">330,000 ر.س</div>
+                                <span class="text-[10px] font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">+12% علاوة</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                            <div class="h-2 rounded-full" style="width: 68%; background: linear-gradient(90deg, #c59b27 0%, #059669 100%);"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10.5px] text-slate-500 font-semibold">
+                            <span>متوسط الترسية: <strong class="text-slate-800">2.75 ر.س / كيس</strong></span>
+                            <span>السعر الاسترشادي المرجعي: 2.40 ر.س</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- العمود الأيسر (4 أعمدة): توزيع درجات الجودة + كبار المشترين المعتمدين -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- بطاقة توزيع درجات الجودة المعتمدة -->
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm naama-card border-t-4 border-t-naamaGold-500 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <div class="flex items-center gap-1.5 font-black text-sm text-slate-900">
+                            <i data-lucide="award" class="w-4 h-4 text-naamaGold-600"></i>
+                            <span>توزيع درجات الجودة المعتمدة</span>
+                        </div>
+                        <span class="text-[10.5px] text-slate-400 font-bold">فحص المختبر</span>
+                    </div>
+                    <div class="space-y-3 text-xs">
+                        <div class="space-y-1">
+                            <div class="flex justify-between font-black"><span class="text-mewa-800">🏅 الدرجة الممتازة (فاخر)</span><span class="text-mewa-800">74%</span></div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-mewa-700 h-2 rounded-full" style="width:74%"></div></div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between font-bold"><span class="text-amber-700">🏅 الدرجة الأولى</span><span class="text-amber-700">22%</span></div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-naamaGold-500 h-2 rounded-full" style="width:22%"></div></div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between font-bold"><span class="text-slate-600">🏅 الدرجة الثانية</span><span class="text-slate-600">4%</span></div>
+                            <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-slate-400 h-2 rounded-full" style="width:4%"></div></div>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-[11px] text-amber-950 font-semibold leading-relaxed">
+                        💡 <strong>أثر الفرز والتدريج بالمركز:</strong> حققت الشحنات المفروزة عبر مركز الخدمة نسبة <strong>74%</strong> في الدرجة الممتازة وعائداً إضافياً متوسطه <strong>+3.80 ر.س</strong> لكل عبوة.
+                    </div>
+                </div>
+
+                <!-- بطاقة كبار المشترين المعتمدين -->
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <div class="flex items-center gap-1.5 font-black text-sm text-slate-900">
+                            <i data-lucide="store" class="w-4 h-4 text-mewa-700"></i>
+                            <span>كبار المشترين المعتمدين</span>
+                        </div>
+                        <span class="text-[10.5px] text-slate-400 font-bold">حصة المشتريات</span>
+                    </div>
+                    <div class="divide-y divide-slate-100 text-xs">
+                        <div class="py-2.5 flex items-center justify-between">
+                            <div><div class="font-black text-slate-900">شركة أسواق التميمي</div><span class="text-[10px] text-slate-400">14 صفقة شراء ناجحة</span></div>
+                            <strong class="font-mono text-mewa-800 font-black">37.6%</strong>
+                        </div>
+                        <div class="py-2.5 flex items-center justify-between">
+                            <div><div class="font-black text-slate-900">أسواق عبد الله العثيم</div><span class="text-[10px] text-slate-400">9 صفقات شراء ناجحة</span></div>
+                            <strong class="font-mono text-mewa-800 font-black">25.0%</strong>
+                        </div>
+                        <div class="py-2.5 flex items-center justify-between">
+                            <div><div class="font-black text-slate-900">كارفور السعودية</div><span class="text-[10px] text-slate-400">6 صفقات تموين</span></div>
+                            <strong class="font-mono text-mewa-800 font-black">18.6%</strong>
+                        </div>
+                        <div class="py-2.5 flex items-center justify-between">
+                            <div><div class="font-black text-slate-900">شركة الرومانسية المحدودة</div><span class="text-[10px] text-slate-400">تمور وخضار مائدة</span></div>
+                            <strong class="font-mono text-mewa-800 font-black">15.1%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== صف 3: تطور التداولات والعمولات + هيكل التوزيع الثلاثي ==================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-mewa-700 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">تطور التداولات المدارة وعمولة المركز (آخر 6 أشهر)</h3>
+                        <p class="text-[11px] text-slate-500">مقارنة إجمالي الصفقات المدارة بالوكالة مقابل صافي عمولة المركز (10%)</p>
+                    </div>
+                    <span class="text-[10.5px] font-black text-mewa-800 bg-mewa-50 px-2.5 py-1 rounded-full border border-emerald-200">نمو مستمر</span>
+                </div>
+                <div id="broker-monthly-svg" class="w-full"></div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm naama-card border-t-4 border-t-naamaGold-500 space-y-4">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="text-sm sm:text-base font-black text-slate-900">هيكل التوزيع المالي الثلاثي (Escrow)</h3>
+                    <p class="text-[11px] text-slate-500">توزيع قيمة كل صفقة مفوضة لمركز الخدمة المعتمد</p>
+                </div>
+                <div id="broker-split-svg" class="w-full"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== نافذة كشف الحساب الرسمي المعتمد لمركز الخدمة ==================== -->
+    <div id="broker-statement-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden text-right">
+            <div class="p-5 bg-mewa-900 text-white flex items-center justify-between border-b-4 border-naamaGold-500">
+                <div class="flex items-center gap-3">
+                    <img src="static/images/mewa_logo.png" alt="الوزارة" class="h-10 w-auto bg-white rounded-lg p-1">
+                    <div>
+                        <h4 class="font-black text-base">كشف حساب مالي معتمد — مركز الخدمة اللوجستي</h4>
+                        <p class="text-[11px] text-emerald-200">السوق الزراعي الرقمي — منصة نماء • تسويات حساب الضمان (Escrow)</p>
+                    </div>
+                </div>
+                <button onclick="closeBrokerStatementModal()" class="p-1.5 rounded-xl hover:bg-white/15 text-white no-print">✕</button>
+            </div>
+            <div class="p-6 space-y-5 text-xs">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div><span class="text-slate-400 block">اسم المركز المعتمد:</span><strong class="font-black text-slate-900">شركة إمداد للفرز والتبريد</strong></div>
+                    <div><span class="text-slate-400 block">رقم الترخيص:</span><strong class="font-mono font-black text-mewa-800">LOG-SA-2026-4410</strong></div>
+                    <div><span class="text-slate-400 block">تاريخ الإصدار:</span><strong class="font-mono font-bold text-slate-800" id="bs-date">2026-12-13</strong></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                    <div class="p-3.5 rounded-2xl bg-mewa-50 border border-emerald-200">
+                        <div class="text-slate-500 font-bold">إجمالي التداولات المدارة</div>
+                        <div class="text-lg font-black text-mewa-900 mt-1" id="bs-gmv">0 ر.س</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="text-slate-500 font-bold">عمولة المركز (10%)</div>
+                        <div class="text-lg font-black text-amber-800 mt-1" id="bs-fee">0 ر.س</div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                        <div class="text-slate-500 font-bold">صافي المحول للمزارعين (85%)</div>
+                        <div class="text-lg font-black text-emerald-800 mt-1" id="bs-farmer">0 ر.س</div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
+                    <div class="space-y-0.5">
+                        <div class="font-black text-slate-900">توثيق الخزينة وحساب الضمان (Escrow)</div>
+                        <div class="text-[11px] text-slate-500">كشف مطابق إلكترونياً للسجلات البنكية ورمز التحقق الرقمي</div>
+                    </div>
+                    <div id="bs-qr-box" class="w-16 h-16 bg-white p-1 rounded-lg border border-slate-200 flex items-center justify-center overflow-hidden"></div>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 no-print">
+                <button onclick="closeBrokerStatementModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100">إغلاق</button>
+                <button onclick="window.print()" class="px-5 py-2 rounded-xl bg-mewa-700 hover:bg-mewa-800 text-white font-black text-xs flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="printer" class="w-4 h-4 text-naamaGold-300"></i>
+                    <span>طباعة كشف الحساب الرسمي</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script>
+        let brokerTimeframe = 'month';
+        const BROKER_TF_MULT = { week: 0.28, month: 1.0, quarter: 2.85, year: 11.4 };
+
+        function initIcons() { if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons(); }
+
+        function setBrokerTimeframe(tf) {
+            brokerTimeframe = tf;
+            ['week', 'month', 'quarter', 'year'].forEach(k => {
+                const btn = document.getElementById('btf-' + k);
+                if (!btn) return;
+                btn.className = (k === tf)
+                    ? 'px-3 py-1.5 rounded-lg bg-naamaGold-500 text-mewa-950 font-black shadow-xs'
+                    : 'px-3 py-1.5 rounded-lg text-emerald-100 hover:text-white transition';
+            });
+            renderBrokerDashboard();
+        }
+
+        function openBrokerStatementModal() {
+            const modal = document.getElementById('broker-statement-modal');
+            if (!modal) return;
+            document.getElementById('bs-date').innerText = new Date().toISOString().slice(0, 10);
+            document.getElementById('bs-gmv').innerText = document.getElementById('br-kpi-gmv').innerText;
+            document.getElementById('bs-fee').innerText = document.getElementById('br-kpi-fee').innerText;
+            document.getElementById('bs-farmer').innerText = document.getElementById('br-kpi-farmer-net').innerText;
+
+            const qrEl = document.getElementById('bs-qr-box');
+            if (qrEl && window.QRCode) {
+                try {
+                    qrEl.innerHTML = '';
+                    new QRCode(qrEl, {
+                        text: 'https://naama.mewa.gov.sa/verify/broker-stmt/LOG-SA-2026-4410',
+                        width: 56,
+                        height: 56,
+                        colorDark: '#00542c',
+                        colorLight: '#ffffff',
+                        correctLevel: QRCode.CorrectLevel.L
+                    });
+                } catch (e) {}
+            }
+            modal.classList.remove('hidden');
+            initIcons();
+        }
+
+        function closeBrokerStatementModal() {
+            const modal = document.getElementById('broker-statement-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function renderBrokerMonthlyChart(mult) {
+            const el = document.getElementById('broker-monthly-svg');
+            if (!el) return;
+            const months = ['يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            const gmvVals = [210, 245, 278, 315, 360, 412].map(v => Math.round(v * mult));
+            const feeVals = gmvVals.map(v => Math.round(v * 0.10));
+            const maxV = Math.max(...gmvVals, 100) * 1.1;
+            const W = 560, H = 215, padL = 40, padB = 34, padT = 18;
+            const barW = 24;
+
+            const bars = months.map((m, i) => {
+                const cx = padL + 42 + i * 84;
+                const h1 = (gmvVals[i] / maxV) * (H - padT - padB);
+                const h2 = Math.max(8, (feeVals[i] / maxV) * (H - padT - padB) * 3.5);
+                return `
+                <g>
+                    <rect x="${cx - barW - 2}" y="${H - padB - h1}" width="${barW}" height="${h1}" rx="5" fill="#006837"><title>التداولات المدارة (${m}): ${gmvVals[i]} ألف ر.س</title></rect>
+                    <rect x="${cx + 2}" y="${H - padB - h2}" width="${barW}" height="${h2}" rx="5" fill="#c59b27"><title>عمولة المركز 10% (${m}): ${feeVals[i]} ألف ر.س</title></rect>
+                    <text x="${cx}" y="${H - 12}" text-anchor="middle" fill="#475569" font-family="Tajawal" font-size="11" font-weight="800">${m}</text>
+                </g>`;
+            }).join('');
+
+            el.innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-[215px]">
+                    <line x1="${padL}" y1="${H - padB}" x2="${W - 15}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="1.5"/>
+                    ${bars}
+                </svg>
+                <div class="flex items-center justify-center gap-6 text-xs font-bold text-slate-700 pt-1">
+                    <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-xs bg-[#006837] inline-block"></span><span>التداولات المدارة بالوكالة (ألف ر.س)</span></span>
+                    <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-xs bg-[#c59b27] inline-block"></span><span>صافي عمولة المركز 10%</span></span>
+                </div>`;
+        }
+
+        function renderBrokerDashboard() {
+            if (!window.FutureStaticStore) return;
+            window.FutureStaticStore.load();
+            const mult = BROKER_TF_MULT[brokerTimeframe] || 1.0;
+            const lots = (window.FutureStaticStore.getLots() || []).filter(l => l.fulfillment_mode === 'broker');
+            const disputes = window.FutureStaticStore.getDisputes() || [];
+
+            let totalGmv = 0;
+            let heldEscrow = 0;
+            const tbody = document.getElementById('broker-lots-tbody');
+            tbody.innerHTML = lots.map(l => {
+                const unitPrice = (l.auction && l.auction.current_bid) || (l.assaying && l.assaying.reference_price) || 15;
+                const val = Math.round(unitPrice * (l.quantity || 0) * mult);
+                const fee = Math.round(val * 0.10);
+                const netFarmer = Math.round(val * 0.85);
+                const grade = (l.assaying && l.assaying.quality_grade) || 'الدرجة الممتازة (فاخر)';
+                const buyer = (l.auction && (l.auction.highest_bidder_org || l.auction.highest_bidder_name)) || 'شركة التميمي للأسواق';
+                const isReleased = l.status === 'accepted' || l.status === 'completed';
+                totalGmv += val;
+                if (!isReleased) heldEscrow += val;
+
+                const gradePill = grade.includes('ممتاز') || grade.includes('فاخر')
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200';
+
+                const statusPill = isReleased
+                    ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200">• مفرج عنه ومحول للآيبان</span>'
+                    : '<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-50 text-blue-800 border border-blue-200">قيد الشحن (بحساب الضمان)</span>';
+
+                return `
+                <tr class="hover:bg-mewa-50/40 transition">
+                    <td class="p-3 font-mono font-black text-mewa-900">${l.lot_id}</td>
+                    <td class="p-3">
+                        <div class="font-black text-slate-900">${l.commodity}</div>
+                        <div class="text-[10.5px] text-slate-500">${l.farmer_name}</div>
+                    </td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${gradePill}">${grade}</span></td>
+                    <td class="p-3 font-bold text-slate-700">${Number(l.quantity || 0).toLocaleString()} ${l.unit || ''}</td>
+                    <td class="p-3 font-bold text-slate-800">${buyer}</td>
+                    <td class="p-3 font-mono font-bold text-slate-900">${Number(unitPrice).toFixed(2)} ر.س</td>
+                    <td class="p-3 font-mono font-black text-slate-900">${val.toLocaleString()} ر.س</td>
+                    <td class="p-3 font-mono font-black text-amber-800">${fee.toLocaleString()} ر.س</td>
+                    <td class="p-3 font-mono font-black text-mewa-800">${netFarmer.toLocaleString()} ر.س</td>
+                    <td class="p-3">${statusPill}</td>
+                </tr>`;
+            }).join('') || `<tr><td colspan="10" class="p-8 text-center text-slate-400 font-bold">لا توجد دفعات مفوضة حالياً</td></tr>`;
+
+            const brokerFee = Math.round(totalGmv * 0.10);
+            const farmerNet = Math.round(totalGmv * 0.85);
+            const platformFee = Math.round(totalGmv * 0.05);
+            const openDisputes = disputes.filter(d => d.dispute_status !== 'resolved').length;
+
+            document.getElementById('br-kpi-gmv').innerText = totalGmv.toLocaleString() + ' ر.س';
+            document.getElementById('br-kpi-lots').innerText = `${lots.length} دفعات مسندة للمركز`;
+            document.getElementById('br-kpi-fee').innerText = brokerFee.toLocaleString() + ' ر.س';
+            document.getElementById('br-kpi-farmer-net').innerText = farmerNet.toLocaleString() + ' ر.س';
+            document.getElementById('br-kpi-disputes').innerText = `${openDisputes} مفتوحة`;
+
+            if (document.getElementById('cf-broker-fee')) document.getElementById('cf-broker-fee').innerText = brokerFee.toLocaleString() + ' ر.س';
+            if (document.getElementById('cf-farmer-net')) document.getElementById('cf-farmer-net').innerText = farmerNet.toLocaleString() + ' ر.س';
+            if (document.getElementById('cf-escrow-held')) document.getElementById('cf-escrow-held').innerText = heldEscrow.toLocaleString() + ' ر.س';
+            if (document.getElementById('cf-platform-fee')) document.getElementById('cf-platform-fee').innerText = platformFee.toLocaleString() + ' ر.س';
+
+            renderBrokerMonthlyChart(mult);
+
+            // Render 3-party split Donut SVG
+            const slices = [
+                { label: 'صافي المزارعين (85%)', pct: 85, color: '#006837' },
+                { label: 'عمولة مركز الخدمة (10%)', pct: 10, color: '#c59b27' },
+                { label: 'رسوم المنصة (5%)', pct: 5, color: '#94a3b8' }
+            ];
+            const r = 64, circ = 2 * Math.PI * r;
+            let off = 0;
+            const arcs = slices.map(s => {
+                const d = (s.pct / 100) * circ;
+                const a = `<circle cx="100" cy="90" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${d} ${circ - d}" stroke-dashoffset="${-off}" transform="rotate(-90 100 90)"><title>${s.label}</title></circle>`;
+                off += d;
+                return a;
+            }).join('');
+            document.getElementById('broker-split-svg').innerHTML = `
+                <svg viewBox="0 0 200 180" class="w-full h-[180px] mx-auto">
+                    ${arcs}
+                    <circle cx="100" cy="90" r="44" fill="#ffffff"/>
+                    <text x="100" y="88" text-anchor="middle" fill="#00542c" font-family="Tajawal" font-size="14" font-weight="900">10%</text>
+                    <text x="100" y="103" text-anchor="middle" fill="#64748b" font-family="Tajawal" font-size="9.5" font-weight="700">حصة المركز</text>
+                </svg>
+                <div class="space-y-1.5 text-[11px] font-bold text-slate-700 pt-2">
+                    ${slices.map(s => `<div class="flex items-center justify-between"><span class="flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs inline-block" style="background:${s.color};"></span><span>${s.label}</span></span></div>`).join('')}
+                </div>`;
+
+            // Render Disputes for Broker response
+            const dList = document.getElementById('broker-disputes-list');
+            dList.innerHTML = disputes.map(d => {
+                const isResolved = d.dispute_status === 'resolved';
+                const replies = (d.replies || []).map(r => `
+                    <div class="p-2 rounded-lg bg-white border border-slate-200 text-[11px] space-y-0.5">
+                        <div class="flex items-center justify-between font-black ${r.sender_role === 'broker' ? 'text-mewa-800' : 'text-mewa-800'}">
+                            <span>${r.sender_name}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">${r.created_at}</span>
+                        </div>
+                        <p class="text-slate-700 font-medium">${r.text}</p>
+                    </div>`).join('');
+
+                return `
+                <div class="p-4 rounded-2xl border ${isResolved ? 'bg-emerald-50/40 border-emerald-200' : 'bg-mewa-50/40 border-emerald-200'} space-y-3 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-black text-slate-900">${d.dispute_id} • ${d.lot_id || ''}</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isResolved ? 'bg-emerald-100 text-emerald-800' : 'bg-mewa-100 text-mewa-900'}">
+                                ${isResolved ? '✓ تم الحسم' : 'يتطلب رد المركز'}
+                            </span>
+                        </div>
+                        <div class="text-xs font-black text-slate-900">${d.commodity || 'شحنة زراعية'} — <span class="text-slate-500 font-bold">المشتري: ${d.buyer_name || 'تاجر معتمد'}</span></div>
+                        <p class="text-[11px] text-slate-700 bg-white/85 p-2.5 rounded-xl border border-slate-200/70"><strong>سبب الاعتراض:</strong> ${d.reason || d.dispute_reason || 'مراجعة تبريد وجودة'}</p>
+                        ${replies ? `<div class="space-y-1.5">${replies}</div>` : ''}
+                    </div>
+                    ${!isResolved ? `
+                    <div class="flex gap-2 pt-1 no-print">
+                        <input type="text" id="br-reply-${d.dispute_id}" placeholder="أرفق رد مركز الخدمة وتقرير حساس IoT..." class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-mewa-600 focus:outline-none">
+                        <button onclick="submitBrokerDisputeReply('${d.dispute_id}')" class="px-3.5 py-1.5 bg-mewa-700 hover:bg-mewa-800 text-white rounded-xl text-xs font-black transition shrink-0">رد بالوكالة</button>
+                    </div>` : ''}
+                </div>`;
+            }).join('') || `<div class="col-span-2 text-center py-6 text-xs font-bold text-slate-400">لا توجد نزاعات مسجلة حالياً.</div>`;
+
+            initIcons();
+        }
+
+        function submitBrokerDisputeReply(disputeId) {
+            const inp = document.getElementById('br-reply-' + disputeId);
+            const text = inp ? inp.value.trim() : '';
+            if (!text) return;
+            window.FutureStaticStore.replyToDispute(disputeId, 'رد مركز الخدمة المعتمد (بالوكالة)', 'broker', text);
+            renderBrokerDashboard();
+        }
+
+        function exportBrokerCSV() {
+            const lots = (window.FutureStaticStore ? window.FutureStaticStore.getLots() : []).filter(l => l.fulfillment_mode === 'broker');
+            let csv = "كود الدفعة,المحصول,المزارع,المركز المسند,الكمية,الوحدة,الحالة\n";
+            lots.forEach(l => {
+                csv += `"${l.lot_id}","${l.commodity}","${l.farmer_name}","${l.assigned_broker || ''}",${l.quantity},"${l.unit || ''}","${l.status}"\n`;
+            });
+            const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `كشف_دفعات_مركز_الخدمة_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderBrokerDashboard);
+        renderBrokerDashboard();
+    </script>
+    <script src="static/js/unified_footer.js"></script>
+    <script src="static/js/naama_nds_shell.js"></script>
+</body>
+</html>

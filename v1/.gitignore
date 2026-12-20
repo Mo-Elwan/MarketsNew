@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite3
+*.db
+agriculture_platform.db
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# Temporary & test logs
+*.log
+scratch/
+test_*.py
+take_*.py
+
+# Test screens & temporary scripts
+static/test_screens/
+verify_links.py
+verify_all_links.py
+inspect_regions.py
+
+# Intermediate draft mockups
+static/images/executive_infographic_v*.jpg
+static/images/executive_infographic_*naama*.png
+static/images/blank_*.jpg
+static/images/executive_slide.png
+static/images/debug_*.png
+*_4k.jpg
+static/images/*_4k.jpg
+
+static/images/executive_infographic_4k.png
+static/images/executive_infographic_naama_4k_corrected.jpg
